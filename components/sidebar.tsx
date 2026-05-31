@@ -5,7 +5,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   Sheet,
@@ -22,6 +21,8 @@ import {
   Settings,
   CreditCard,
   LogOut,
+  LogIn,
+  UserRound,
   ChevronRight,
   Menu,
   ChevronDown,
@@ -288,14 +289,8 @@ function SidebarContent({
               aria-label="Menu utilisateur"
               aria-expanded={showUserMenu}
             >
-              <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl overflow-hidden shadow-[0_2px_12px_rgba(0,0,0,0.2)] ring-1 ring-white/20 transition-all duration-200">
-                <Image
-                  src="/assets/images/avatar.jpg"
-                  alt={user ? `${user.firstName} ${user.lastName}` : "Avatar"}
-                  width={40}
-                  height={40}
-                  className="h-full w-full object-cover"
-                />
+              <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl overflow-hidden bg-white/10 shadow-[0_2px_12px_rgba(0,0,0,0.2)] ring-1 ring-white/20 transition-all duration-200">
+                <UserRound className="h-5 w-5 text-white/90" strokeWidth={2} />
               </div>
               {!collapsed && (
                 <>
@@ -319,9 +314,21 @@ function SidebarContent({
             </button>
           )}
 
-          {showUserMenu && !collapsed && (
-            <div className="absolute bottom-full left-0 mb-2 w-full rounded-xl ring-1 ring-white/10 shadow-2xl backdrop-blur-md animate-in fade-in-0 zoom-in-95 duration-200 overflow-hidden z-50">
+          {showUserMenu && (
+            <div className="absolute bottom-full left-0 mb-2 w-full min-w-[220px] rounded-xl bg-dark-green/95 ring-1 ring-white/10 shadow-2xl backdrop-blur-md animate-in fade-in-0 zoom-in-95 duration-200 overflow-hidden z-50">
               <div className="p-2 space-y-1">
+                <button
+                  onClick={() => {
+                    setShowUserMenu(false);
+                    window.location.href = "/login";
+                  }}
+                  className="flex w-full items-center cursor-pointer gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-lime-green transition-all duration-200 hover:bg-lime-green hover:text-dark-green"
+                >
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-inherit">
+                    <LogIn className="h-4 w-4" strokeWidth={2.5} />
+                  </span>
+                  <span>Se connecter</span>
+                </button>
                 <button
                   onClick={() => {
                     setShowUserMenu(false);
@@ -338,20 +345,6 @@ function SidebarContent({
             </div>
           )}
         </div>
-
-        {collapsed && (
-          <Button
-            onClick={logout}
-            variant="ghost"
-            className="group relative w-full justify-center rounded-xl px-3 py-3 text-lime-green transition-all duration-200 hover:bg-lime-green hover:text-dark-green"
-            aria-label="Se déconnecter"
-            title="Déconnexion"
-          >
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-inherit transition-colors">
-              <LogOut className="h-5 w-5" strokeWidth={2} />
-            </span>
-          </Button>
-        )}
       </div>
 
       

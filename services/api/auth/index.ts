@@ -1,4 +1,5 @@
 import api from '../api';
+import { USE_MOCK_DATA, MOCK_AUTH_ME } from '@/lib/mock/dashboard-mock';
 import type {
   AuthMeResponse,
   ForgotPasswordData,
@@ -38,6 +39,7 @@ export const authApi = {
     return api.post<ResendVerificationResponse>('/api/auth/resend-verification', data);
   },
   getUser: () => {
+    if (USE_MOCK_DATA) return Promise.resolve(MOCK_AUTH_ME);
     return api.get<AuthMeResponse>('/api/auth/me');
   },
 };

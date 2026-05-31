@@ -49,6 +49,10 @@ export default function DashboardContent() {
   const currentAccount = uploadedAccounts.find((a) => a.id === selectedAccount);
   const rithmicAccountId = currentAccount?.rithmicAccountId ?? "";
 
+  // En phase broker (compte financé), il n'y a plus de challenge : on masque
+  // la section « Informations Challenge » (jauges d'objectifs).
+  const isBrokerAccount = (currentAccount?.stage ?? "").toLowerCase().includes("broker");
+
   const dashboardDateQuery = resolveDashboardQueryRange({
     dateRange,
     customStartDate: customStart,
@@ -199,12 +203,14 @@ export default function DashboardContent() {
         <EmptyDashboardState />
       ) : (
         <>
-          <MetricCardsSection
-            gauges={dashboard?.gauges}
-            tier={dashboard?.tier}
-            contractLimit={dashboard?.planRules.contractLimit}
-            isLoading={isLoading}
-          />
+          {!isBrokerAccount && (
+            <MetricCardsSection
+              gauges={dashboard?.gauges}
+              tier={dashboard?.tier}
+              contractLimit={dashboard?.planRules.contractLimit}
+              isLoading={isLoading}
+            />
+          )}
           <PerformanceOverviewSection
             summary={dashboard?.summary}
             tradesReport={dashboard?.tradesReport}

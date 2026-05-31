@@ -2,6 +2,7 @@ import { useMutation, useQuery, UseQueryResult } from '@tanstack/react-query';
 import { authApi } from '@/services/api/auth';
 import { ApiError } from '@/services/api/api';
 import { AUTH_KEYS, ROUTES } from '@/constants';
+import { USE_MOCK_DATA } from '@/lib/mock/dashboard-mock';
 import type {
   AuthMeResponse,
   ForgotPasswordData,
@@ -79,7 +80,7 @@ export const useGetUser = (enabled = true): UseQueryResult<AuthMeResponse, ApiEr
     enabled:
       enabled &&
       typeof window !== 'undefined' &&
-      Boolean(localStorage.getItem(AUTH_KEYS.TOKEN)),
+      (USE_MOCK_DATA || Boolean(localStorage.getItem(AUTH_KEYS.TOKEN))),
   });
 };
 
