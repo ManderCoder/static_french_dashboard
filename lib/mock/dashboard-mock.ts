@@ -144,7 +144,7 @@ const ACCOUNT_CONFIGS: AccountConfig[] = [
         avgLongPnl: 56,
         avgShortPnl: 45,
         avgTradingSize: 1.8,
-        avgWinningSize: 1.8,
+        avgWinningSize: 1.7,
         avgLosingSize: 2,
       },
       winLoss: {
