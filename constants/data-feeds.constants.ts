@@ -1,0 +1,3 @@
+export const DATA_FEEDS_CONSTANTS = {
+  LVL2_FULL_PACK_DISCOUNT_CENTS: 4050,
+} as const;

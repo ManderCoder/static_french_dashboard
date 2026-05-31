@@ -1,0 +1,53 @@
+export const ISO_ALPHA2_TO_REGISTER_VALUE: Record<string, string> = {
+  AT: "Austria",
+  BE: "Belgium",
+  BG: "Bulgaria",
+  DK: "Denmark",
+  EE: "Estonia",
+  FI: "Finland",
+  FR: "France",
+  DE: "Germany",
+  HU: "Hungary",
+  IE: "Ireland",
+  IT: "Italy",
+  LV: "Latvia",
+  LT: "Lithuania",
+  LU: "Luxembourg",
+  NL: "Netherlands",
+  NO: "Norway",
+  PL: "Poland",
+  PT: "Portugal",
+  RO: "Romania",
+  SK: "Slovakia",
+  ES: "Spain",
+  SE: "Sweden",
+};
+
+export const REGISTER_COUNTRIES = [
+  { label: "Austria", value: "Austria" },
+  { label: "Belgium", value: "Belgium" },
+  { label: "Bulgaria", value: "Bulgaria" },
+  { label: "Denmark", value: "Denmark" },
+  { label: "Estonia", value: "Estonia" },
+  { label: "Finland", value: "Finland" },
+  { label: "France", value: "France" },
+  { label: "Germany", value: "Germany" },
+  { label: "Hungary", value: "Hungary" },
+  { label: "Ireland", value: "Ireland" },
+  { label: "Italy", value: "Italy" },
+  { label: "Latvia", value: "Latvia" },
+  { label: "Lithuania", value: "Lithuania" },
+  { label: "Luxembourg", value: "Luxembourg" },
+  { label: "Netherlands", value: "Netherlands" },
+  { label: "Norway", value: "Norway" },
+  { label: "Poland", value: "Poland" },
+  { label: "Portugal", value: "Portugal" },
+  { label: "Romania", value: "Romania" },
+  { label: "Slovakia", value: "Slovakia" },
+  { label: "Spain", value: "Spain" },
+  { label: "Sweden", value: "Sweden" },
+] as const;
+
+export const REGISTER_COUNTRY_VALUES = new Set<string>(
+  REGISTER_COUNTRIES.map((c) => c.value)
+);
