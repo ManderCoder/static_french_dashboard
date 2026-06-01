@@ -3,7 +3,7 @@
 import { memo, useState, useEffect, useRef } from "react";
 import { Calendar, ChevronLeft, ChevronRight } from "lucide-react";
 import { format, addMonths } from "date-fns";
-import { fr } from "date-fns/locale";
+import { enUS } from "date-fns/locale";
 import {
   DateRange as DateRangeCalendar,
   Range,
@@ -30,10 +30,10 @@ interface DateFilterProps {
 }
 
 const dateRangeOptions: DateRangeOption[] = [
-  { value: "day", label: "Jour" },
-  { value: "week", label: "Semaine" },
-  { value: "month", label: "Mois" },
-  { value: "custom", label: "Personnalisé" },
+  { value: "day", label: "Day" },
+  { value: "week", label: "Week" },
+  { value: "month", label: "Month" },
+  { value: "custom", label: "Custom" },
 ];
 
 function DateFilterComponent({
@@ -96,9 +96,9 @@ function DateFilterComponent({
       mode?: "set" | "monthOffset" | "setYear" | "setMonth"
     ) => void
   ) => {
-    const month1 = format(focusedDate, "MMMM yyyy", { locale: fr });
+    const month1 = format(focusedDate, "MMMM yyyy", { locale: enUS });
     const month2 = format(addMonths(focusedDate, 1), "MMMM yyyy", {
-      locale: fr,
+      locale: enUS,
     });
     return (
       <div className="flex items-center w-full px-3 py-3 sm:px-5 sm:py-4">
@@ -109,7 +109,7 @@ function DateFilterComponent({
             changeShownDate(-1, "monthOffset");
           }}
           className="shrink-0 p-1 rounded-lg text-dark-green hover:bg-gray-100 transition-colors"
-          aria-label="Mois précédent"
+          aria-label="Previous month"
         >
           <ChevronLeft className="h-5 w-5" />
         </button>
@@ -134,7 +134,7 @@ function DateFilterComponent({
             changeShownDate(1, "monthOffset");
           }}
           className="shrink-0 p-1 rounded-lg text-dark-green hover:bg-gray-100 transition-colors"
-          aria-label="Mois suivant"
+          aria-label="Next month"
         >
           <ChevronRight className="h-5 w-5" />
         </button>
@@ -145,12 +145,12 @@ function DateFilterComponent({
   const formatRangeLabel = () => {
     const { startDate, endDate } = selection;
     if (startDate && endDate) {
-      return `${format(startDate, "dd/MM/yyyy", { locale: fr })} – ${format(endDate, "dd/MM/yyyy", { locale: fr })}`;
+      return `${format(startDate, "MM/dd/yyyy", { locale: enUS })} – ${format(endDate, "MM/dd/yyyy", { locale: enUS })}`;
     }
     if (startDate) {
-      return `${format(startDate, "dd/MM/yyyy", { locale: fr })} – …`;
+      return `${format(startDate, "MM/dd/yyyy", { locale: enUS })} – …`;
     }
-    return "Sélectionner une plage";
+    return "Select a range";
   };
 
   return (
@@ -221,7 +221,7 @@ function DateFilterComponent({
                 onChange={handleSelect}
                 months={isMobile ? 1 : 2}
                 direction="horizontal"
-                locale={fr}
+                locale={enUS}
                 rangeColors={["var(--color-deep-violet)"]}
                 showPreview={true}
                 navigatorRenderer={renderNavigator}

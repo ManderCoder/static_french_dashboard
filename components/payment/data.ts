@@ -16,13 +16,13 @@ export interface HistoriqueRow {
   compte: string;
   montant: string;
   percent: number;
-  statut: "Approuvé" | "En attente" | "Refusé";
+  statut: "Approved" | "Pending" | "Rejected";
 }
 
 export const ACCOUNTS = [
-  { value: "85720", label: "Compte Principal - 85720" },
-  { value: "85721", label: "Compte Secondaire - 85721" },
-  { value: "85722", label: "Compte Tertiaire  - 85722" },
+  { value: "85720", label: "Primary Account - 85720" },
+  { value: "85721", label: "Secondary Account - 85721" },
+  { value: "85722", label: "Tertiary Account - 85722" },
 ] as const;
 
 export const ACCOUNT_INFO_MAP = new Map<string, AccountInfo>([
@@ -42,39 +42,39 @@ export const PERFORMANCE_DATA: Record<
     { month: "S4", actuel: 10200, precedent: 8600 },
   ],
   "3M": [
-    { month: "AOÛT", actuel: 2500, precedent: 2000 },
+    { month: "AUG", actuel: 2500, precedent: 2000 },
     { month: "SEPT", actuel: 4500, precedent: 4000 },
     { month: "OCT", actuel: 12500, precedent: 8000 },
     { month: "NOV", actuel: 11000, precedent: 9000 },
   ],
   "1an": [
     { month: "JAN", actuel: 2100, precedent: 1800 },
-    { month: "FÉV", actuel: 3200, precedent: 2600 },
+    { month: "FEB", actuel: 3200, precedent: 2600 },
     { month: "MAR", actuel: 4100, precedent: 3400 },
-    { month: "AVR", actuel: 3800, precedent: 3600 },
-    { month: "MAI", actuel: 5200, precedent: 4500 },
+    { month: "APR", actuel: 3800, precedent: 3600 },
+    { month: "MAY", actuel: 5200, precedent: 4500 },
     { month: "JUN", actuel: 6100, precedent: 5400 },
     { month: "JUL", actuel: 7800, precedent: 6200 },
-    { month: "AOÛ", actuel: 9200, precedent: 7500 },
+    { month: "AUG", actuel: 9200, precedent: 7500 },
     { month: "SEP", actuel: 10100, precedent: 8200 },
     { month: "OCT", actuel: 11800, precedent: 9100 },
     { month: "NOV", actuel: 11200, precedent: 9400 },
-    { month: "DÉC", actuel: 12400, precedent: 9800 },
+    { month: "DEC", actuel: 12400, precedent: 9800 },
   ],
 };
 
 export const PERFORMANCE_CHART_CONFIG = {
-  actuel: { label: "PnL retirable", color: "var(--color-dark-green, #25440c)" },
+  actuel: { label: "Withdrawable PnL", color: "var(--color-dark-green, #25440c)" },
 } satisfies ChartConfig;
 
 export const HISTORIQUE_DATA: HistoriqueRow[] = [
-  { id: 1, date: "2023-10-26", compte: "TWF_B4556D8", montant: "€5,000.00", percent: 67, statut: "Approuvé" },
-  { id: 2, date: "2024-09-15", compte: "TWF_B4556D8", montant: "€2,500.00", percent: 100, statut: "En attente" },
-  { id: 3, date: "2024-08-02", compte: "TWF_XVC21BG", montant: "€1,000.00", percent: 50, statut: "Refusé" },
-  { id: 4, date: "2021-07-21", compte: "TWF_B4556D8", montant: "€3,200.00", percent: 80, statut: "Approuvé" },
-  { id: 5, date: "2023-06-18", compte: "TWF_XVC21BG", montant: "€1,500.00", percent: 75, statut: "Approuvé" },
-  { id: 6, date: "2024-03-10", compte: "TWF_DD77801", montant: "€2,800.00", percent: 70, statut: "Approuvé" },
-  { id: 7, date: "2022-11-05", compte: "TWF_DD77801", montant: "€1,200.00", percent: 60, statut: "Approuvé" },
+  { id: 1, date: "2023-10-26", compte: "TWF_B4556D8", montant: "€5,000.00", percent: 67, statut: "Approved" },
+  { id: 2, date: "2024-09-15", compte: "TWF_B4556D8", montant: "€2,500.00", percent: 100, statut: "Pending" },
+  { id: 3, date: "2024-08-02", compte: "TWF_XVC21BG", montant: "€1,000.00", percent: 50, statut: "Rejected" },
+  { id: 4, date: "2021-07-21", compte: "TWF_B4556D8", montant: "€3,200.00", percent: 80, statut: "Approved" },
+  { id: 5, date: "2023-06-18", compte: "TWF_XVC21BG", montant: "€1,500.00", percent: 75, statut: "Approved" },
+  { id: 6, date: "2024-03-10", compte: "TWF_DD77801", montant: "€2,800.00", percent: 70, statut: "Approved" },
+  { id: 7, date: "2022-11-05", compte: "TWF_DD77801", montant: "€1,200.00", percent: 60, statut: "Approved" },
 ];
 
 export function fmt(n: number) {
@@ -98,43 +98,43 @@ export const PAYOUT_ACCOUNTS = [
 
 export const PAYOUT_HISTORY_DATA: Record<HistoRange, PayoutByMonth[]> = {
   "1an": [
-    { month: "avr. 25", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
-    { month: "juin 25", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
-    { month: "août 25", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
-    { month: "oct. 25", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
-    { month: "déc. 25", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
-    { month: "fév. 26", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
-    { month: "avr. 26", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
+    { month: "Apr25", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
+    { month: "Jun25", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
+    { month: "Aug25", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
+    { month: "Oct25", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
+    { month: "Dec25", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
+    { month: "Feb26", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
+    { month: "Apr26", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
   ],
   "2ans": [
-    { month: "avr. 24", TWF_B4556D8: 200, TWF_XVC21BG: 0, TWF_DD77801: 0 },
-    { month: "juin 24", TWF_B4556D8: 350, TWF_XVC21BG: 0, TWF_DD77801: 0 },
-    { month: "août 24", TWF_B4556D8: 1000, TWF_XVC21BG: 200, TWF_DD77801: 500 },
-    { month: "oct. 24", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
-    { month: "déc. 24", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
-    { month: "fév. 25", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
-    { month: "avr. 25", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
-    { month: "juin 25", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
-    { month: "août 25", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
-    { month: "oct. 25", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
-    { month: "déc. 25", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
-    { month: "fév. 26", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
-    { month: "avr. 26", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
+    { month: "Apr24", TWF_B4556D8: 200, TWF_XVC21BG: 0, TWF_DD77801: 0 },
+    { month: "Jun24", TWF_B4556D8: 350, TWF_XVC21BG: 0, TWF_DD77801: 0 },
+    { month: "Aug24", TWF_B4556D8: 1000, TWF_XVC21BG: 200, TWF_DD77801: 500 },
+    { month: "Oct24", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
+    { month: "Dec24", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
+    { month: "Feb25", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
+    { month: "Apr25", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
+    { month: "Jun25", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
+    { month: "Aug25", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
+    { month: "Oct25", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
+    { month: "Dec25", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
+    { month: "Feb26", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
+    { month: "Apr26", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
   ],
   Tout: [
-    { month: "avr. 24", TWF_B4556D8: 200, TWF_XVC21BG: 0, TWF_DD77801: 0 },
-    { month: "juin 24", TWF_B4556D8: 350, TWF_XVC21BG: 0, TWF_DD77801: 0 },
-    { month: "août 24", TWF_B4556D8: 1000, TWF_XVC21BG: 200, TWF_DD77801: 500 },
-    { month: "oct. 24", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
-    { month: "déc. 24", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
-    { month: "fév. 25", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
-    { month: "avr. 25", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
-    { month: "juin 25", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
-    { month: "août 25", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
-    { month: "oct. 25", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
-    { month: "déc. 25", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
-    { month: "fév. 26", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
-    { month: "avr. 26", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
+    { month: "Apr24", TWF_B4556D8: 200, TWF_XVC21BG: 0, TWF_DD77801: 0 },
+    { month: "Jun24", TWF_B4556D8: 350, TWF_XVC21BG: 0, TWF_DD77801: 0 },
+    { month: "Aug24", TWF_B4556D8: 1000, TWF_XVC21BG: 200, TWF_DD77801: 500 },
+    { month: "Oct24", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
+    { month: "Dec24", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
+    { month: "Feb25", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
+    { month: "Apr25", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
+    { month: "Jun25", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
+    { month: "Aug25", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
+    { month: "Oct25", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
+    { month: "Dec25", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
+    { month: "Feb26", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
+    { month: "Apr26", TWF_B4556D8: 0, TWF_XVC21BG: 0, TWF_DD77801: 0 },
   ],
 };
 

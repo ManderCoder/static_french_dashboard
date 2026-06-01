@@ -7,32 +7,32 @@ export const ACCOUNT_OPTIONS = [
 
 export const metricCards = [
   {
-    title: "Balance finale",
+    title: "Final balance",
     percent: 65,
     description:
-      "La balance finale correspond au capital que vous devez atteindre.",
-    value: "55,000 $",
+      "The final balance is the capital you need to reach.",
+    value: "$55,000",
   },
   {
     title: "Trading days",
     percent: 60,
     description:
-      "Un jour de trading est comptabilisé seulement lorsque le montant minimum journalier requis est atteint.",
+      "A trading day is only counted when the required minimum daily amount is reached.",
     value: "6 / 10",
   },
   {
     title: "Trailing drawdown",
     percent: 25,
     description:
-      "Le trailing drawdown est une limite de perte qui monte avec tes gains pour sécuriser ton capital.",
-    value: "Utilisé : 330 $",
+      "The trailing drawdown is a loss limit that rises with your gains to secure your capital.",
+    value: "Used: $330",
   },
   {
-    title: "Daily loss de base",
+    title: "Base daily loss",
     percent: 11,
     description:
-      "Le daily loss est la perte maximale autorisée sur une seule journée de trading.",
-    value: "Utilisé : 200 $",
+      "The daily loss is the maximum loss allowed on a single trading day.",
+    value: "Used: $200",
   },
 ];
 
@@ -128,9 +128,9 @@ export const assetPnlData = [
 ];
 
 export const dailyAvgPnlData = [
-  { day: "Lun", pnl: 215 },
-  { day: "Mar", pnl: 30 },
-  { day: "Mer", pnl: -125 },
-  { day: "Jeu", pnl: 185 },
-  { day: "Ven", pnl: 20 },
+  { day: "Mon", pnl: 215 },
+  { day: "Tue", pnl: 30 },
+  { day: "Wed", pnl: -125 },
+  { day: "Thu", pnl: 185 },
+  { day: "Fri", pnl: 20 },
 ];

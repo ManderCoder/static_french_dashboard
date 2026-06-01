@@ -10,7 +10,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { format, addMonths } from "date-fns";
-import { fr } from "date-fns/locale";
+import { enUS } from "date-fns/locale";
 import {
   DateRange as DateRangeCalendar,
   type Range,
@@ -34,9 +34,9 @@ import type { PayoutRequestItem } from "@/types/payout";
 export const PAGE_SIZE = 6;
 
 export const STATUS_FILTER_OPTIONS = [
-  { value: "", label: "— Tous" },
-  { value: "Approved", label: "Approuvé" },
-  { value: "Rejected", label: "Refusé" },
+  { value: "", label: "— All" },
+  { value: "Approved", label: "Approved" },
+  { value: "Rejected", label: "Rejected" },
 ] as const;
 
 export function parseOptionalFloat(raw: string): number | undefined {
@@ -55,19 +55,19 @@ export function getErrorMessage(err: unknown): string {
   ) {
     return (err as { message: string }).message;
   }
-  return "Une erreur est survenue.";
+  return "An error occurred.";
 }
 
 function statutBadgeClasses(status: string): { label: string; className: string } {
   const n = status.toLowerCase();
   if (n === "pending" || n.includes("pending")) {
     return {
-      label: "En attente",
+      label: "Pending",
       className: "bg-transparent text-dark-green ring-1 ring-dark-green/15",
     };
   }
   if (n === "rejected" || n.includes("reject") || n.includes("refus")) {
-    return { label: "Refusé", className: "bg-[#fff3b0] text-[#825800]" };
+    return { label: "Rejected", className: "bg-[#fff3b0] text-[#825800]" };
   }
   if (
     n === "approved" ||
@@ -75,7 +75,7 @@ function statutBadgeClasses(status: string): { label: string; className: string 
     n.includes("complete") ||
     n.includes("paid")
   ) {
-    return { label: "Approuvé", className: "bg-neon-green text-dark-green" };
+    return { label: "Approved", className: "bg-neon-green text-dark-green" };
   }
   return {
     label: status,
@@ -242,14 +242,14 @@ export function HistoriqueDateRangePicker({
   };
 
   const label = useMemo(() => {
-    if (!fromDate && !toDate) return "Plage de dates";
+    if (!fromDate && !toDate) return "Date range";
     const s = parseYmdToLocalDate(fromDate);
     const e = parseYmdToLocalDate(toDate);
     if (s && e) {
-      return `${format(s, "dd/MM/yyyy", { locale: fr })} – ${format(e, "dd/MM/yyyy", { locale: fr })}`;
+      return `${format(s, "dd/MM/yyyy", { locale: enUS })} – ${format(e, "dd/MM/yyyy", { locale: enUS })}`;
     }
-    if (s) return `${format(s, "dd/MM/yyyy", { locale: fr })} – …`;
-    return "Plage de dates";
+    if (s) return `${format(s, "dd/MM/yyyy", { locale: enUS })} – …`;
+    return "Date range";
   }, [fromDate, toDate]);
 
   const navigatorRenderer = (
@@ -259,13 +259,13 @@ export function HistoriqueDateRangePicker({
       mode?: "set" | "monthOffset" | "setYear" | "setMonth",
     ) => void,
   ) => {
-    const month1 = format(focusedDate, "MMMM yyyy", { locale: fr });
-    const month2 = format(addMonths(focusedDate, 1), "MMMM yyyy", { locale: fr });
+    const month1 = format(focusedDate, "MMMM yyyy", { locale: enUS });
+    const month2 = format(addMonths(focusedDate, 1), "MMMM yyyy", { locale: enUS });
     return (
       <div className="flex w-full items-center px-3 py-3">
         <button
           type="button"
-          aria-label="Mois précédent"
+          aria-label="Previous month"
           onClick={(e) => {
             e.stopPropagation();
             changeShownDate(-1, "monthOffset");
@@ -286,7 +286,7 @@ export function HistoriqueDateRangePicker({
         </div>
         <button
           type="button"
-          aria-label="Mois suivant"
+          aria-label="Next month"
           onClick={(e) => {
             e.stopPropagation();
             changeShownDate(1, "monthOffset");
@@ -329,7 +329,7 @@ export function HistoriqueDateRangePicker({
           onChange={handleSelect}
           months={isMobile ? 1 : 2}
           direction="horizontal"
-          locale={fr}
+          locale={enUS}
           rangeColors={["var(--color-deep-violet)"]}
           showPreview={true}
           navigatorRenderer={navigatorRenderer}
@@ -344,7 +344,7 @@ export function HistoriqueDateRangePicker({
             className="font-semibold text-dark-green/70"
             onClick={clear}
           >
-            Effacer
+            Clear
           </Button>
           <Button
             type="button"
@@ -352,7 +352,7 @@ export function HistoriqueDateRangePicker({
             className="bg-deep-violet font-bold text-white hover:bg-deep-violet/90"
             onClick={apply}
           >
-            Appliquer
+            Apply
           </Button>
         </div>
       </div>,
@@ -442,7 +442,7 @@ export function HistoriqueTableLoadError({
         disabled={isRetrying}
       >
         <RefreshCw className={cn("mr-2 h-4 w-4", isRetrying && "animate-spin")} aria-hidden />
-        Réessayer
+        Retry
       </Button>
     </div>
   );
@@ -450,7 +450,7 @@ export function HistoriqueTableLoadError({
 
 function formatRequestedAt(iso: string): string {
   try {
-    return new Date(iso).toLocaleDateString("fr-FR", {
+    return new Date(iso).toLocaleDateString("en-US", {
       day: "2-digit",
       month: "short",
       year: "numeric",
@@ -474,7 +474,7 @@ export function RequestRow({ row }: { row: PayoutRequestItem }) {
         {row.rithmicAccountId}
       </td>
       <td className="px-6 py-4 text-sm font-semibold tracking-tight text-dark-green">
-        {montantUsd.toLocaleString("fr-FR", {
+        {montantUsd.toLocaleString("en-US", {
           minimumFractionDigits: 2,
           maximumFractionDigits: 2,
         })}{" "}
@@ -484,7 +484,7 @@ export function RequestRow({ row }: { row: PayoutRequestItem }) {
         <div className="flex items-center gap-2">
           <DonutProgress percent={donutPct} />
           <span className="text-sm font-black text-dark-green">
-            {pct.toLocaleString("fr-FR", {
+            {pct.toLocaleString("en-US", {
               minimumFractionDigits: 0,
               maximumFractionDigits: 2,
             })}

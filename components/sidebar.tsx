@@ -39,12 +39,12 @@ interface NavItem {
 
 const navigation: NavItem[] = [
   {
-    name: "Tableau de bord",
+    name: "Dashboard",
     href: "/dashboard",
     icon: <LayoutDashboard className="h-5 w-5 shrink-0" strokeWidth={2} />,
   },
   {
-    name: "Flux de données",
+    name: "Data feeds",
     href: "/data-feeds",
     icon: <Zap className="h-5 w-5 shrink-0" strokeWidth={2} />,
   },
@@ -54,17 +54,17 @@ const navigation: NavItem[] = [
     icon: <Radio className="h-5 w-5 shrink-0" strokeWidth={2} />,
   },
   {
-    name: "Offres",
+    name: "Plans",
     href: "/offers",
     icon: <CircleDollarSign className="h-5 w-5 shrink-0" strokeWidth={2} />,
   },
   {
-    name: "Paiement",
+    name: "Payment",
     href: "/payment",
     icon: <CreditCard className="h-5 w-5 shrink-0" strokeWidth={2} />,
   },
   {
-    name: "Paramètres",
+    name: "Settings",
     href: "/settings",
     icon: <Settings className="h-5 w-5 shrink-0" strokeWidth={2} />,
   },
@@ -286,7 +286,7 @@ function SidebarContent({
                 "w-full flex items-center cursor-pointer gap-3 rounded-xl bg-white/5 hover:bg-white/10 px-3 py-3 ring-1 ring-white/10 backdrop-blur-sm transition-all duration-200 focus-visible:outline-none",
                 collapsed && "justify-center px-3"
               )}
-              aria-label="Menu utilisateur"
+              aria-label="User menu"
               aria-expanded={showUserMenu}
             >
               <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl overflow-hidden bg-white/10 shadow-[0_2px_12px_rgba(0,0,0,0.2)] ring-1 ring-white/20 transition-all duration-200">
@@ -327,7 +327,7 @@ function SidebarContent({
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-inherit">
                     <LogIn className="h-4 w-4" strokeWidth={2.5} />
                   </span>
-                  <span>Se connecter</span>
+                  <span>Sign in</span>
                 </button>
                 <button
                   onClick={() => {
@@ -339,7 +339,7 @@ function SidebarContent({
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-inherit">
                     <LogOut className="h-4 w-4" strokeWidth={2.5} />
                   </span>
-                  <span>Déconnexion</span>
+                  <span>Log out</span>
                 </button>
               </div>
             </div>

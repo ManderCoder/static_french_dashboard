@@ -20,12 +20,12 @@ export function EmptyDashboardState() {
       </div>
 
       <h2 className="mb-4 font-franklin-gothic text-3xl font-black tracking-tight text-dark-green sm:text-4xl">
-        Bienvenue sur votre Dashboard
+        Welcome to your Dashboard
       </h2>
       
       <p className="mx-auto mb-10 max-w-lg text-sm leading-relaxed text-dark-green/80  font-medium">
-        Il semblerait que vous n'ayez pas encore de compte de trading actif sur votre dashboard. 
-        Deux possibilités s'offrent à vous :
+        It looks like you don't have an active trading account on your dashboard yet.
+        You have two options:
       </p>
 
       <div className="grid w-full max-w-2xl gap-4 sm:grid-cols-2">
@@ -33,9 +33,9 @@ export function EmptyDashboardState() {
           <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-lime-green/20 shadow-sm">
             <ShoppingCart className="h-6 w-6 text-dark-green" />
           </div>
-          <h3 className="mb-2 font-bold text-dark-green">1. Acheter un compte</h3>
+          <h3 className="mb-2 font-bold text-dark-green">1. Buy an account</h3>
           <p className="text-center text-sm text-dark-green/80  ">
-            Si vous n'avez pas encore de compte, découvrez nos offres et démarrez dès aujourd'hui.
+            If you don't have an account yet, explore our plans and get started today.
           </p>
         </div>
 
@@ -43,9 +43,9 @@ export function EmptyDashboardState() {
           <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-lime-green/20 shadow-sm">
             <Clock className="h-6 w-6 text-dark-green" />
           </div>
-          <h3 className="mb-2 font-bold text-dark-green">2. Compte en création</h3>
+          <h3 className="mb-2 font-bold text-dark-green">2. Account being created</h3>
           <p className="text-center text-sm text-dark-green/80  ">
-            Vous avez déjà acheté un compte ? Il est en cours de configuration et sera bientôt disponible.
+            Already bought an account? It is being set up and will be available soon.
           </p>
         </div>
       </div>
@@ -56,7 +56,7 @@ export function EmptyDashboardState() {
           className="group transition-all duration-200 relative inline-flex items-center justify-center gap-3 overflow-hidden rounded-full bg-dark-green px-8 py-4 font-bold text-neon-green transition-transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-dark-green focus:ring-offset-2"
         >
           <ShoppingCart className="h-5 w-5" />
-          <span>Découvrir nos offres</span>
+          <span>Explore our plans</span>
         </Link>
       </div>
     </div>

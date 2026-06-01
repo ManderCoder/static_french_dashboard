@@ -81,7 +81,7 @@ export function HistoriqueDemandes() {
     <section className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-[0_2px_16px_rgb(0,0,0,0.05)]">
       <header className="flex flex-wrap items-center justify-between gap-3 px-6 py-5">
         <h3 className="text-lg font-black tracking-tight text-dark-green">
-          Historique des demandes
+          Request history
         </h3>
         <span className="rounded-full bg-lavender px-3 py-1 text-xs font-bold text-deep-violet">
           {showSkeleton ? "…" : `${items.length}/${totalCount}`}
@@ -91,7 +91,7 @@ export function HistoriqueDemandes() {
       {isError ? (
         <div className="px-6 pb-6">
           <HistoriqueTableLoadError
-            title="Impossible de charger l'historique des demandes"
+            title="Unable to load the request history"
             message={errorMessage}
             onRetry={() => void refetch()}
             isRetrying={isFetching}
@@ -116,16 +116,16 @@ export function HistoriqueDemandes() {
                     Date
                   </th>
                   <th className="px-6 py-3 text-[10px] font-black uppercase tracking-[0.12em] text-deep-violet">
-                    Compte
+                    Account
                   </th>
                   <th className="px-6 py-3 text-[10px] font-black uppercase tracking-[0.12em] text-deep-violet">
-                    Montant
+                    Amount
                   </th>
                   <th className="px-6 py-3 text-[10px] font-black uppercase tracking-[0.12em] text-deep-violet">
-                    % / Retirable
+                    % / Withdrawable
                   </th>
                   <th className="px-6 py-3 text-[10px] font-black uppercase tracking-[0.12em] text-deep-violet">
-                    Statut
+                    Status
                   </th>
                 </tr>
 
@@ -155,9 +155,9 @@ export function HistoriqueDemandes() {
                           setAccountId(e.target.value);
                         }}
                         className={cn(filterFieldBase, "appearance-none pr-7")}
-                        aria-label="Filtrer par compte"
+                        aria-label="Filter by account"
                       >
-                        <option value="">— Tous</option>
+                        <option value="">— All</option>
                         {accountFilterOptions.map((rithmicAccountId) => (
                           <option key={rithmicAccountId} value={rithmicAccountId}>
                             {rithmicAccountId}
@@ -177,7 +177,7 @@ export function HistoriqueDemandes() {
                         setAmountInput(e.target.value);
                       }}
                       className={cn(filterFieldBase, "min-w-[100px]")}
-                      aria-label="Filtrer par montant"
+                      aria-label="Filter by amount"
                     />
                   </td>
                   <td className="px-6 py-3 align-top">
@@ -190,7 +190,7 @@ export function HistoriqueDemandes() {
                         setRetirablePercentInput(e.target.value);
                       }}
                       className={cn(filterFieldBase, "min-w-[100px]")}
-                      aria-label="Filtrer par pourcentage retirable"
+                      aria-label="Filter by withdrawable percentage"
                     />
                   </td>
                   <td className="px-6 py-3 align-top">
@@ -202,7 +202,7 @@ export function HistoriqueDemandes() {
                           setStatus(e.target.value);
                         }}
                         className={cn(filterFieldBase, "appearance-none pr-7")}
-                        aria-label="Filtrer par statut"
+                        aria-label="Filter by status"
                       >
                         {STATUS_FILTER_OPTIONS.map((opt) => (
                           <option key={opt.value || "all"} value={opt.value}>
@@ -223,7 +223,7 @@ export function HistoriqueDemandes() {
                       colSpan={5}
                       className="px-6 py-12 text-center text-sm font-medium text-dark-green/80"
                     >
-                      Aucune demande ne correspond à vos filtres.
+                      No request matches your filters.
                     </td>
                   </tr>
                 ) : (
@@ -236,7 +236,7 @@ export function HistoriqueDemandes() {
           {showPagination ? (
             <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 px-6 py-4">
               <p className="text-xs font-semibold text-dark-green/60">
-                Page {currentPage} sur {totalPagesForNav}
+                Page {currentPage} of {totalPagesForNav}
               </p>
               <div className="flex items-center gap-2">
                 <Button
@@ -248,7 +248,7 @@ export function HistoriqueDemandes() {
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
                 >
                   <ChevronLeft className="mr-1 h-4 w-4" aria-hidden />
-                  Précédent
+                  Previous
                 </Button>
                 <Button
                   type="button"
@@ -258,7 +258,7 @@ export function HistoriqueDemandes() {
                   disabled={currentPage >= totalPagesForNav || isFetching}
                   onClick={() => setPage((p) => p + 1)}
                 >
-                  Suivant
+                  Next
                   <ChevronRight className="ml-1 h-4 w-4" aria-hidden />
                 </Button>
               </div>

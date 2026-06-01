@@ -32,6 +32,9 @@ const GradientDefs = (
 
 const RANGES: readonly PayoutPerfUiRange[] = ["1M", "3M", "1an"] as const;
 
+/** Display labels (the values stay as union members used in logic). */
+const RANGE_LABELS: Record<PayoutPerfUiRange, string> = { "1M": "1M", "3M": "3M", "1an": "1Y" };
+
 function getYAxisConfig(maxValue: number) {
   if (!Number.isFinite(maxValue) || maxValue <= 0) {
     return { domainMax: 100, ticks: [0, 25, 50, 75, 100] };
@@ -76,7 +79,7 @@ export interface PerformanceErrorUIProps {
 
 /** Inline error state for payout performance fetch failures (retry + message). */
 export function PerformanceErrorUI({ message, onRetry, isRetrying }: PerformanceErrorUIProps) {
-  const detail = message.trim() || "Une erreur est survenue lors du chargement des données.";
+  const detail = message.trim() || "An error occurred while loading the data.";
   return (
     <div
       className="flex min-h-[min(22rem,55vw)] flex-col items-center justify-center gap-4 rounded-2xl bg-pale-violet/50 px-6 py-10 text-center"
@@ -87,7 +90,7 @@ export function PerformanceErrorUI({ message, onRetry, isRetrying }: Performance
         <AlertCircle className="h-5 w-5" aria-hidden />
       </div>
       <div className="max-w-md space-y-1">
-        <p className="text-sm font-black tracking-tight text-deep-violet">Impossible de charger la performance</p>
+        <p className="text-sm font-black tracking-tight text-deep-violet">Unable to load performance</p>
         <p className="text-xs font-medium text-deep-violet">{detail}</p>
       </div>
       <Button
@@ -99,7 +102,7 @@ export function PerformanceErrorUI({ message, onRetry, isRetrying }: Performance
         disabled={isRetrying}
       >
         <RefreshCw className={cn("mr-2 h-4 w-4", isRetrying && "animate-spin")} aria-hidden />
-        Réessayer
+        Retry
       </Button>
     </div>
   );
@@ -121,14 +124,14 @@ export function PerformanceChart({
     <section className="rounded-3xl border border-gray-100 bg-white p-6 shadow-[0_2px_16px_rgb(0,0,0,0.05)] sm:p-8">
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h2 className="text-xl font-bold tracking-tight text-dark-green">Performance générale</h2>
-          <p className="mt-1 text-sm font-medium text-dark-green/80">Évolution du PnL retirable global</p>
+          <h2 className="text-xl font-bold tracking-tight text-dark-green">Overall performance</h2>
+          <p className="mt-1 text-sm font-medium text-dark-green/80">Global withdrawable PnL trend</p>
         </div>
 
         <div
           className="ml-auto flex shrink-0 items-center gap-1 rounded-xl bg-water-green p-1 sm:ml-0"
           role="tablist"
-          aria-label="Période"
+          aria-label="Period"
         >
           {RANGES.map((key) => (
             <button
@@ -144,7 +147,7 @@ export function PerformanceChart({
                 isPending && !isError && "cursor-wait opacity-60"
               )}
             >
-              {key}
+              {RANGE_LABELS[key]}
             </button>
           ))}
         </div>
@@ -212,7 +215,7 @@ export function PerformanceChart({
         <div className="mt-6 flex flex-wrap items-center justify-center gap-8">
           <div className="flex items-center gap-2">
             <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-dark-green" />
-            <span className="text-sm font-semibold text-[#1b3b1a]/80">PnL retirable</span>
+            <span className="text-sm font-semibold text-[#1b3b1a]/80">Withdrawable PnL</span>
           </div>
         </div>
       ) : null}

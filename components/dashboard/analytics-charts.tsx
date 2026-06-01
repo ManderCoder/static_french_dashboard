@@ -29,7 +29,7 @@ import type { WinLoss, DailyPnlEntry } from "@/types/dashboard";
 
 function formatCurrency(value: number): string {
   return value
-    .toLocaleString("fr-FR", { minimumFractionDigits: 0, maximumFractionDigits: 0 })
+    .toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 0 })
     .replace(/\u202f/g, " ");
 }
 
@@ -108,8 +108,8 @@ export const GlobalPerformanceChart = memo(function GlobalPerformanceChart({
   if (chartData.length === 0) {
     return (
       <div className="flex h-full w-full flex-col items-center justify-center rounded-3xl bg-water-green p-6 text-center">
-        <p className="text-sm font-black text-dark-green">Aucune donnée de performance</p>
-        <p className="text-xs text-dark-green/80 mt-1 max-w-[200px]">Aucun trade n'est enregistré pour la période sélectionnée.</p>
+        <p className="text-sm font-black text-dark-green">No performance data</p>
+        <p className="text-xs text-dark-green/80 mt-1 max-w-[200px]">No trades recorded for the selected period.</p>
       </div>
     );
   }
@@ -333,7 +333,7 @@ export function GlobalAnalysisChartsRow({
             </div>
             <div className="flex items-center gap-1.5">
               <span className="h-2 w-2 rounded-full bg-[#d4e4a0]" />
-              <span className="text-[10px] font-semibold text-dark-green/60">80% restant</span>
+              <span className="text-[10px] font-semibold text-dark-green/60">Remaining 80%</span>
             </div>
           </div>
         </div>
@@ -346,13 +346,13 @@ export function GlobalAnalysisChartsRow({
             </span>
           </div>
           <div className={rowContainerClass}>
-            <span className={labelClass}>80% restant</span>
+            <span className={labelClass}>Remaining 80%</span>
             <span className={valueClass}>
               {bottom80Pnl >= 0 ? "+" : ""} {formatCurrency(bottom80Pnl)} $
             </span>
           </div>
           <div className={rowContainerClass}>
-            <span className={labelClass}>Meilleur trade</span>
+            <span className={labelClass}>Best trade</span>
             <span className={valueClass}>
               {bestUsd == null
                 ? "—"
@@ -360,7 +360,7 @@ export function GlobalAnalysisChartsRow({
             </span>
           </div>
           <div className={rowContainerClass}>
-            <span className={labelClass}>Pire trade</span>
+            <span className={labelClass}>Worst trade</span>
             {worstUsd == null ? (
               <span className={valueClass}>—</span>
             ) : (
@@ -388,15 +388,15 @@ export function GlobalAnalysisChartsRow({
         <div className={dividerClass} />
         <div className="flex flex-col gap-1">
           <div className={rowContainerClass}>
-            <span className={labelClass}>Gain moyen</span>
+            <span className={labelClass}>Average gain</span>
             <span className={valueClass}>{winLoss.avgGain}</span>
           </div>
           <div className={rowContainerClass}>
-            <span className={labelClass}>Perte moyenne</span>
+            <span className={labelClass}>Average loss</span>
             <span className={valueClass}>{winLoss.avgLoss > 0 ? `-${winLoss.avgLoss}` : winLoss.avgLoss}</span>
           </div>
           <div className={rowContainerClass}>
-            <span className={labelClass}>PnL moyen par trade</span>
+            <span className={labelClass}>Average PnL per trade</span>
             <span className={valueClass}>{winLoss.avgPnlPerTrade}</span>
           </div>
         </div>
@@ -417,7 +417,7 @@ export const DailyPnlBarChart = memo(function DailyPnlBarChart({
 }) {
   const chartData = useMemo(() => {
     return dailyPnl.map((entry, index) => ({
-      name: `Jour ${index + 1}`,
+      name: `Day ${index + 1}`,
       pnl: entry.realizedPnlUsd,
       trades: entry.tradeCount,
     }));
@@ -434,17 +434,17 @@ export const DailyPnlBarChart = memo(function DailyPnlBarChart({
         );
   const pnlBound = Math.ceil(maxAbs / 100) * 100;
 
-  // Échelle dédiée aux barres "trades" : indépendante du PnL pour qu'elles
-  // soient bien visibles. Domaine symétrique => le zéro reste aligné avec
-  // l'axe PnL (lui aussi symétrique), donc les barres partent de la même base.
+  // Scale dedicated to the "trades" bars: independent of PnL so they
+  // are clearly visible. Symmetric domain => zero stays aligned with
+  // the PnL axis (also symmetric), so the bars start from the same base.
   const maxTrades = Math.max(...chartData.map((d) => d.trades), 1);
   const tradesBound = Math.max(2, Math.ceil(maxTrades * 1.15));
 
   if (chartData.length === 0) {
     return (
       <div className="flex h-full min-h-[200px] w-full flex-col items-center justify-center rounded-3xl bg-water-green p-6 text-center">
-        <p className="text-sm font-black text-dark-green">Aucune donnée</p>
-        <p className="text-xs text-dark-green/80 mt-1 max-w-[200px]">Aucune activité de trading enregistrée sur cette période.</p>
+        <p className="text-sm font-black text-dark-green">No data</p>
+        <p className="text-xs text-dark-green/80 mt-1 max-w-[200px]">No trading activity recorded for this period.</p>
       </div>
     );
   }
@@ -473,8 +473,8 @@ export const DailyPnlBarChart = memo(function DailyPnlBarChart({
           domain={[-pnlBound, pnlBound]}
           tickFormatter={(v) => (typeof v === "number" ? v.toLocaleString() : String(v))}
         />
-        {/* Axe secondaire (caché) dédié aux barres "trades" : échelle propre
-            pour les agrandir, sans afficher d'axe ni rien changer visuellement. */}
+        {/* Secondary (hidden) axis dedicated to the "trades" bars: its own scale
+            to enlarge them, without showing an axis or changing anything visually. */}
         <YAxis
           yAxisId="trades"
           hide

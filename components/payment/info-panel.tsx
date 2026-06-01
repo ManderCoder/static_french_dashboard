@@ -8,11 +8,11 @@ interface InfoPanelProps {
 
 export function InfoPanel({ label, value, className }: InfoPanelProps) {
   const bgClass =
-    label === "Montant retiré"
+    label === "Withdrawn amount"
       ? "bg-water-green"
-      : label === "Montant retirable"
+      : label === "Withdrawable amount"
         ? "bg-lime-green"
-        : label === "Capital après demande"
+        : label === "Capital after request"
           ? "bg-neon-green"
           : "bg-water-green";
 

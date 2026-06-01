@@ -15,17 +15,17 @@ import { cn } from "@/lib/utils";
 
 function formatCurrency(value: number): string {
   return value
-    .toLocaleString("fr-FR", { minimumFractionDigits: 0, maximumFractionDigits: 0 })
+    .toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 0 })
     .replace(/\u202f/g, " ");
 }
 
 const DAY_FR: Record<string, string> = {
-  Monday: "Lun", Tuesday: "Mar", Wednesday: "Mer", Thursday: "Jeu", Friday: "Ven", Saturday: "Sam", Sunday: "Dim",
-  Mon: "Lun", Tue: "Mar", Wed: "Mer", Thu: "Jeu", Fri: "Ven", Sat: "Sam", Sun: "Dim",
-  Mo: "Lun", Tu: "Mar", We: "Mer", Th: "Jeu", Fr: "Ven", Sa: "Sam", Su: "Dim",
-  Lundi: "Lun", Mardi: "Mar", Mercredi: "Mer", Jeudi: "Jeu", Vendredi: "Ven", Samedi: "Sam", Dimanche: "Dim",
-  "1": "Lun", "2": "Mar", "3": "Mer", "4": "Jeu", "5": "Ven", "6": "Sam", "7": "Dim",
-  "0": "Dim",
+  Monday: "Mon", Tuesday: "Tue", Wednesday: "Wed", Thursday: "Thu", Friday: "Fri", Saturday: "Sat", Sunday: "Sun",
+  Mon: "Mon", Tue: "Tue", Wed: "Wed", Thu: "Thu", Fri: "Fri", Sat: "Sat", Sun: "Sun",
+  Mo: "Mon", Tu: "Tue", We: "Wed", Th: "Thu", Fr: "Fri", Sa: "Sat", Su: "Sun",
+  Lundi: "Mon", Mardi: "Tue", Mercredi: "Wed", Jeudi: "Thu", Vendredi: "Fri", Samedi: "Sat", Dimanche: "Sun",
+  "1": "Mon", "2": "Tue", "3": "Wed", "4": "Thu", "5": "Fri", "6": "Sat", "7": "Sun",
+  "0": "Sun",
 };
 
 function toDayFr(raw: string): string {
@@ -39,7 +39,7 @@ const Top20Pie = memo(function Top20Pie({ percent }: { percent: number }) {
   const restValue = Math.max(0, 100 - percent);
   const data = [
     { name: "Top 20%", value: top20Value },
-    { name: "80% restant", value: restValue },
+    { name: "Remaining 80%", value: restValue },
   ];
   return (
     <div className="flex w-full flex-col items-center gap-4">
@@ -66,7 +66,7 @@ const Top20Pie = memo(function Top20Pie({ percent }: { percent: number }) {
           <span className="text-[24px] font-black leading-none tracking-tight text-[#1b3b1a] sm:text-[28px]">
             {top20Value > 0 ? "+" : ""}{top20Value}%
           </span>
-          <span className="mt-1  font-bold  text-dark-green/50">Du total</span>
+          <span className="mt-1  font-bold  text-dark-green/50">Of total</span>
         </div>
       </div>
       <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5">
@@ -76,7 +76,7 @@ const Top20Pie = memo(function Top20Pie({ percent }: { percent: number }) {
         </div>
         <div className="flex items-center gap-1.5">
           <span className="h-2.5 w-2.5 rounded-full bg-neon-green" />
-          <span className="text-[11px] font-semibold text-dark-green/70">80% restant</span>
+          <span className="text-[11px] font-semibold text-dark-green/70">Remaining 80%</span>
         </div>
       </div>
     </div>
@@ -157,7 +157,7 @@ export const DetailedPerformanceRow = memo(function DetailedPerformanceRow({
         <div className={cardOuterClass}>
           <div className="mb-5 flex flex-col gap-0">
             <h3 className="text-base font-bold tracking-tight text-dark-green sm:text-lg">PnL TOP 20 %</h3>
-            <span className="text-xs font-semibold text-dark-green/80 tracking-tight">Contribution des meilleurs trades</span>
+            <span className="text-xs font-semibold text-dark-green/80 tracking-tight">Contribution of the best trades</span>
           </div>
 
           <div className="flex min-h-0 flex-1 items-center justify-center py-2 sm:py-4">
@@ -173,13 +173,13 @@ export const DetailedPerformanceRow = memo(function DetailedPerformanceRow({
                 </span>
               </div>
               <div className="flex items-center justify-between gap-2">
-                <span className="truncate text-xs font-semibold text-dark-green/80">80% restant</span>
+                <span className="truncate text-xs font-semibold text-dark-green/80">Remaining 80%</span>
                 <span className="whitespace-nowrap text-xs font-black text-[#1b3b1a]">
                   {bottom80Pnl >= 0 ? "+" : ""} {formatCurrency(bottom80Pnl)} $
                 </span>
               </div>
               <div className="flex items-center justify-between gap-2">
-                <span className="truncate text-xs font-semibold text-dark-green/80">Meilleur trade</span>
+                <span className="truncate text-xs font-semibold text-dark-green/80">Best trade</span>
                 <span className="whitespace-nowrap text-xs font-black text-dark-green">
                   {bestUsd == null
                     ? "—"
@@ -187,7 +187,7 @@ export const DetailedPerformanceRow = memo(function DetailedPerformanceRow({
                 </span>
               </div>
               <div className="flex items-center justify-between gap-2">
-                <span className="truncate text-xs font-semibold text-dark-green/80">Pire trade</span>
+                <span className="truncate text-xs font-semibold text-dark-green/80">Worst trade</span>
                 {worstUsd == null ? (
                   <span className="whitespace-nowrap text-xs font-black text-dark-green">—</span>
                 ) : (
@@ -207,14 +207,14 @@ export const DetailedPerformanceRow = memo(function DetailedPerformanceRow({
 
         <div className={cardOuterClass}>
           <div className="flex flex-col gap-0 mb-5">
-            <h3 className="text-base font-bold tracking-tight text-dark-green sm:text-lg">Performance par instrument</h3>
-            <p className="text-xs font-semibold text-dark-green/80 tracking-tight">Vos actifs les plus et moins rentables</p>
+            <h3 className="text-base font-bold tracking-tight text-dark-green sm:text-lg">Performance by instrument</h3>
+            <p className="text-xs font-semibold text-dark-green/80 tracking-tight">Your most and least profitable assets</p>
           </div>
           <div className="mt-2 flex min-h-[220px] min-w-0 flex-1 flex-col">
             {assetChartData.length === 0 ? (
               <div className="flex h-full min-h-[200px] w-full flex-col items-center justify-center rounded-3xl bg-water-green p-6 text-center">
-                <p className="text-sm font-black text-dark-green">Aucune donnée</p>
-                <p className="text-xs font-medium text-dark-green/80 mt-1 max-w-[200px]">Aucun instrument n'a été tradé sur cette période.</p>
+                <p className="text-sm font-black text-dark-green">No data</p>
+                <p className="text-xs font-medium text-dark-green/80 mt-1 max-w-[200px]">No instrument was traded during this period.</p>
               </div>
             ) : (
               <ChartContainer config={{ pnl: { label: "PnL" } }} className="aspect-auto h-full min-h-0 w-full min-w-0">
@@ -265,19 +265,19 @@ export const DetailedPerformanceRow = memo(function DetailedPerformanceRow({
       <div className={`${cardOuterClass} md:col-span-2 lg:col-span-1`}>
         <div className="mb-6 flex shrink-0 flex-col items-start justify-between gap-4 sm:mb-8 sm:flex-row sm:items-center">
           <div className="mb-5 flex flex-col gap-0">
-            <h3 className="text-base font-bold tracking-tight text-dark-green sm:text-lg">Rythme hebdomadaire</h3>
-            <span className="text-xs font-semibold text-dark-green/80 tracking-tight">Vos jours les plus rentables en moyenne</span>
+            <h3 className="text-base font-bold tracking-tight text-dark-green sm:text-lg">Weekly rhythm</h3>
+            <span className="text-xs font-semibold text-dark-green/80 tracking-tight">Your most profitable days on average</span>
           </div>
         </div>
 
         <div className="flex min-h-[220px] min-w-0 flex-1 flex-col sm:min-h-[240px]">
           {weekdayChartData.length === 0 ? (
             <div className="flex h-full min-h-[200px] w-full flex-col items-center justify-center rounded-3xl bg-water-green p-6 text-center">
-              <p className="text-sm font-black text-dark-green">Aucune donnée</p>
-              <p className="text-xs font-medium text-dark-green/80 mt-1 max-w-[200px]">Aucun trade n'a été enregistré pour analyser le rythme.</p>
+              <p className="text-sm font-black text-dark-green">No data</p>
+              <p className="text-xs font-medium text-dark-green/80 mt-1 max-w-[200px]">No trades recorded to analyze the rhythm.</p>
             </div>
           ) : (
-            <ChartContainer config={{ pnl: { label: "PnL Moyen" } }} className="aspect-auto h-full min-h-0 w-full min-w-0">
+            <ChartContainer config={{ pnl: { label: "Average PnL" } }} className="aspect-auto h-full min-h-0 w-full min-w-0">
               <BarChart data={weekdayChartData} margin={{ top: 20, right: 8, left: -8, bottom: 10 }}>
                 <CartesianGrid
                   strokeDasharray="3 3"

@@ -49,8 +49,8 @@ export default function DashboardContent() {
   const currentAccount = uploadedAccounts.find((a) => a.id === selectedAccount);
   const rithmicAccountId = currentAccount?.rithmicAccountId ?? "";
 
-  // En phase broker (compte financé), il n'y a plus de challenge : on masque
-  // la section « Informations Challenge » (jauges d'objectifs).
+  // In the broker phase (funded account), there is no longer a challenge: we hide
+  // the "Challenge Information" section (objective gauges).
   const isBrokerAccount = (currentAccount?.stage ?? "").toLowerCase().includes("broker");
 
   const dashboardDateQuery = resolveDashboardQueryRange({
@@ -158,7 +158,7 @@ export default function DashboardContent() {
 
             <div className="flex min-w-0 flex-row items-center gap-1.5 sm:gap-2">
               <span className="shrink-0 whitespace-nowrap text-xs font-medium tracking-tight text-dark-green/80 sm:text-sm">
-                Statut&nbsp;:
+                Status&nbsp;:
               </span>
               {isLoading ? (
                 <div className="flex min-w-0 flex-none w-fit items-center gap-1.5 rounded-full border border-[#fce9fc]/60 bg-white px-2 py-0.5 shadow-[0_2px_10px_rgba(27,59,26,0.06)] sm:px-2.5 sm:py-1">
@@ -170,12 +170,12 @@ export default function DashboardContent() {
                   {currentAccount?.isActive ? (
                     <>
                       <span className="inline-flex h-2 w-2 shrink-0 rounded-full bg-neon-green" aria-hidden />
-                      <span className="min-w-0 truncate">Actif</span>
+                      <span className="min-w-0 truncate">Active</span>
                     </>
                   ) : (
                     <>
                       <span className="inline-flex h-2 w-2 shrink-0 rounded-full bg-soft-yellow" aria-hidden />
-                      <span className="min-w-0 truncate">Inactif</span>
+                      <span className="min-w-0 truncate">Inactive</span>
                     </>
                   )}
                 </span>

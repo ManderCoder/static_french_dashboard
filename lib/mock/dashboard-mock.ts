@@ -100,7 +100,7 @@ const ACCOUNT_CONFIGS: AccountConfig[] = [
       rithmicAccountId: 'DEMO-001',
       planCode: 'PRO',
       tier: 'PRO',
-      stage: 'Évaluation',
+      stage: 'Evaluation',
       displayLabel: 'TWF_Q0VNT0E1',
       initialBalance: 0,
       isActive: true,
