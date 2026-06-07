@@ -80,7 +80,7 @@ export function HistoriqueDemandes() {
   return (
     <section className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-[0_2px_16px_rgb(0,0,0,0.05)]">
       <header className="flex flex-wrap items-center justify-between gap-3 px-6 py-5">
-        <h3 className="text-lg font-black tracking-tight text-dark-green">
+        <h3 className="text-lg font-black tracking-tight text-deep-violet">
           Request history
         </h3>
         <span className="rounded-full bg-lavender px-3 py-1 text-xs font-bold text-deep-violet">

@@ -318,17 +318,9 @@ function DateColumnFilter({
 }
 
 function SymbolBadge({ symbol }: { symbol: string }) {
-  const isNQ = symbol.includes("NQ");
-  const isES = symbol.includes("ES");
-  const isMNQ = symbol.includes("MNQ");
+  // Teinte uniforme pour tous les symboles (plus de fond plus foncé pour NQ/ES).
   return (
-    <span className={cn(
-      "inline-flex items-center rounded-md px-2 py-0.5 text-[10px] font-black tracking-wider",
-      isNQ && !isMNQ && "bg-deep-violet/10 text-deep-violet",
-      isMNQ && "bg-lavender/50 text-deep-violet",
-      isES && "bg-deep-violet/10 text-deep-violet",
-      !isNQ && !isES && "bg-deep-violet/6 text-deep-violet/70"
-    )}>
+    <span className="inline-flex items-center rounded-md bg-deep-violet/6 px-2 py-0.5 text-[10px] font-black tracking-wider text-deep-violet/70">
       {symbol}
     </span>
   );

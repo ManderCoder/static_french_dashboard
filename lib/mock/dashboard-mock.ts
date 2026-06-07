@@ -93,11 +93,11 @@ interface AccountConfig {
 }
 
 const ACCOUNT_CONFIGS: AccountConfig[] = [
-  /* ---- DEMO-001 : Évaluation 50K --------------------------------------- */
+  /* ---- TWF_Q0VNT0E1 : Évaluation 50K --------------------------------------- */
   {
     account: {
-      id: 'DEMO-001',
-      rithmicAccountId: 'DEMO-001',
+      id: 'TWF_Q0VNT0E1',
+      rithmicAccountId: 'TWF_Q0VNT0E1',
       planCode: 'PRO',
       tier: 'PRO',
       stage: 'Evaluation',
@@ -200,11 +200,11 @@ const ACCOUNT_CONFIGS: AccountConfig[] = [
     },
   },
 
-  /* ---- DEMO-002 : Préparation 100K ------------------------------------- */
+  /* ---- TWF_Q0VNT0E2 : Préparation 100K ------------------------------------- */
   {
     account: {
-      id: 'DEMO-002',
-      rithmicAccountId: 'DEMO-002',
+      id: 'TWF_Q0VNT0E2',
+      rithmicAccountId: 'TWF_Q0VNT0E2',
       planCode: 'EXPERT',
       tier: 'EXPERT',
       stage: 'PREPARATION',
@@ -307,11 +307,11 @@ const ACCOUNT_CONFIGS: AccountConfig[] = [
     },
   },
 
-  /* ---- DEMO-003 : Broker (financé) — pas d'« Informations Challenge » --- */
+  /* ---- TWF_Q0VNT0E3 : Broker (financé) — pas d'« Informations Challenge » --- */
   {
     account: {
-      id: 'DEMO-003',
-      rithmicAccountId: 'DEMO-003',
+      id: 'TWF_Q0VNT0E3',
+      rithmicAccountId: 'TWF_Q0VNT0E3',
       planCode: 'BROKER',
       tier: '100K',
       stage: 'Broker',
@@ -599,13 +599,13 @@ function buildDailyPnl(trades: RecentTrade[]): DailyPnlEntry[] {
     }));
 }
 
-function buildSeries(accountId: string): PerformancePnlSeries {
-  const trades = tradesFor(accountId).sort(byExitAsc);
+function buildSeriesFrom(accountId: string, trades: RecentTrade[]): PerformancePnlSeries {
+  const sorted = [...trades].sort(byExitAsc);
   const points = [
-    { tradeIndex: 0, tradeTimeUtc: trades[0]?.entryTimeUtc ?? '2026-01-01T00:00:00.000Z', pnlUsd: 0 },
+    { tradeIndex: 0, tradeTimeUtc: sorted[0]?.entryTimeUtc ?? '2026-01-01T00:00:00.000Z', pnlUsd: 0 },
   ];
   let cum = 0;
-  trades.forEach((t, i) => {
+  sorted.forEach((t, i) => {
     cum += t.realizedPnlUsd;
     points.push({ tradeIndex: i + 1, tradeTimeUtc: t.exitTimeUtc, pnlUsd: round0(cum) });
   });
@@ -616,11 +616,33 @@ const ALL_DATES = ALL_TRADES.flatMap((t) => [t.entryDateUtc, t.exitDateUtc]).sor
 const FROM_DATE = ALL_DATES[0] ?? '2026-01-01';
 const TO_DATE = ALL_DATES[ALL_DATES.length - 1] ?? '2026-05-31';
 
+/* -----------------------------------------------------------------------------
+ *  Filtrage par plage de dates (day / week / month / custom).
+ *  Les dates sont des `YYYY-MM-DD` => comparaison lexicographique sûre.
+ *  `range` null/undefined => aucun filtre (toute la période).
+ * -------------------------------------------------------------------------- */
+export type MockDateRange = { fromDate?: string; toDate?: string } | null | undefined;
+
+function inDateRange(t: RecentTrade, range: MockDateRange): boolean {
+  if (!range) return true;
+  if (range.fromDate && t.entryDateUtc < range.fromDate) return false;
+  if (range.toDate && t.entryDateUtc > range.toDate) return false;
+  return true;
+}
+
+function tradesForRange(accountId: string, range: MockDateRange): RecentTrade[] {
+  return tradesFor(accountId).filter((t) => inDateRange(t, range));
+}
+
+/** Dernière date de trade. Sert d'ancre aux presets day/week/month en mode mock :
+ *  les trades sont historiques, une ancre « aujourd'hui » tomberait dans le vide. */
+export const MOCK_LATEST_TRADE_DATE = TO_DATE;
+
 /* =============================================================================
  *  4) EXPORTS consommés par les services API
  *     dailyPnl (histogramme) = dérivé des trades ; le reste = metrics (manuel).
  * ========================================================================== */
-export function getMockDashboard(accountId: string): Dashboard {
+export function getMockDashboard(accountId: string, range?: MockDateRange): Dashboard {
   const cfg =
     ACCOUNT_CONFIGS.find((c) => c.account.rithmicAccountId === accountId) ?? ACCOUNT_CONFIGS[0];
   const { account, rules, metrics: m } = cfg;
@@ -699,7 +721,7 @@ export function getMockDashboard(accountId: string): Dashboard {
     tradesReport,
     winLoss,
     dailyAnalysis: {
-      dailyPnl: buildDailyPnl(tradesFor(account.rithmicAccountId)), // histogramme (dérivé)
+      dailyPnl: buildDailyPnl(tradesForRange(account.rithmicAccountId, range)), // histogramme (dérivé, filtré par plage)
       pnlBySymbol: m.pnlBySymbol,
       pnlByWeekday: m.pnlByWeekday,
       drawdownRemaining: m.drawdownRemaining,
@@ -709,13 +731,29 @@ export function getMockDashboard(accountId: string): Dashboard {
   };
 }
 
-export function mockTradesResponse(accountId: string): DashboardTradesResponse {
-  const trades = tradesFor(accountId);
-  return { fromDate: FROM_DATE, toDate: TO_DATE, count: trades.length, trades };
+export function mockTradesResponse(
+  accountId: string,
+  range?: MockDateRange,
+): DashboardTradesResponse {
+  const trades = tradesForRange(accountId, range);
+  return {
+    fromDate: range?.fromDate ?? FROM_DATE,
+    toDate: range?.toDate ?? TO_DATE,
+    count: trades.length,
+    trades,
+  };
 }
 
-export const MOCK_PERFORMANCE_PNL: PerformancePnlResponse = {
-  fromDate: FROM_DATE,
-  toDate: TO_DATE,
-  series: ACCOUNT_CONFIGS.map((c) => buildSeries(c.account.rithmicAccountId)),
-};
+/** Courbe d'équité (Performance PnL) construite depuis les trades filtrés par plage. */
+export function getMockPerformancePnl(range?: MockDateRange): PerformancePnlResponse {
+  return {
+    fromDate: range?.fromDate ?? FROM_DATE,
+    toDate: range?.toDate ?? TO_DATE,
+    series: ACCOUNT_CONFIGS.map((c) =>
+      buildSeriesFrom(c.account.rithmicAccountId, tradesForRange(c.account.rithmicAccountId, range)),
+    ),
+  };
+}
+
+/** Période complète (rétro-compat / défaut sans filtre). */
+export const MOCK_PERFORMANCE_PNL: PerformancePnlResponse = getMockPerformancePnl();

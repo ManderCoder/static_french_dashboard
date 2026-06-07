@@ -58,7 +58,7 @@ const Top20Pie = memo(function Top20Pie({ percent }: { percent: number }) {
               paddingAngle={5}
             >
               <Cell fill="var(--color-dark-green, #25440c)" />
-              <Cell fill="var(--color-neon-green, #bef264)" />
+              <Cell fill="var(--color-neon-green, #b9ff99)" />
             </Pie>
           </PieChart>
         </ResponsiveContainer>
@@ -250,8 +250,8 @@ export const DetailedPerformanceRow = memo(function DetailedPerformanceRow({
                         key={`asset-cell-${index}`}
                         fill={
                           entry.pnl >= 0
-                            ? "var(--color-neon-green, #bef264)"
-                            : "var(--color-dark-green, #1b3b1a)"
+                            ? "var(--color-neon-green, #b9ff99)"
+                            : "var(--color-dark-green, #25440c)"
                         }
                       />
                     ))}
@@ -310,8 +310,8 @@ export const DetailedPerformanceRow = memo(function DetailedPerformanceRow({
                       key={`avg-pnl-cell-${index}`}
                       fill={
                         entry.pnl >= 0
-                          ? "var(--color-neon-green, #bef264)"
-                          : "var(--color-dark-green, #1b3b1a)"
+                          ? "var(--color-neon-green, #b9ff99)"
+                          : "var(--color-dark-green, #25440c)"
                       }
                     />
                   ))}

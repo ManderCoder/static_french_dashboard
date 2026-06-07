@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { startOfDay } from "date-fns";
+import { startOfDay, parseISO } from "date-fns";
+import { USE_MOCK_DATA, MOCK_LATEST_TRADE_DATE } from "@/lib/mock/dashboard-mock";
 import { DateFilter, type DateRange } from "@/components/ui/date-filter";
 import { Skeleton } from "@/components/ui/skeleton";
 import { PhaseDropdown } from "@/components/dashboard/phase-dropdown";
@@ -53,10 +54,15 @@ export default function DashboardContent() {
   // the "Challenge Information" section (objective gauges).
   const isBrokerAccount = (currentAccount?.stage ?? "").toLowerCase().includes("broker");
 
+  // En mode mock, les trades sont historiques : on ancre les presets day/week/month
+  // sur la dernière date de trade pour que les périodes contiennent des données.
+  const presetAnchor = USE_MOCK_DATA ? parseISO(MOCK_LATEST_TRADE_DATE) : undefined;
+
   const dashboardDateQuery = resolveDashboardQueryRange({
     dateRange,
     customStartDate: customStart,
     customEndDate: customEnd,
+    anchorDate: presetAnchor,
   });
 
   const dashboardQueryIncomplete = Boolean(rithmicAccountId) && dashboardDateQuery === null;
@@ -69,7 +75,7 @@ export default function DashboardContent() {
 
   const handleDateRangeChange = (range: DateRange) => {
     if (range === "custom" && dateRange !== "custom") {
-      const seed = presetRange(dateRange, startOfDay(new Date()));
+      const seed = presetRange(dateRange, startOfDay(presetAnchor ?? new Date()));
       setCustomStart(seed.fromDate ?? "");
       setCustomEnd(seed.toDate ?? "");
     }

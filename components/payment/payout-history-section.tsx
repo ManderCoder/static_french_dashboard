@@ -27,12 +27,11 @@ const RANGES: HistoRange[] = ["1an", "2ans", "Tout"];
 /** Display labels (the values stay as HistoRange members used in logic). */
 const RANGE_LABELS: Record<HistoRange, string> = { "1an": "1Y", "2ans": "2Y", Tout: "All" };
 
+// Palette officielle : vert foncé, vert lime, vert d'eau (dans l'ordre des comptes).
 const FALLBACK_BAR_COLORS = [
-  "#2d5a27",
-  "#7cb342",
-  "#5a9148",
-  "#8bc48a",
-  "#4caf50",
+  "#25440c", // vert foncé
+  "#ddffb7", // vert lime
+  "#b9ff99", // vert d'eau
 ];
 
 function resolveBarColor(accountKey: string, index: number): string {

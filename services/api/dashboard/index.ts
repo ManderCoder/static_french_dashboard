@@ -8,7 +8,7 @@ import type {
 import {
   USE_MOCK_DATA,
   getMockDashboard,
-  MOCK_PERFORMANCE_PNL,
+  getMockPerformancePnl,
   mockTradesResponse,
 } from "@/lib/mock/dashboard-mock";
 
@@ -36,7 +36,7 @@ export function hasDashboardQueryDates(
 
 export const dashboardApi = {
   getDashboard: (accountId: string, range: DashboardDateQueryParams): Promise<Dashboard> => {
-    if (USE_MOCK_DATA) return Promise.resolve(getMockDashboard(accountId));
+    if (USE_MOCK_DATA) return Promise.resolve(getMockDashboard(accountId, range));
     return api.get<Dashboard>(`/api/dashboard/${accountId}`, {
       params: { fromDate: range.fromDate, toDate: range.toDate },
     });
@@ -45,7 +45,7 @@ export const dashboardApi = {
     accountId: string,
     range: DashboardDateQueryParams,
   ): Promise<DashboardTradesResponse> => {
-    if (USE_MOCK_DATA) return Promise.resolve(mockTradesResponse(accountId));
+    if (USE_MOCK_DATA) return Promise.resolve(mockTradesResponse(accountId, range));
     return api.get<DashboardTradesResponse>("/api/dashboard/trades", {
       params: {
         accountId,
@@ -58,7 +58,7 @@ export const dashboardApi = {
     accountIds: string[],
     range: DashboardDateQueryParams,
   ): Promise<PerformancePnlResponse> => {
-    if (USE_MOCK_DATA) return Promise.resolve(MOCK_PERFORMANCE_PNL);
+    if (USE_MOCK_DATA) return Promise.resolve(getMockPerformancePnl(range));
     const params: Record<string, string> = {};
     if (range.fromDate !== undefined) params.fromDate = range.fromDate;
     if (range.toDate !== undefined) params.toDate = range.toDate;

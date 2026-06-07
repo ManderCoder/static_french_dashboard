@@ -57,8 +57,12 @@ export function resolveDashboardQueryRange(input: {
   dateRange: DashboardDateRangeMode;
   customStartDate?: string;
   customEndDate?: string;
+  /** Jour de référence des presets (défaut: aujourd'hui). En mode mock on passe
+   *  la dernière date de trade pour que day/week/month tombent sur des périodes
+   *  réellement peuplées. */
+  anchorDate?: Date;
 }): { fromDate?: string; toDate?: string } | null {
-  const { dateRange, customStartDate = "", customEndDate = "" } = input;
+  const { dateRange, customStartDate = "", customEndDate = "", anchorDate } = input;
 
   if (dateRange === "custom") {
     const from = customStartDate.trim();
@@ -67,5 +71,5 @@ export function resolveDashboardQueryRange(input: {
     return normalizeOrderedRange(from, to);
   }
 
-  return presetRange(dateRange, startOfDay(new Date()));
+  return presetRange(dateRange, startOfDay(anchorDate ?? new Date()));
 }

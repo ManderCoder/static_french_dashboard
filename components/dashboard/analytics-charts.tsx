@@ -1,6 +1,8 @@
 "use client";
 
 import { memo, useMemo } from "react";
+import { format, parseISO } from "date-fns";
+import { enUS } from "date-fns/locale";
 import {
   LineChart,
   Line,
@@ -105,6 +107,10 @@ export const GlobalPerformanceChart = memo(function GlobalPerformanceChart({
 
   const isMulti = series.length > 1;
 
+  // Fixed numeric interval => X-axis labels are evenly (homogeneously) spaced,
+  // instead of letting Recharts drop ticks at irregular indices.
+  const xTickInterval = Math.max(0, Math.ceil(chartData.length / 8) - 1);
+
   if (chartData.length === 0) {
     return (
       <div className="flex h-full w-full flex-col items-center justify-center rounded-3xl bg-water-green p-6 text-center">
@@ -121,8 +127,7 @@ export const GlobalPerformanceChart = memo(function GlobalPerformanceChart({
       tickLine={false}
       dy={10}
       height={32}
-      interval="preserveStartEnd"
-      minTickGap={4}
+      interval={xTickInterval}
       padding={{ left: 2, right: 6 }}
       tick={({ x, y, payload }) => {
         if (payload?.value == null) {
@@ -130,7 +135,7 @@ export const GlobalPerformanceChart = memo(function GlobalPerformanceChart({
         }
         const v = String(payload.value);
         return (
-          <g transform={`translate(${x},${y})`}>
+          <g transform={`translate( ${x},${y})`}>
             <text
               x={0}
               y={0}
@@ -184,7 +189,7 @@ export const GlobalPerformanceChart = memo(function GlobalPerformanceChart({
       config={config}
       className={cn("aspect-auto h-full min-h-0 w-full", chartNoSelectClass)}
     >
-      <LineChart data={chartData} margin={{ top: 10, right: 8, left: -8, bottom: 4 }}>
+      <LineChart data={chartData} margin={{ top: 12, right: 12, left: 8, bottom: 4 }}>
         {pnlGrid}
         {pnlXAxis}
         <YAxis
@@ -193,8 +198,9 @@ export const GlobalPerformanceChart = memo(function GlobalPerformanceChart({
           tickLine={false}
           tick={{ fill: "#25440c", fontSize: 10, fontWeight: 600, opacity: 0.8 }}
           domain={[-bound, bound]}
-          tickFormatter={(v) => `$${v}`}
-          width={48}
+          tickFormatter={(v) => `${v < 0 ? "-" : ""}$${Math.abs(v)}`}
+          width={64}
+          tickMargin={6}
         />
         {buildPnlLines()}
       </LineChart>
@@ -406,8 +412,7 @@ export function GlobalAnalysisChartsRow({
 }
 
 const combinedDailyChartConfig = {
-  pnl: { label: "PnL", color: "var(--color-neon-green, #a3e635)" },
-  trades: { label: "Trades", color: "var(--color-dark-green, #1b3b1a)" },
+  pnl: { label: "PnL", color: "var(--color-dark-green, #25440c)" },
 } satisfies ChartConfig;
 
 export const DailyPnlBarChart = memo(function DailyPnlBarChart({
@@ -416,12 +421,15 @@ export const DailyPnlBarChart = memo(function DailyPnlBarChart({
   dailyPnl: DailyPnlEntry[];
 }) {
   const chartData = useMemo(() => {
-    return dailyPnl.map((entry, index) => ({
-      name: `Day ${index + 1}`,
+    return dailyPnl.map((entry) => ({
+      name: format(parseISO(entry.date), "MMM d", { locale: enUS }),
       pnl: entry.realizedPnlUsd,
       trades: entry.tradeCount,
     }));
   }, [dailyPnl]);
+
+  // Evenly thin out labels so dates don't overlap when there are many days.
+  const xTickInterval = Math.max(0, Math.ceil(chartData.length / 8) - 1);
 
   const pnlValues = chartData.map((d) => d.pnl);
   const maxAbs =
@@ -433,12 +441,6 @@ export const DailyPnlBarChart = memo(function DailyPnlBarChart({
           100
         );
   const pnlBound = Math.ceil(maxAbs / 100) * 100;
-
-  // Scale dedicated to the "trades" bars: independent of PnL so they
-  // are clearly visible. Symmetric domain => zero stays aligned with
-  // the PnL axis (also symmetric), so the bars start from the same base.
-  const maxTrades = Math.max(...chartData.map((d) => d.trades), 1);
-  const tradesBound = Math.max(2, Math.ceil(maxTrades * 1.15));
 
   if (chartData.length === 0) {
     return (
@@ -465,6 +467,8 @@ export const DailyPnlBarChart = memo(function DailyPnlBarChart({
           tickLine={false}
           tick={{ fill: "#2a4d25", fontSize: 9, fontWeight: 600, opacity: 0.7 }}
           dy={10}
+          interval={xTickInterval}
+          minTickGap={4}
         />
         <YAxis
           axisLine={false}
@@ -473,30 +477,49 @@ export const DailyPnlBarChart = memo(function DailyPnlBarChart({
           domain={[-pnlBound, pnlBound]}
           tickFormatter={(v) => (typeof v === "number" ? v.toLocaleString() : String(v))}
         />
-        {/* Secondary (hidden) axis dedicated to the "trades" bars: its own scale
-            to enlarge them, without showing an axis or changing anything visually. */}
-        <YAxis
-          yAxisId="trades"
-          hide
-          domain={[-tradesBound, tradesBound]}
-        />
         <ChartTooltip
           cursor={{ fill: "rgba(42, 77, 37, 0.04)" }}
-          content={<ChartTooltipContent />}
+          content={
+            <ChartTooltipContent
+              formatter={(value, _name, item) => {
+                const trades = (item?.payload as { trades?: number })?.trades ?? 0;
+                const pnl = typeof value === "number" ? value : Number(value);
+                return (
+                  <div className="flex w-full min-w-[7rem] flex-col gap-1">
+                    <div className="flex items-center justify-between gap-4">
+                      <span className="text-muted-foreground">PnL</span>
+                      <span className="font-mono font-medium tabular-nums text-foreground">
+                        {`${pnl < 0 ? "-" : ""}$${Math.abs(pnl).toLocaleString()}`}
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between gap-4">
+                      <span className="text-muted-foreground">Trades</span>
+                      <span className="font-mono font-medium tabular-nums text-foreground">
+                        {trades}
+                      </span>
+                    </div>
+                  </div>
+                );
+              }}
+            />
+          }
         />
         <Bar
           dataKey="pnl"
-          fill="var(--color-neon-green, #a3e635)"
-          radius={[6, 6, 0, 0]}
+          radius={[3, 3, 0, 0]}
           maxBarSize={26}
-        />
-        <Bar
-          dataKey="trades"
-          yAxisId="trades"
-          fill="var(--color-dark-green, #1b3b1a)"
-          radius={[6, 6, 0, 0]}
-          maxBarSize={26}
-        />
+        >
+          {chartData.map((entry, index) => (
+            <Cell
+              key={`pnl-${index}`}
+              fill={
+                entry.pnl < 0
+                  ? "var(--color-neon-green, #b9ff99)"
+                  : "var(--color-dark-green, #25440c)"
+              }
+            />
+          ))}
+        </Bar>
       </BarChart>
     </ChartContainer>
   );
@@ -508,7 +531,7 @@ export const AnalysisGauge = memo(function AnalysisGauge({
   value,
   percent,
   colorClass = "text-dark-green",
-  fillVar = "var(--color-neon-green, #a3e635)",
+  fillVar = "var(--color-neon-green, #b9ff99)",
   trackColor = "var(--color-dark-green, rgba(42, 77, 37, 0.06))",
 }: {
   label: string;

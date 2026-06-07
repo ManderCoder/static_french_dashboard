@@ -4,10 +4,7 @@ import { memo, useState, useEffect, useMemo, useCallback, useRef } from "react";
 import { Info, Sparkles, Layers, Lightbulb, Check, ChevronDown, Trophy, TrendingUp, Calendar, Shield, Ban, Activity } from "lucide-react";
 import { ResponsiveContainer, PieChart, Pie, Cell } from "recharts";
 import { cn } from "@/lib/utils";
-import {
-  sanitizeAccountDropdownLabel,
-  shortSelectedAccountLabel,
-} from "@/lib/account-dropdown-label";
+import { sanitizeAccountDropdownLabel } from "@/lib/account-dropdown-label";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   Tooltip,
@@ -870,7 +867,7 @@ function AccountDropdownSelector({
         return (
           <span
             key={id}
-            className="flex max-w-[140px] items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-bold leading-none sm:max-w-none"
+            className="flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-bold leading-none"
             style={{
               backgroundColor: palette.gradientStart,
               color: palette.stroke,
@@ -881,7 +878,7 @@ function AccountDropdownSelector({
               className="h-2 w-2 rounded-full shrink-0"
               style={{ backgroundColor: palette.stroke }}
             />
-            <span className="tabular-nums">{shortSelectedAccountLabel(account.displayLabel)}</span>
+            <span className="tabular-nums whitespace-nowrap">{cleaned}</span>
           </span>
         );
       })}
@@ -1258,16 +1255,6 @@ export function DailyAnalysisSection({
       <div className="group flex flex-col rounded-[2.5rem] border border-[#2a4d25]/5 bg-white p-4 shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] sm:p-6 lg:col-span-2 lg:p-8">
         <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
           <h3 className="text-lg font-bold text-dark-green">Trading Activity</h3>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12px] font-semibold text-dark-green/70">
-            <div className="flex items-center gap-1.5">
-              <span className="block h-2.5 w-2.5 rounded-full bg-[var(--color-neon-green,#a3e635)]" />
-              PnL
-            </div>
-            <div className="flex items-center gap-1.5">
-              <span className="block h-2.5 w-2.5 rounded-full bg-[var(--color-dark-green,#1b3b1a)]" />
-              Trades
-            </div>
-          </div>
         </div>
 
         <div className="mt-6 min-h-[300px] w-full flex-1 sm:mt-8 sm:min-h-[400px]">

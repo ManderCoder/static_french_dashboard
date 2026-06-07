@@ -70,7 +70,7 @@ export const PERFORMANCE_CHART_CONFIG = {
 export const HISTORIQUE_DATA: HistoriqueRow[] = [
   { id: 1, date: "2023-10-26", compte: "TWF_B4556D8", montant: "€5,000.00", percent: 67, statut: "Approved" },
   { id: 2, date: "2024-09-15", compte: "TWF_B4556D8", montant: "€2,500.00", percent: 100, statut: "Pending" },
-  { id: 3, date: "2024-08-02", compte: "TWF_XVC21BG", montant: "€1,000.00", percent: 50, statut: "Rejected" },
+  { id: 3, date: "2024-08-02", compte: "TWF_XVC21BG", montant: "€1,000.00", percent: 50, statut: "Pending" },
   { id: 4, date: "2021-07-21", compte: "TWF_B4556D8", montant: "€3,200.00", percent: 80, statut: "Approved" },
   { id: 5, date: "2023-06-18", compte: "TWF_XVC21BG", montant: "€1,500.00", percent: 75, statut: "Approved" },
   { id: 6, date: "2024-03-10", compte: "TWF_DD77801", montant: "€2,800.00", percent: 70, statut: "Approved" },

@@ -7,7 +7,7 @@ export function EmptyDashboardState() {
     <div className="flex min-h-[600px] w-full flex-col items-center justify-center rounded-[2.5rem] border border-[#2a4d25]/5 bg-white p-8 text-center shadow-[0_8px_30px_rgb(0,0,0,0.04)] sm:p-12 lg:p-16">
       <div className="relative mb-8 flex h-32 w-32 items-center justify-center">
         <div className="absolute inset-0 animate-pulse rounded-full bg-lime-green/20 blur-xl" />
-        <div className="relative z-10 flex h-24 w-24 items-center justify-center rounded-[2rem] bg-gradient-to-br from-lime-green to-[#a3e635] shadow-lg shadow-lime-green/30">
+        <div className="relative z-10 flex h-24 w-24 items-center justify-center rounded-[2rem] bg-gradient-to-br from-lime-green to-[#b9ff99] shadow-lg shadow-lime-green/30">
           <LineChart className="h-10 w-10 text-dark-green" strokeWidth={2} />
         </div>
         

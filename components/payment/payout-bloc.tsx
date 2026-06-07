@@ -514,7 +514,7 @@ export function PayoutBloc() {
             ) : (
               <>
                 SEND REQUEST
-                <div className="h-1.5 w-1.5 rounded-full bg-[#bef264]" />
+                <div className="h-1.5 w-1.5 rounded-full bg-[#b9ff99]" />
               </>
             )}
           </button>
