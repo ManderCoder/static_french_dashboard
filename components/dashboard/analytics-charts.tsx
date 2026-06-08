@@ -133,7 +133,7 @@ export const GlobalPerformanceChart = memo(function GlobalPerformanceChart({
     }
 
     for (let i = 0; i < maxT; i++) {
-      const point: Record<string, unknown> = { name: `T${i + 1}` };
+      const point: Record<string, unknown> = { name: `${i + 1}` };
       for (const s of series) {
         if (i < s.points.length) {
           const val = Math.round(s.points[i].pnlUsd * 100) / 100;
