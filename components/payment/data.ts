@@ -28,7 +28,7 @@ export const ACCOUNTS = [
 export const ACCOUNT_INFO_MAP = new Map<string, AccountInfo>([
   ["85720", { withdrawn: 6210, withdrawable: 7850, capital: 7850 }],
   ["85721", { withdrawn: 3200, withdrawable: 4500, capital: 4500 }],
-  ["85722", { withdrawn: 800, withdrawable: 2100, capital: 2100 }],
+  ["85722", { withdrawn: 800, withdrawable: 2200, capital: 2100 }],
 ]);
 
 export const PERFORMANCE_DATA: Record<
@@ -68,13 +68,13 @@ export const PERFORMANCE_CHART_CONFIG = {
 } satisfies ChartConfig;
 
 export const HISTORIQUE_DATA: HistoriqueRow[] = [
-  { id: 1, date: "2023-10-26", compte: "TWF_B4556D8", montant: "€5,000.00", percent: 67, statut: "Approved" },
-  { id: 2, date: "2024-09-15", compte: "TWF_B4556D8", montant: "€2,500.00", percent: 100, statut: "Pending" },
-  { id: 3, date: "2024-08-02", compte: "TWF_XVC21BG", montant: "€1,000.00", percent: 50, statut: "Pending" },
-  { id: 4, date: "2021-07-21", compte: "TWF_B4556D8", montant: "€3,200.00", percent: 80, statut: "Approved" },
-  { id: 5, date: "2023-06-18", compte: "TWF_XVC21BG", montant: "€1,500.00", percent: 75, statut: "Approved" },
-  { id: 6, date: "2024-03-10", compte: "TWF_DD77801", montant: "€2,800.00", percent: 70, statut: "Approved" },
-  { id: 7, date: "2022-11-05", compte: "TWF_DD77801", montant: "€1,200.00", percent: 60, statut: "Approved" },
+  { id: 1, date: "2023-10-26", compte: "TWF_B4556D8", montant: "€5,000.00", percent: 50, statut: "Approved" },
+  { id: 2, date: "2024-09-15", compte: "TWF_B4556D8", montant: "€2,500.00", percent: 45, statut: "Pending" },
+  { id: 3, date: "2024-08-02", compte: "TWF_XVC21BG", montant: "€1,000.00", percent: 63, statut: "Pending" },
+  { id: 4, date: "2021-07-21", compte: "TWF_B4556D8", montant: "€3,200.00", percent: 50, statut: "Approved" },
+  { id: 5, date: "2023-06-18", compte: "TWF_XVC21BG", montant: "€1,500.00", percent: 55, statut: "Approved" },
+  { id: 6, date: "2024-03-10", compte: "TWF_DD77801", montant: "€2,800.00", percent: 40, statut: "Approved" },
+  { id: 7, date: "2022-11-05", compte: "TWF_DD77801", montant: "€1,200.00", percent: 46, statut: "Approved" },
 ];
 
 export function fmt(n: number) {

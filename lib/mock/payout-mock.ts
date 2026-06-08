@@ -41,9 +41,9 @@ export const MOCK_PAYOUT_ACCOUNTS: PayoutAccount[] = [
     tradingAccountId: 'TWF_Q0VNT0E3',
     rithmicAccountId: 'TWF_Q0VNT0E3',
     label: 'TWF_Q0VNT0E3',
-    capitalUsd: 104200,       // = balance courante du compte broker
-    initialBalanceUsd: 100000,
-    pnlRetirableUsd: 3780,    // montant retirable maintenant (90% du PnL 4200)
+    capitalUsd: 15200,        // = initial 10000 + profit 5200
+    initialBalanceUsd: 10000,
+    pnlRetirableUsd: 5200,    // = profit du compte (15200 - 10000)
     pendingPayoutUsd: 500,    // demande en attente
     lastPayoutAtUtc: '2026-04-12T10:00:00.000Z',
     profitSplitPercent: 90,
@@ -53,9 +53,9 @@ export const MOCK_PAYOUT_ACCOUNTS: PayoutAccount[] = [
     tradingAccountId: 'TWF_Q0VNT0E4',
     rithmicAccountId: 'TWF_Q0VNT0E4',
     label: 'TWF_Q0VNT0E4',
-    capitalUsd: 158400,       // initial 150000 + PnL 8400
-    initialBalanceUsd: 150000,
-    pnlRetirableUsd: 7560,    // 90% du PnL 8400
+    capitalUsd: 7300,        // = initial 5000 + profit 2300
+    initialBalanceUsd: 5000,
+    pnlRetirableUsd: 2300,    // = profit du compte (7300 - 5000)
     pendingPayoutUsd: 0,      // aucune demande en attente
     lastPayoutAtUtc: '2026-05-05T10:00:00.000Z',
     profitSplitPercent: 90,
@@ -65,9 +65,9 @@ export const MOCK_PAYOUT_ACCOUNTS: PayoutAccount[] = [
     tradingAccountId: 'TWF_Q0VNT0E5',
     rithmicAccountId: 'TWF_Q0VNT0E5',
     label: 'TWF_Q0VNT0E5',
-    capitalUsd: 52600,        // initial 50000 + PnL 2600
-    initialBalanceUsd: 50000,
-    pnlRetirableUsd: 2340,    // 90% du PnL 2600
+    capitalUsd: 3610,         // = initial 2500 + profit 1110 
+    initialBalanceUsd: 2500,
+    pnlRetirableUsd: 1110,    // = profit du compte (5100 - 2500)
     pendingPayoutUsd: 400,    // demande en attente (req-8)
     lastPayoutAtUtc: '2026-03-20T10:00:00.000Z',
     profitSplitPercent: 90,
@@ -79,13 +79,13 @@ export const MOCK_PAYOUT_ACCOUNTS: PayoutAccount[] = [
  *  2) RÉSUMÉ (4 stats en haut de page)
  * -------------------------------------------------------------------------- */
 export const MOCK_PAYOUT_SUMMARY: PayoutSummary = {
-  totalPnlAllAccounts: 15200,    // PnL cumulé : 4200 (E3) + 8400 (E4) + 2600 (E5)
+  totalPnlAllAccounts: 8610,    // PnL cumulé : 5200 (E3) + 2300 (E4) + 1110 (E5)
   payoutCount: 7,                // nb de demandes « Approved » : 3 (E3) + 2 (E4) + 2 (E5)
-  totalWithdrawn: 6230,          // net approuvé : (1080+720+270) + (1600+1200) + (850+510)
+  totalWithdrawn: 5623,          // net approuvé : (1080+720+270) + (1600+1200) + (850+510)
   activeBrokerAccountCount: 3,
-  totalWithdrawable: 13680,      // somme pnlRetirableUsd : 3780 + 7560 + 2340 (split 90 %)
-  totalCurrentBalance: 315200,   // somme capitalUsd : 104200 + 158400 + 52600
-  totalInitialBalance: 300000,   // somme initialBalanceUsd : 100000 + 150000 + 50000
+  totalWithdrawable: 8610,      // somme pnlRetirableUsd = profits : 5200 + 2300 + 1110
+  totalCurrentBalance: 26110,    // somme capitalUsd : 15200 + 7300 + 3610
+  totalInitialBalance: 17500,    // somme initialBalanceUsd : 10000 + 5000 + 2500
   pendingPayoutAmount: 900,      // somme pendingPayoutUsd : 500 (E3) + 0 (E4) + 400 (E5)
 };
 
@@ -95,43 +95,43 @@ export const MOCK_PAYOUT_SUMMARY: PayoutSummary = {
  * -------------------------------------------------------------------------- */
 export const MOCK_PAYOUT_REQUESTS: PayoutRequestItem[] = [
   {
-    id: 'req-1', amountUsd: 1200, netAmountUsd: 1080, status: 'Approved',
+    id: 'req-1', amountUsd: 1200, netAmountUsd: 1110, status: 'Approved',
     adminNotes: null, requestedAtUtc: '2026-04-10T09:00:00.000Z',
     processedAtUtc: '2026-04-11T09:00:00.000Z', completedAtUtc: '2026-04-12T10:00:00.000Z',
-    tradingAccountId: 'TWF_Q0VNT0E3', rithmicAccountId: 'TWF_Q0VNT0E3', retirablePercent: 80,
+    tradingAccountId: 'TWF_Q0VNT0E3', rithmicAccountId: 'TWF_Q0VNT0E3', retirablePercent: 55,
   },
   {
     id: 'req-2', amountUsd: 800, netAmountUsd: 720, status: 'Approved',
     adminNotes: null, requestedAtUtc: '2026-04-10T09:30:00.000Z',
     processedAtUtc: '2026-04-11T09:30:00.000Z', completedAtUtc: '2026-04-12T10:30:00.000Z',
-    tradingAccountId: 'TWF_Q0VNT0E3', rithmicAccountId: 'TWF_Q0VNT0E3', retirablePercent: 78,
+    tradingAccountId: 'TWF_Q0VNT0E3', rithmicAccountId: 'TWF_Q0VNT0E3', retirablePercent: 52,
   },
   {
     id: 'req-3', amountUsd: 500, netAmountUsd: 450, status: 'Pending',
     adminNotes: null, requestedAtUtc: '2026-05-28T14:00:00.000Z',
     processedAtUtc: null, completedAtUtc: null,
-    tradingAccountId: 'TWF_Q0VNT0E3', rithmicAccountId: 'TWF_Q0VNT0E3', retirablePercent: 82,
+    tradingAccountId: 'TWF_Q0VNT0E3', rithmicAccountId: 'TWF_Q0VNT0E3', retirablePercent: 45,
   },
   {
     // Anciennement Rejected → désormais Approved (complété).
     id: 'req-4', amountUsd: 300, netAmountUsd: 270, status: 'Approved',
     adminNotes: null, requestedAtUtc: '2026-03-15T11:00:00.000Z',
     processedAtUtc: '2026-03-16T11:00:00.000Z', completedAtUtc: '2026-03-17T10:00:00.000Z',
-    tradingAccountId: 'TWF_Q0VNT0E3', rithmicAccountId: 'TWF_Q0VNT0E3', retirablePercent: 90,
+    tradingAccountId: 'TWF_Q0VNT0E3', rithmicAccountId: 'TWF_Q0VNT0E3', retirablePercent: 52,
   },
 
   // --- Compte broker TWF_Q0VNT0E4 ---
   {
-    id: 'req-5', amountUsd: 2000, netAmountUsd: 1600, status: 'Approved',
+    id: 'req-5', amountUsd: 1050, netAmountUsd: 1035, status: 'Approved',
     adminNotes: null, requestedAtUtc: '2026-05-03T09:00:00.000Z',
     processedAtUtc: '2026-05-04T09:00:00.000Z', completedAtUtc: '2026-05-05T10:00:00.000Z',
-    tradingAccountId: 'TWF_Q0VNT0E4', rithmicAccountId: 'TWF_Q0VNT0E4', retirablePercent: 80,
+    tradingAccountId: 'TWF_Q0VNT0E4', rithmicAccountId: 'TWF_Q0VNT0E4', retirablePercent: 41,
   },
   {
-    id: 'req-6', amountUsd: 1500, netAmountUsd: 1200, status: 'Approved',
+    id: 'req-6', amountUsd: 1000, netAmountUsd: 900, status: 'Approved',
     adminNotes: null, requestedAtUtc: '2026-05-03T09:30:00.000Z',
     processedAtUtc: '2026-05-04T09:30:00.000Z', completedAtUtc: '2026-05-05T10:30:00.000Z',
-    tradingAccountId: 'TWF_Q0VNT0E4', rithmicAccountId: 'TWF_Q0VNT0E4', retirablePercent: 75,
+    tradingAccountId: 'TWF_Q0VNT0E4', rithmicAccountId: 'TWF_Q0VNT0E4', retirablePercent: 62,
   },
 
   // --- Compte broker TWF_Q0VNT0E5 ---
@@ -139,21 +139,21 @@ export const MOCK_PAYOUT_REQUESTS: PayoutRequestItem[] = [
     id: 'req-7', amountUsd: 1000, netAmountUsd: 850, status: 'Approved',
     adminNotes: null, requestedAtUtc: '2026-03-18T09:00:00.000Z',
     processedAtUtc: '2026-03-19T09:00:00.000Z', completedAtUtc: '2026-03-20T10:00:00.000Z',
-    tradingAccountId: 'TWF_Q0VNT0E5', rithmicAccountId: 'TWF_Q0VNT0E5', retirablePercent: 85,
+    tradingAccountId: 'TWF_Q0VNT0E5', rithmicAccountId: 'TWF_Q0VNT0E5', retirablePercent: 60,
   },
   {
     // Payout le plus récent (30 mai) → reste en Pending.
     id: 'req-8', amountUsd: 400, netAmountUsd: 340, status: 'Pending',
     adminNotes: null, requestedAtUtc: '2026-05-30T14:00:00.000Z',
     processedAtUtc: null, completedAtUtc: null,
-    tradingAccountId: 'TWF_Q0VNT0E5', rithmicAccountId: 'TWF_Q0VNT0E5', retirablePercent: 88,
+    tradingAccountId: 'TWF_Q0VNT0E5', rithmicAccountId: 'TWF_Q0VNT0E5', retirablePercent: 54,
   },
   {
     // Anciennement Rejected → désormais Approved (complété).
     id: 'req-9', amountUsd: 600, netAmountUsd: 510, status: 'Approved',
     adminNotes: null, requestedAtUtc: '2026-02-10T11:00:00.000Z',
     processedAtUtc: '2026-02-11T11:00:00.000Z', completedAtUtc: '2026-02-12T10:00:00.000Z',
-    tradingAccountId: 'TWF_Q0VNT0E5', rithmicAccountId: 'TWF_Q0VNT0E5', retirablePercent: 83,
+    tradingAccountId: 'TWF_Q0VNT0E5', rithmicAccountId: 'TWF_Q0VNT0E5', retirablePercent: 50,
   },
 ];
 
@@ -193,26 +193,26 @@ export const MOCK_PAYOUT_HISTORY: PayoutHistoryChartResponse = {
  *     `withdrawableUsd` = montant retirable cumulé à la date.
  * -------------------------------------------------------------------------- */
 export const MOCK_PAYOUT_PERFORMANCE: Record<PayoutPerformancePeriod, PayoutPerformancePoint[]> = {
-  // Montant retirable cumulé (3 comptes broker) — converge vers totalWithdrawable 13680.
+  // Montant retirable cumulé (3 comptes broker) — converge vers totalWithdrawable / TOTAL PNL 8610.
   '1M': [
-    { date: '2026-05-04', label: 'W1', withdrawableUsd: 10000 },
-    { date: '2026-05-11', label: 'W2', withdrawableUsd: 11400 },
-    { date: '2026-05-18', label: 'W3', withdrawableUsd: 12600 },
-    { date: '2026-05-25', label: 'W4', withdrawableUsd: 13680 },
+    { date: '2026-05-04', label: 'W1', withdrawableUsd: 6300 },
+    { date: '2026-05-11', label: 'W2', withdrawableUsd: 7200 },
+    { date: '2026-05-18', label: 'W3', withdrawableUsd: 7950 },
+    { date: '2026-05-25', label: 'W4', withdrawableUsd: 8610 },
   ],
   '3M': [
-    { date: '2026-03-01', label: 'MAR', withdrawableUsd: 7800 },
-    { date: '2026-04-01', label: 'APR', withdrawableUsd: 10900 },
-    { date: '2026-05-01', label: 'MAY', withdrawableUsd: 13680 },
+    { date: '2026-03-01', label: 'MAR', withdrawableUsd: 5000 },
+    { date: '2026-04-01', label: 'APR', withdrawableUsd: 6900 },
+    { date: '2026-05-01', label: 'MAY', withdrawableUsd: 8610 },
   ],
   '1Y': [
-    { date: '2025-06-01', label: 'JUN', withdrawableUsd: 1700 },
-    { date: '2025-08-01', label: 'AUG', withdrawableUsd: 3600 },
-    { date: '2025-10-01', label: 'OCT', withdrawableUsd: 6000 },
-    { date: '2025-12-01', label: 'DEC', withdrawableUsd: 8400 },
-    { date: '2026-02-01', label: 'FEB', withdrawableUsd: 10300 },
-    { date: '2026-04-01', label: 'APR', withdrawableUsd: 12100 },
-    { date: '2026-05-01', label: 'MAY', withdrawableUsd: 13680 },
+    { date: '2025-06-01', label: 'JUN', withdrawableUsd: 1100 },
+    { date: '2025-08-01', label: 'AUG', withdrawableUsd: 2300 },
+    { date: '2025-10-01', label: 'OCT', withdrawableUsd: 3800 },
+    { date: '2025-12-01', label: 'DEC', withdrawableUsd: 5300 },
+    { date: '2026-02-01', label: 'FEB', withdrawableUsd: 6500 },
+    { date: '2026-04-01', label: 'APR', withdrawableUsd: 7600 },
+    { date: '2026-05-01', label: 'MAY', withdrawableUsd: 8610 },
   ],
 };
 

@@ -498,7 +498,7 @@ export function PayoutHistorySection() {
               <ResponsiveContainer width="100%" height={280}>
                 <BarChart
                   data={chartRows}
-                  margin={{ top: 8, right: 8, left: -12, bottom: 0 }}
+                  margin={{ top: 8, right: 8, left: 4, bottom: 0 }}
                   barGap={2}
                 >
                   <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e8e8e8" />
@@ -516,7 +516,8 @@ export function PayoutHistorySection() {
                     ticks={yTicks}
                     tick={{ fill: "#1b3b1a", fontSize: 10, fontWeight: 600, opacity: 0.6 }}
                     tickFormatter={yTickFormatter}
-                    width={36}
+                    width={52}
+                    tickMargin={6}
                   />
                   <Tooltip
                     content={<BarTooltipContent />}
@@ -528,7 +529,7 @@ export function PayoutHistorySection() {
                       dataKey={acc.key}
                       stackId="payout"
                       fill={acc.color}
-                      radius={[0, 0, 0, 0]}
+                      radius={[3, 3, 0, 0]}
                       maxBarSize={28}
                     />
                   ))}

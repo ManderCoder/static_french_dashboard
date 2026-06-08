@@ -49,13 +49,65 @@ export const ACCOUNT_PALETTE = [
 export type PerformanceChartSeries = {
   accountId: string;
   label: string;
-  points: Array<{ tradeIndex: number; pnlUsd: number }>;
+  points: Array<{ tradeIndex: number; pnlUsd: number; tradeTimeUtc?: string }>;
   colorIndex: number;
 };
 
 // Avoid axis tick text / labels being selected while interacting; SVG needs explicit rules.
 const chartNoSelectClass =
   "select-none [user-select:none] [-webkit-user-select:none] [&_svg]:select-none [&_svg_text]:select-none [&_svg_tspan]:select-none [&_.recharts-layer]:select-none";
+
+type PerfTooltipItem = {
+  value?: number;
+  color?: string;
+  name?: string;
+  dataKey?: string | number;
+  payload?: { __time?: string } & Record<string, unknown>;
+};
+
+function PerformanceTooltip({
+  active,
+  payload,
+}: {
+  active?: boolean;
+  payload?: PerfTooltipItem[];
+}) {
+  if (!active || !payload?.length) return null;
+  const time = payload[0]?.payload?.__time;
+  let header = "";
+  if (time) {
+    try {
+      header = format(parseISO(time), "yyyy-MM-dd HH:mm");
+    } catch {
+      header = "";
+    }
+  }
+  const isMultiSeries = payload.length > 1;
+  return (
+    <div className="rounded-lg bg-[var(--color-lime-green,#ddffb7)] px-3 py-2 shadow-xl">
+      {header && (
+        <div className="mb-1 text-[11px] font-semibold text-dark-green/90">{header}</div>
+      )}
+      {payload.map((item, i) => {
+        const v = typeof item.value === "number" ? item.value : 0;
+        return (
+          <div key={i} className="flex items-center gap-2">
+            <span
+              className="h-2.5 w-2.5 shrink-0 rounded-[3px]"
+              style={{ backgroundColor: item.color ?? "#25440c" }}
+            />
+            <span className="text-[11px] font-medium text-dark-green/70">
+              {isMultiSeries ? item.name : "PnL"}
+            </span>
+            <span className="ml-auto pl-3 text-[11px] font-bold tabular-nums text-dark-green">
+              {`${v < 0 ? "-" : ""}$${Math.abs(v).toLocaleString()}`}
+            </span>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
 
 export const GlobalPerformanceChart = memo(function GlobalPerformanceChart({
   series,
@@ -87,6 +139,10 @@ export const GlobalPerformanceChart = memo(function GlobalPerformanceChart({
           const val = Math.round(s.points[i].pnlUsd * 100) / 100;
           point[s.accountId] = val;
           pnlVals.push(val);
+          // Heure du trade (1er compte présent à cet index) pour l'en-tête du tooltip.
+          if (point.__time == null && s.points[i].tradeTimeUtc) {
+            point.__time = s.points[i].tradeTimeUtc;
+          }
         }
       }
       data.push(point);
@@ -172,12 +228,13 @@ export const GlobalPerformanceChart = memo(function GlobalPerformanceChart({
       return (
         <Line
           key={s.accountId}
-          type="linear"
+          type="monotone"
           dataKey={s.accountId}
           stroke={palette.stroke}
           strokeWidth={isMulti ? 2.5 : 3}
-          dot={false}
-          activeDot={false}
+          // Un point discret par trade matérialisé sur la courbe (cœur blanc + cercle coloré).
+          dot={{ r: 2, fill: "#ffffff", stroke: palette.stroke, strokeWidth: 1.2 }}
+          activeDot={{ r: 4.5, fill: palette.stroke, stroke: "#ffffff", strokeWidth: 1.5 }}
           isAnimationActive={false}
           connectNulls={false}
         />
@@ -201,6 +258,10 @@ export const GlobalPerformanceChart = memo(function GlobalPerformanceChart({
           tickFormatter={(v) => `${v < 0 ? "-" : ""}$${Math.abs(v)}`}
           width={64}
           tickMargin={6}
+        />
+        <ChartTooltip
+          cursor={{ stroke: "#25440c", strokeOpacity: 0.25, strokeWidth: 1 }}
+          content={<PerformanceTooltip />}
         />
         {buildPnlLines()}
       </LineChart>
