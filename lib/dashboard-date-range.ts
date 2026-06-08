@@ -4,13 +4,15 @@ import {
   endOfWeek,
   startOfMonth,
   endOfMonth,
+  startOfYear,
+  endOfYear,
   format,
 } from "date-fns";
 
 const ISO_DAY = "yyyy-MM-dd";
 
 /** Mirrors `DateRange` in `@/components/ui/date-filter` (kept here to avoid client-only imports). */
-export type DashboardDateRangeMode = "" | "day" | "week" | "month" | "custom";
+export type DashboardDateRangeMode = "" | "day" | "week" | "month" | "year" | "custom";
 
 /** Monday as first day — aligned with ISO / common EU calendars. */
 const WEEK_OPTS = { weekStartsOn: 1 as const };
@@ -34,6 +36,11 @@ export function presetRange(
   if (preset === "week") {
     const from = startOfWeek(day, WEEK_OPTS);
     const to = endOfWeek(day, WEEK_OPTS);
+    return { fromDate: formatDashboardApiDate(from), toDate: formatDashboardApiDate(to) };
+  }
+  if (preset === "year") {
+    const from = startOfYear(day);
+    const to = endOfYear(day);
     return { fromDate: formatDashboardApiDate(from), toDate: formatDashboardApiDate(to) };
   }
   const from = startOfMonth(day);

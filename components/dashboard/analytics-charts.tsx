@@ -182,9 +182,17 @@ export const GlobalPerformanceChart = memo(function GlobalPerformanceChart({
       axisLine={false}
       tickLine={false}
       dy={10}
-      height={32}
+      height={48}
       interval={xTickInterval}
       padding={{ left: 2, right: 6 }}
+      label={{
+        value: "Number of trades",
+        position: "insideBottom",
+        offset: 2,
+        fill: "#25440c",
+        fontSize: 11,
+        fontWeight: 700,
+      }}
       tick={({ x, y, payload }) => {
         if (payload?.value == null) {
           return <g />;
@@ -222,6 +230,10 @@ export const GlobalPerformanceChart = memo(function GlobalPerformanceChart({
     </>
   );
 
+  // Décision globale : si UNE seule courbe dépasse 100 points, toutes les courbes
+  // passent en style lissé (sans points). Sinon, chaque trade est matérialisé.
+  const showDots = series.every((s) => s.points.length <= 100);
+
   const buildPnlLines = () =>
     series.map((s) => {
       const palette = ACCOUNT_PALETTE[s.colorIndex % ACCOUNT_PALETTE.length];
@@ -232,8 +244,11 @@ export const GlobalPerformanceChart = memo(function GlobalPerformanceChart({
           dataKey={s.accountId}
           stroke={palette.stroke}
           strokeWidth={isMulti ? 2.5 : 3}
-          // Un point discret par trade matérialisé sur la courbe (cœur blanc + cercle coloré).
-          dot={{ r: 2, fill: "#ffffff", stroke: palette.stroke, strokeWidth: 1.2 }}
+          dot={
+            showDots
+              ? { r: 2, fill: "#ffffff", stroke: palette.stroke, strokeWidth: 1.2 }
+              : false
+          }
           activeDot={{ r: 4.5, fill: palette.stroke, stroke: "#ffffff", strokeWidth: 1.5 }}
           isAnimationActive={false}
           connectNulls={false}

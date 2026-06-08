@@ -14,7 +14,7 @@ import "react-date-range/dist/theme/default.css";
 import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/hooks/use-mobile";
 
-export type DateRange = "" | "day" | "week" | "month" | "custom";
+export type DateRange = "" | "day" | "week" | "month" | "year" | "custom";
 
 interface DateRangeOption {
   value: DateRange;
@@ -33,6 +33,7 @@ const dateRangeOptions: DateRangeOption[] = [
   { value: "day", label: "Day" },
   { value: "week", label: "Week" },
   { value: "month", label: "Month" },
+  { value: "year", label: "Year" },
   { value: "custom", label: "Custom" },
 ];
 
