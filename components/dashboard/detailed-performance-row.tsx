@@ -19,6 +19,23 @@ function formatCurrency(value: number): string {
     .replace(/\u202f/g, " ");
 }
 
+/** `$` devant la valeur (signe avant le `$` pour les n\u00e9gatifs). */
+function formatUsdSigned(value: unknown): string {
+  const n = typeof value === "number" ? value : Number(value);
+  const safe = Number.isFinite(n) ? n : 0;
+  return `${safe < 0 ? "-" : ""}$${Math.abs(safe).toLocaleString("en-US")}`;
+}
+
+/** Ligne de tooltip PnL : label coll\u00e9 \u00e0 gauche (sous le titre) + valeur en `$` \u00e0 droite. */
+function pnlTooltipRow(value: unknown) {
+  return (
+    <div className="flex w-full items-center justify-between gap-8">
+      <span className="font-medium">PnL</span>
+      <span className="font-mono font-bold tabular-nums">{formatUsdSigned(value)}</span>
+    </div>
+  );
+}
+
 const DAY_FR: Record<string, string> = {
   Monday: "Mon", Tuesday: "Tue", Wednesday: "Wed", Thursday: "Thu", Friday: "Fri", Saturday: "Sat", Sunday: "Sun",
   Mon: "Mon", Tue: "Tue", Wed: "Wed", Thu: "Thu", Fri: "Fri", Sat: "Sat", Sun: "Sun",
@@ -58,7 +75,7 @@ const Top20Pie = memo(function Top20Pie({ percent }: { percent: number }) {
               paddingAngle={5}
             >
               <Cell fill="var(--color-dark-green, #25440c)" />
-              <Cell fill="var(--color-neon-green, #b9ff99)" />
+              <Cell fill="var(--color-lime-green, #ddffb7)" />
             </Pie>
           </PieChart>
         </ResponsiveContainer>
@@ -75,7 +92,7 @@ const Top20Pie = memo(function Top20Pie({ percent }: { percent: number }) {
           <span className="text-[11px] font-semibold text-dark-green/70">Top 20% trades</span>
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-neon-green" />
+          <span className="h-2.5 w-2.5 rounded-full bg-lime-green" />
           <span className="text-[11px] font-semibold text-dark-green/70">Remaining 80%</span>
         </div>
       </div>
@@ -241,7 +258,13 @@ export const DetailedPerformanceRow = memo(function DetailedPerformanceRow({
                   />
                   <ChartTooltip
                     cursor={{ fill: "rgba(42, 77, 37, 0.04)" }}
-                    content={<ChartTooltipContent />}
+                    content={
+                      <ChartTooltipContent
+                        className="min-w-[10rem] border-[var(--color-lime-green,#ddffb7)] bg-[var(--color-lime-green,#ddffb7)] [&_*]:!text-dark-green"
+                        labelClassName="font-semibold"
+                        formatter={(value) => pnlTooltipRow(value)}
+                      />
+                    }
                   />
                   <ReferenceLine x={0} stroke="#2a4d25" strokeOpacity={0.2} />
                   <Bar dataKey="pnl" radius={[0, 4, 4, 0]} maxBarSize={32}>
@@ -302,7 +325,13 @@ export const DetailedPerformanceRow = memo(function DetailedPerformanceRow({
                 />
                 <ChartTooltip
                   cursor={{ fill: "rgba(42, 77, 37, 0.04)" }}
-                  content={<ChartTooltipContent />}
+                  content={
+                    <ChartTooltipContent
+                      className="min-w-[11rem] border-[var(--color-lime-green,#ddffb7)] bg-[var(--color-lime-green,#ddffb7)] [&_*]:!text-dark-green"
+                      labelClassName="font-semibold"
+                      formatter={(value) => pnlTooltipRow(value)}
+                    />
+                  }
                 />
                 <Bar dataKey="pnl" radius={[4, 4, 0, 0]} maxBarSize={50}>
                   {weekdayChartData.map((entry, index) => (

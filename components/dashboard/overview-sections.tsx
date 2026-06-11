@@ -68,6 +68,21 @@ function displayTierLabel(tier: string | undefined): string {
   return normalized;
 }
 
+/** PnL minimum (USD) à atteindre pour valider un jour de trading, selon le plan. */
+function minDailyValidationPnl(tier: string | undefined): number {
+  switch (tier?.trim().toLowerCase()) {
+    case "starter":
+    case "beginner":
+      return 100;
+    case "pro":
+      return 200;
+    case "expert":
+      return 400;
+    default:
+      return 0;
+  }
+}
+
 const GAUGE_META = [
   {
     key: "balanceFinale" as const,
@@ -158,6 +173,7 @@ export function MetricCardsSection({
 }) {
   const tierLabel = displayTierLabel(tier);
   const contracts = Number.isFinite(contractLimit) ? contractLimit : 0;
+  const minDailyPnl = minDailyValidationPnl(tier);
 
   if (isLoading || !gauges) {
     return (
@@ -170,6 +186,7 @@ export function MetricCardsSection({
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-semibold text-dark-green/80">
             <Skeleton className="h-4 w-20 rounded bg-[#2a4d25]/10" />
             <Skeleton className="h-4 w-24 rounded bg-[#2a4d25]/10" />
+            <Skeleton className="h-4 w-28 rounded bg-[#2a4d25]/10" />
           </div>
         </div>
         <div className="grid w-full min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
@@ -196,6 +213,9 @@ export function MetricCardsSection({
             <div className="flex items-center gap-2">
               Max contracts : <span className="text-dark-green ml-1">{contracts}</span>
               <Layers className="h-4 w-4 text-dark-green" />
+            </div>
+            <div>
+              Min daily PnL : <span className="text-dark-green ml-1">${minDailyPnl}</span>
             </div>
           </div>
         </div>

@@ -386,7 +386,7 @@ export function GlobalAnalysisChartsRow({
       <div className={cardOuterClass}>
         <h3 className={titleClass}>Win rate</h3>
         <div className="mt-8 flex flex-1 justify-center drop-shadow-sm">
-          <ReportPieChart percent={Math.round(winLoss.winRate)} label="Win rate" color="var(--color-neon-green)" />
+          <ReportPieChart percent={Math.round(winLoss.winRate)} label="Win rate" color="var(--color-lime-green)" />
         </div>
         <div className={dividerClass} />
         <div className="flex flex-col gap-1">
@@ -408,7 +408,7 @@ export function GlobalAnalysisChartsRow({
       <div className={cardOuterClass}>
         <h3 className={titleClass}>PnL Top 20%</h3>
         <div className="mt-8 flex flex-col flex-1 items-center gap-3">
-          <ReportPieChart percent={top20RingPercent} label="TOP 20%" color="var(--color-neon-green)" />
+          <ReportPieChart percent={top20RingPercent} label="TOP 20%" color="var(--color-lime-green)" />
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-1.5">
               <span className="h-2 w-2 rounded-full bg-dark-green" />
@@ -465,7 +465,7 @@ export function GlobalAnalysisChartsRow({
           <ReportPieChart
             percent={winLoss.gainLossPercent}
             label="Gain/Loss"
-            color="var(--color-neon-green)"
+            color="var(--color-lime-green)"
           />
         </div>
         <div className={dividerClass} />
@@ -558,6 +558,8 @@ export const DailyPnlBarChart = memo(function DailyPnlBarChart({
           cursor={{ fill: "rgba(42, 77, 37, 0.04)" }}
           content={
             <ChartTooltipContent
+              className="border-[var(--color-lime-green,#ddffb7)] bg-[var(--color-lime-green,#ddffb7)] [&_*]:!text-dark-green"
+              labelClassName="font-semibold"
               formatter={(value, _name, item) => {
                 const trades = (item?.payload as { trades?: number })?.trades ?? 0;
                 const pnl = typeof value === "number" ? value : Number(value);
@@ -565,13 +567,13 @@ export const DailyPnlBarChart = memo(function DailyPnlBarChart({
                   <div className="flex w-full min-w-[7rem] flex-col gap-1">
                     <div className="flex items-center justify-between gap-4">
                       <span className="text-muted-foreground">PnL</span>
-                      <span className="font-mono font-medium tabular-nums text-foreground">
+                      <span className="font-mono font-bold tabular-nums text-foreground">
                         {`${pnl < 0 ? "-" : ""}$${Math.abs(pnl).toLocaleString()}`}
                       </span>
                     </div>
                     <div className="flex items-center justify-between gap-4">
                       <span className="text-muted-foreground">Trades</span>
-                      <span className="font-mono font-medium tabular-nums text-foreground">
+                      <span className="font-mono font-bold tabular-nums text-foreground">
                         {trades}
                       </span>
                     </div>
