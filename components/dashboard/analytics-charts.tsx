@@ -40,7 +40,8 @@ export const ACCOUNT_PALETTE = [
   { stroke: "var(--color-deep-violet, #51003e)", gradientStart: "var(--color-pale-violet, #ffe9ff)" },
   { stroke: "var(--color-neon-green, #b9ff99)", gradientStart: "var(--color-dark-green, #25440c)" },
   { stroke: "var(--color-bronze, #3d3900)", gradientStart: "var(--color-soft-yellow, #fffc9c)" },
-  { stroke: "#0284c7", gradientStart: "#e0f2fe" },
+  // Compte E5 (5e position) : étiquette fond vert lime, écriture vert foncé.
+  { stroke: "var(--color-dark-green, #25440c)", gradientStart: "var(--color-lime-green, #ddffb7)" },
   { stroke: "#0d9488", gradientStart: "#ccfbf1" },
   { stroke: "#a21caf", gradientStart: "#fae8ff" },
   { stroke: "#1d4ed8", gradientStart: "#dbeafe" },

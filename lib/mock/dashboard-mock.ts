@@ -313,10 +313,10 @@ const ACCOUNT_CONFIGS: AccountConfig[] = [
       id: 'TWF_Q0VNT0E3',
       rithmicAccountId: 'TWF_Q0VNT0E3',
       planCode: 'BROKER',
-      tier: '100K',
+      tier: '10K',
       stage: 'Broker',
       displayLabel: 'TWF_Q0VNT0E3',
-      initialBalance: 100000,
+      initialBalance: 10000,
       isActive: true,
       provisioningStatus: 'Completed',
       lifecycleStatus: 'Funded',
@@ -333,27 +333,27 @@ const ACCOUNT_CONFIGS: AccountConfig[] = [
       requiredDailyProfitThreshold: 0,
       inactivityDays: 30,
     },
-    trades: { count: 230, wins: 150, avgWin: 130, avgLoss: -150 },
+    trades: { count: 230, wins: 150, avgWin: 120, avgLoss: -160 }, // somme = 5200 (= profit payment)
     metrics: {
       gauges: {
-        balanceFinale: { percent: 0, current: 17750, target: 10000, label: 'Balance finale' },
+        balanceFinale: { percent: 0, current: 15200, target: 10000, label: 'Balance finale' },
         tradingDays: { percent: 0, current: 0, target: 0, label: 'Jours de trading' },
         drawdown: { percent: 25, current: 1000, target: 4000, label: 'Drawdown' },
         dailyLoss: { percent: 16, current: 400, target: 2500, label: 'Perte journalière' },
       },
       summary: {
-        currentBalance: 17750,
+        currentBalance: 15200,   // = startingBalance 10000 + totalPnl 5200 (= capital payment)
         startingBalance: 10000,
-        totalPnl: 7500,
-        profitFactor: 1.63,
-        grossProfit: 19500,
-        grossLoss: -12000,
+        totalPnl: 5200,          // = profit payment E3
+        profitFactor: 1.41,
+        grossProfit: 18000,      // 150 gains × 120
+        grossLoss: -12800,       // 80 pertes × -160
         commission: 720,
         commissionPercentOfPnl: 9.6,
       },
       tradesReport: {
-        longTrades: 130,
-        shortTrades: 115,
+        longTrades: 122,
+        shortTrades: 108,
         longPercent: 50,
         avgLongPnl: 198,
         avgShortPnl: 156,
@@ -367,18 +367,18 @@ const ACCOUNT_CONFIGS: AccountConfig[] = [
         lossTrades: 80,
         winRate: 65.2,
         top20Percent: 58,
-        top20Pnl: 4350,
-        bottom80Pnl: 3150,
+        top20Pnl: 3200,
+        bottom80Pnl: 2000,
         top20TradeCount: 46,
         bottom80TradeCount: 184,
         bestTradeUsd: 208,
         worstTradeUsd: -244,
-        totalPnl: 7500,
-        gainLossRatio: 0.87,
+        totalPnl: 5200,        // = profit payment E3
+        gainLossRatio: 0.75,
         gainLossPercent: 61.9,
-        avgGain: 177,
-        avgLoss: -150,
-        avgPnlPerTrade: 33,
+        avgGain: 120,          // 18000 / 150
+        avgLoss: -160,         // -12800 / 80
+        avgPnlPerTrade: 23,
         bestWinStreak: 5,
       },
       greenDay: {
@@ -397,11 +397,11 @@ const ACCOUNT_CONFIGS: AccountConfig[] = [
         drawdownBudgetUsd: 4000,
       },
       pnlBySymbol: [
-        { symbol: 'ES', pnlUsd: 3400, tradeCount: 104 },
-        { symbol: 'NQ', pnlUsd: 2400, tradeCount: 78 },
-        { symbol: 'CL', pnlUsd: 950, tradeCount: 25 },
-        { symbol: 'GC', pnlUsd: 500, tradeCount: 15 },
-        { symbol: 'MES', pnlUsd: -250, tradeCount: 8 },
+        { symbol: 'ES', pnlUsd: 2400, tradeCount: 104 },
+        { symbol: 'NQ', pnlUsd: 1700, tradeCount: 78 },
+        { symbol: 'CL', pnlUsd: 650, tradeCount: 25 },
+        { symbol: 'GC', pnlUsd: 350, tradeCount: 15 },
+        { symbol: 'MES', pnlUsd: 100, tradeCount: 8 },
       ],
       pnlByWeekday: [
         { dayOfWeek: '1', dayName: 'Lundi', avgPnlUsd: 500, tradingDayCount: 14 },
@@ -415,7 +415,99 @@ const ACCOUNT_CONFIGS: AccountConfig[] = [
   },
 ];
 
-export const MOCK_ACCOUNTS: Account[] = ACCOUNT_CONFIGS.map((c) => c.account);
+/* -----------------------------------------------------------------------------
+ *  Comptes présents dans le menu déroulant MAIS sans données dashboard.
+ *  (Comptes broker E4 / E5 — alignés sur la page payment. Aucune liste de trades
+ *   ni métrique : sélectionner ces comptes affiche un dashboard vide.)
+ * -------------------------------------------------------------------------- */
+const EXTRA_ACCOUNTS: Account[] = [
+  {
+    id: 'TWF_Q0VNT0E4',
+    rithmicAccountId: 'TWF_Q0VNT0E4',
+    planCode: 'BROKER',
+    tier: '5K',
+    stage: 'Broker',
+    displayLabel: 'TWF_Q0VNT0E4',
+    initialBalance: 5000,
+    isActive: true,
+    provisioningStatus: 'Completed',
+    lifecycleStatus: 'Funded',
+    createdAt: '2026-03-01T09:00:00.000Z',
+  },
+  {
+    id: 'TWF_Q0VNT0E5',
+    rithmicAccountId: 'TWF_Q0VNT0E5',
+    planCode: 'BROKER',
+    tier: '2.5K',
+    stage: 'Broker',
+    displayLabel: 'TWF_Q0VNT0E5',
+    initialBalance: 2500,
+    isActive: true,
+    provisioningStatus: 'Completed',
+    lifecycleStatus: 'Funded',
+    createdAt: '2026-03-01T09:00:00.000Z',
+  },
+];
+
+/** Dashboard "vide" pour un compte sans config (E4 / E5) : aucune donnée de trading. */
+function emptyDashboard(acc: Account): Dashboard {
+  const gauge = (label: string) => ({ percent: 0, current: 0, target: 0, label });
+  return {
+    accountId: acc.rithmicAccountId,
+    planCode: acc.planCode,
+    tier: acc.tier,
+    stage: acc.stage,
+    lifecycleStatus: acc.lifecycleStatus,
+    planRules: {
+      startingBalance: acc.initialBalance,
+      finalBalance: acc.initialBalance,
+      minimumBalance: null,
+      trailingDrawdown: 0,
+      dailyLossLimit: 0,
+      contractLimit: 0,
+      requiredProfitableTradingDays: 0,
+      requiredDailyProfitThreshold: 0,
+      inactivityDays: 0,
+    },
+    gauges: {
+      balanceFinale: { ...gauge('Balance finale'), current: acc.initialBalance, target: acc.initialBalance },
+      tradingDays: gauge('Jours de trading'),
+      drawdown: gauge('Drawdown'),
+      dailyLoss: gauge('Perte journalière'),
+    },
+    summary: {
+      currentBalance: acc.initialBalance,
+      startingBalance: acc.initialBalance,
+      totalPnl: 0,
+      profitFactor: 0,
+      grossProfit: 0,
+      grossLoss: 0,
+      commission: 0,
+      commissionPercentOfPnl: 0,
+    },
+    tradesReport: {
+      longTrades: 0, shortTrades: 0, longPercent: 0,
+      avgLongPnl: 0, avgShortPnl: 0, avgTradingSize: 0, avgWinningSize: 0, avgLosingSize: 0,
+    },
+    winLoss: {
+      totalTrades: 0, winTrades: 0, lossTrades: 0, winRate: 0,
+      top20Percent: 0, top20Pnl: 0, bottom80Pnl: 0, top20TradeCount: 0, bottom80TradeCount: 0,
+      bestTradeUsd: 0, worstTradeUsd: 0, totalPnl: 0, gainLossRatio: 0, gainLossPercent: 0,
+      avgGain: 0, avgLoss: 0, avgPnlPerTrade: 0, bestWinStreak: 0,
+    },
+    dailyAnalysis: { dailyPnl: [], pnlBySymbol: [], pnlByWeekday: [], drawdownRemaining: 0 },
+    greenDay: { greenDays: 0, redDays: 0, totalTradingDays: 0, greenDayRate: 0, bestGreenDayStreak: 0 },
+    riskAnalysis: {
+      downsideDeviationRatio: 0, lossStreakDamage: 0, worstLossStreakLength: 0,
+      worstLossStreakUsd: 0, maxDrawdownUsd: 0, drawdownBudgetUsd: 0,
+    },
+  };
+}
+
+export const MOCK_ACCOUNTS: Account[] = [
+  ...ACCOUNT_CONFIGS.map((c) => c.account),
+  ...EXTRA_ACCOUNTS,
+];
 
 /* =============================================================================
  *  2) GÉNÉRATION DES TRADES  (déterministe & réaliste — ne pas éditer)
@@ -643,8 +735,13 @@ export const MOCK_LATEST_TRADE_DATE = TO_DATE;
  *     dailyPnl (histogramme) = dérivé des trades ; le reste = metrics (manuel).
  * ========================================================================== */
 export function getMockDashboard(accountId: string, range?: MockDateRange): Dashboard {
-  const cfg =
-    ACCOUNT_CONFIGS.find((c) => c.account.rithmicAccountId === accountId) ?? ACCOUNT_CONFIGS[0];
+  const found = ACCOUNT_CONFIGS.find((c) => c.account.rithmicAccountId === accountId);
+  // Comptes présents dans le menu mais sans données (E4 / E5) => dashboard vide.
+  if (!found) {
+    const extra = EXTRA_ACCOUNTS.find((a) => a.rithmicAccountId === accountId);
+    if (extra) return emptyDashboard(extra);
+  }
+  const cfg = found ?? ACCOUNT_CONFIGS[0];
   const { account, rules, metrics: m } = cfg;
 
   // --- Jauges : `percent` recalculé depuis current/target -------------------

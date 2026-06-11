@@ -13,12 +13,12 @@ export function usePayoutRequest() {
       void queryClient.invalidateQueries({ queryKey: ["payout-summary"] });
       void queryClient.invalidateQueries({ queryKey: ["payout-accounts"] });
       void queryClient.invalidateQueries({ queryKey: ["payout-requests"] });
-      toast.success("Demande envoyée", {
-        description: "Votre demande de payout a été soumise.",
+      toast.success("Request sent", {
+        description: "Your payout request has been submitted.",
       });
     },
     onError: (err) => {
-      toast.error("Échec de la demande", {
+      toast.error("Request failed", {
         description: err.message,
       });
     },
