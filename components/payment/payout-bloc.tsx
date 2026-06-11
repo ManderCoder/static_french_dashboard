@@ -338,7 +338,7 @@ export function PayoutBloc() {
   const feePercentLabel = Math.round(PAYOUT_FEE_RATE * 100);
   const feeUsd = Math.round(amountNum * PAYOUT_FEE_RATE * 100) / 100;
   const netUsd = Math.round((amountNum - feeUsd) * 100) / 100;
-  const soldeApresOperationUsd = pnlRetirable - amountNum;
+  const soldeApresOperationUsd = selected.capitalUsd - amountNum;
 
   return (
     <div className="space-y-6">
