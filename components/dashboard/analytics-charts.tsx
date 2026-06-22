@@ -2,7 +2,7 @@
 
 import { memo, useMemo } from "react";
 import { format, parseISO } from "date-fns";
-import { enUS } from "date-fns/locale";
+import { fr } from "date-fns/locale";
 import {
   LineChart,
   Line,
@@ -171,8 +171,8 @@ export const GlobalPerformanceChart = memo(function GlobalPerformanceChart({
   if (chartData.length === 0) {
     return (
       <div className="flex h-full w-full flex-col items-center justify-center rounded-3xl bg-water-green p-6 text-center">
-        <p className="text-sm font-black text-dark-green">No performance data</p>
-        <p className="text-xs text-dark-green/80 mt-1 max-w-[200px]">No trades recorded for the selected period.</p>
+        <p className="text-sm font-black text-dark-green">Aucune donnée de performance</p>
+        <p className="text-xs text-dark-green/80 mt-1 max-w-[200px]">Aucun trade enregistré pour la période sélectionnée.</p>
       </div>
     );
   }
@@ -187,7 +187,7 @@ export const GlobalPerformanceChart = memo(function GlobalPerformanceChart({
       interval={xTickInterval}
       padding={{ left: 2, right: 6 }}
       label={{
-        value: "Number of trades",
+        value: "Nombre de trades",
         position: "insideBottom",
         offset: 2,
         fill: "#25440c",
@@ -384,22 +384,22 @@ export function GlobalAnalysisChartsRow({
   return (
     <div className="grid gap-3 lg:grid-cols-3 lg:items-stretch">
       <div className={cardOuterClass}>
-        <h3 className={titleClass}>Win rate</h3>
+        <h3 className={titleClass}>Taux de réussite</h3>
         <div className="mt-8 flex flex-1 justify-center drop-shadow-sm">
-          <ReportPieChart percent={Math.round(winLoss.winRate)} label="Win rate" color="var(--color-lime-green)" />
+          <ReportPieChart percent={Math.round(winLoss.winRate)} label="Taux de réussite" color="var(--color-lime-green)" />
         </div>
         <div className={dividerClass} />
         <div className="flex flex-col gap-1">
           <div className={rowContainerClass}>
-            <span className={labelClass}>Number of trades</span>
+            <span className={labelClass}>Nombre de trades</span>
             <span className={valueClass}>{winLoss.totalTrades}</span>
           </div>
           <div className={rowContainerClass}>
-            <span className={labelClass}>Win trades</span>
+            <span className={labelClass}>Trades gagnants</span>
             <span className={valueClass}>{winLoss.winTrades} ({winRateFormatted}%)</span>
           </div>
           <div className={rowContainerClass}>
-            <span className={labelClass}>Loss trades</span>
+            <span className={labelClass}>Trades perdants</span>
             <span className={valueClass}>{winLoss.lossTrades} ({lossRate}%)</span>
           </div>
         </div>
@@ -412,30 +412,30 @@ export function GlobalAnalysisChartsRow({
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-1.5">
               <span className="h-2 w-2 rounded-full bg-dark-green" />
-              <span className="text-[10px] font-semibold text-dark-green/60">Top 20% trades</span>
+              <span className="text-[10px] font-semibold text-dark-green/60">Trades Top 20%</span>
             </div>
             <div className="flex items-center gap-1.5">
               <span className="h-2 w-2 rounded-full bg-[#d4e4a0]" />
-              <span className="text-[10px] font-semibold text-dark-green/60">Remaining 80%</span>
+              <span className="text-[10px] font-semibold text-dark-green/60">80% restants</span>
             </div>
           </div>
         </div>
         <div className={dividerClass} />
         <div className="flex flex-col gap-1.5">
           <div className={rowContainerClass}>
-            <span className={labelClass}>Top 20% trades</span>
+            <span className={labelClass}>Trades Top 20%</span>
             <span className={valueClass}>
               {winLoss.top20Pnl >= 0 ? "+" : ""} {formatCurrency(winLoss.top20Pnl)} $
             </span>
           </div>
           <div className={rowContainerClass}>
-            <span className={labelClass}>Remaining 80%</span>
+            <span className={labelClass}>80% restants</span>
             <span className={valueClass}>
               {bottom80Pnl >= 0 ? "+" : ""} {formatCurrency(bottom80Pnl)} $
             </span>
           </div>
           <div className={rowContainerClass}>
-            <span className={labelClass}>Best trade</span>
+            <span className={labelClass}>Meilleur trade</span>
             <span className={valueClass}>
               {bestUsd == null
                 ? "—"
@@ -443,7 +443,7 @@ export function GlobalAnalysisChartsRow({
             </span>
           </div>
           <div className={rowContainerClass}>
-            <span className={labelClass}>Worst trade</span>
+            <span className={labelClass}>Pire trade</span>
             {worstUsd == null ? (
               <span className={valueClass}>—</span>
             ) : (
@@ -460,26 +460,26 @@ export function GlobalAnalysisChartsRow({
       </div>
 
       <div className={cardOuterClass}>
-        <h3 className={titleClass}>Gain/Loss</h3>
+        <h3 className={titleClass}>Gain/Perte</h3>
         <div className="mt-8 flex flex-1 justify-center drop-shadow-sm">
           <ReportPieChart
             percent={winLoss.gainLossPercent}
-            label="Gain/Loss"
+            label="Gain/Perte"
             color="var(--color-lime-green)"
           />
         </div>
         <div className={dividerClass} />
         <div className="flex flex-col gap-1">
           <div className={rowContainerClass}>
-            <span className={labelClass}>Average gain</span>
+            <span className={labelClass}>Gain moyen</span>
             <span className={valueClass}>{winLoss.avgGain}</span>
           </div>
           <div className={rowContainerClass}>
-            <span className={labelClass}>Average loss</span>
+            <span className={labelClass}>Perte moyenne</span>
             <span className={valueClass}>{winLoss.avgLoss > 0 ? `-${winLoss.avgLoss}` : winLoss.avgLoss}</span>
           </div>
           <div className={rowContainerClass}>
-            <span className={labelClass}>Average PnL per trade</span>
+            <span className={labelClass}>PnL moyen par trade</span>
             <span className={valueClass}>{winLoss.avgPnlPerTrade}</span>
           </div>
         </div>
@@ -499,7 +499,7 @@ export const DailyPnlBarChart = memo(function DailyPnlBarChart({
 }) {
   const chartData = useMemo(() => {
     return dailyPnl.map((entry) => ({
-      name: format(parseISO(entry.date), "MMM d", { locale: enUS }),
+      name: format(parseISO(entry.date), "d MMM", { locale: fr }),
       pnl: entry.realizedPnlUsd,
       trades: entry.tradeCount,
     }));
@@ -522,8 +522,8 @@ export const DailyPnlBarChart = memo(function DailyPnlBarChart({
   if (chartData.length === 0) {
     return (
       <div className="flex h-full min-h-[200px] w-full flex-col items-center justify-center rounded-3xl bg-water-green p-6 text-center">
-        <p className="text-sm font-black text-dark-green">No data</p>
-        <p className="text-xs text-dark-green/80 mt-1 max-w-[200px]">No trading activity recorded for this period.</p>
+        <p className="text-sm font-black text-dark-green">Aucune donnée</p>
+        <p className="text-xs text-dark-green/80 mt-1 max-w-[200px]">Aucune activité de trading enregistrée pour cette période.</p>
       </div>
     );
   }

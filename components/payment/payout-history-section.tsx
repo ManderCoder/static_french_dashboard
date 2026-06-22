@@ -25,7 +25,7 @@ import { PAYOUT_ACCOUNTS, type HistoRange } from "./data";
 const RANGES: HistoRange[] = ["1an", "2ans", "Tout"];
 
 /** Display labels (the values stay as HistoRange members used in logic). */
-const RANGE_LABELS: Record<HistoRange, string> = { "1an": "1Y", "2ans": "2Y", Tout: "All" };
+const RANGE_LABELS: Record<HistoRange, string> = { "1an": "1A", "2ans": "2A", Tout: "Tout" };
 
 // Palette officielle : vert foncé, vert lime, vert d'eau (dans l'ordre des comptes).
 const FALLBACK_BAR_COLORS = [
@@ -122,7 +122,7 @@ function bucketMonthLabel(bucket: PayoutHistoryBucket, index: number): string {
   if (bucket.label.trim()) return bucket.label.trim();
   const d = new Date(bucket.date);
   if (!Number.isNaN(d.getTime())) {
-    return new Intl.DateTimeFormat("en-US", {
+    return new Intl.DateTimeFormat("fr-FR", {
       month: "short",
       year: "2-digit",
     })
@@ -141,7 +141,7 @@ function formatHistoryPeriodSubtitle(fromIso: string, toIso: string): string {
     month: "short",
     year: "numeric",
   };
-  return `${from.toLocaleDateString("en-US", opts)} — ${to.toLocaleDateString("en-US", opts)}`;
+  return `${from.toLocaleDateString("fr-FR", opts)} — ${to.toLocaleDateString("fr-FR", opts)}`;
 }
 
 function buildSeriesFromBuckets(buckets: PayoutHistoryBucket[] | undefined) {
@@ -179,7 +179,7 @@ function getErrorMessage(err: unknown): string {
   ) {
     return (err as { message: string }).message;
   }
-  return "An error occurred.";
+  return "Une erreur est survenue.";
 }
 
 type DonutTooltipPayloadItem = {
@@ -244,7 +244,7 @@ function BarTooltipContent({
         {label?.replace(/\./g, "").toUpperCase()}
       </p>
       {positiveLines.length === 0 && declaredTotal <= 0 ? (
-        <p className="mt-1 text-xs font-semibold text-dark-green">No payout</p>
+        <p className="mt-1 text-xs font-semibold text-dark-green">Aucun versement</p>
       ) : (
         <div className="mt-1 flex flex-col gap-0.5">
           {positiveLines.map((p) => (
@@ -298,7 +298,7 @@ function HistoryChartError({
   onRetry: () => void;
   isRetrying: boolean;
 }) {
-  const detail = message.trim() || "An error occurred while loading the data.";
+  const detail = message.trim() || "Une erreur est survenue lors du chargement des données.";
   return (
     <div
       className="flex min-h-[280px] flex-col items-center justify-center gap-4 rounded-xl bg-pale-violet/50 px-6 py-10 text-center"
@@ -310,7 +310,7 @@ function HistoryChartError({
       </div>
       <div className="max-w-md space-y-1">
         <p className="text-sm font-black tracking-tight text-deep-violet">
-          Unable to load the payment history
+          Impossible de charger l'historique des paiements
         </p>
         <p className="text-xs font-medium text-deep-violet">{detail}</p>
       </div>
@@ -323,7 +323,7 @@ function HistoryChartError({
         disabled={isRetrying}
       >
         <RefreshCw className={cn("mr-2 h-4 w-4", isRetrying && "animate-spin")} aria-hidden />
-        Retry
+        Réessayer
       </Button>
     </div>
   );
@@ -358,7 +358,7 @@ function DistributionChartError({
   onRetry: () => void;
   isRetrying: boolean;
 }) {
-  const detail = message.trim() || "An error occurred while loading the data.";
+  const detail = message.trim() || "Une erreur est survenue lors du chargement des données.";
   return (
     <div
       className="flex min-h-[240px] h-full flex-col items-center justify-center gap-3 rounded-xl bg-pale-violet/50  px-5 py-8 text-center"
@@ -369,7 +369,7 @@ function DistributionChartError({
         <AlertCircle className="h-4 w-4" aria-hidden />
       </div>
       <div className="space-y-1">
-        <p className="text-sm font-black tracking-tight text-deep-violet">Breakdown by account</p>
+        <p className="text-sm font-black tracking-tight text-deep-violet">Répartition par compte</p>
         <p className="text-xs font-medium text-deep-violet">{detail}</p>
       </div>
       <Button
@@ -381,7 +381,7 @@ function DistributionChartError({
         disabled={isRetrying}
       >
         <RefreshCw className={cn("mr-2 h-4 w-4", isRetrying && "animate-spin")} aria-hidden />
-        Retry
+        Réessayer
       </Button>
     </div>
   );
@@ -444,14 +444,14 @@ export function PayoutHistorySection() {
         <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <h3 className="text-lg font-bold tracking-tight text-dark-green">
-              Payment history by date
+              Historique des paiements par date
             </h3>
             
           </div>
           <div
             className="ml-auto flex shrink-0 items-center gap-1 rounded-xl bg-water-green p-1 sm:ml-0"
             role="tablist"
-            aria-label="History period"
+            aria-label="Période de l'historique"
           >
             {RANGES.map((key) => (
               <button
@@ -486,10 +486,10 @@ export function PayoutHistorySection() {
         ) : chartRows.length === 0 ? (
           <div className="flex min-h-[280px] flex-col items-center justify-center gap-2 rounded-xl  bg-water-green px-6 py-12 text-center">
             <p className="text-sm font-black tracking-tight text-dark-green">
-              No data for this period
+              Aucune donnée pour cette période
             </p>
             <p className="max-w-sm text-xs font-medium text-dark-green/80">
-              Aggregated amounts will appear here when there are payouts over the selected intervals.
+              Les montants agrégés apparaîtront ici lorsque des versements auront lieu sur les intervalles sélectionnés.
             </p>
           </div>
         ) : (
@@ -555,10 +555,10 @@ export function PayoutHistorySection() {
       <section className="flex flex-col rounded-2xl border border-gray-100 bg-white p-6 shadow-[0_2px_16px_rgb(0,0,0,0.05)] lg:p-8">
         <div className="mb-2">
           <h3 className="text-lg font-bold tracking-tight text-dark-green">
-            Breakdown by account
+            Répartition par compte
           </h3>
           <p className="text-xs font-medium text-dark-green/60">
-            Approved amounts only
+            Montants approuvés uniquement
           </p>
         </div>
 
@@ -572,9 +572,9 @@ export function PayoutHistorySection() {
           <DistributionDonutSkeleton />
         ) : distributionRows.length === 0 && totalDistributionUsd <= 0 ? (
           <div className="flex min-h-[220px] h-full flex-col items-center justify-center gap-2 rounded-xl bg-water-green px-4 py-10 text-center">
-            <p className="text-sm font-black tracking-tight text-dark-green">No approved amount</p>
+            <p className="text-sm font-black tracking-tight text-dark-green">Aucun montant approuvé</p>
             <p className="max-w-[240px] text-xs font-medium text-dark-green/80">
-              Per-account shares will appear when you have approved payouts to break down.
+              Les parts par compte apparaîtront lorsque vous aurez des versements approuvés à répartir.
             </p>
           </div>
         ) : distributionRows.length === 0 ? (
@@ -582,9 +582,9 @@ export function PayoutHistorySection() {
             <p className="text-xl font-black tracking-tight text-dark-green">
               {formatFrDollars(totalDistributionUsd)}
             </p>
-            <p className="text-[10px] font-bold uppercase text-dark-green/50">Total approved</p>
+            <p className="text-[10px] font-bold uppercase text-dark-green/50">Total approuvé</p>
             <p className="max-w-[240px] text-xs font-medium text-dark-green/80">
-              The per-account breakdown is not yet available for this total.
+              La répartition par compte n'est pas encore disponible pour ce total.
             </p>
           </div>
         ) : (
@@ -616,7 +616,7 @@ export function PayoutHistorySection() {
                   <span className="text-center text-xl font-black leading-tight tracking-tighter text-dark-green sm:text-[22px]">
                     {formatFrDollars(totalDistributionUsd)}
                   </span>
-                  <span className="text-[10px] font-bold uppercase text-dark-green/50">Total approved</span>
+                  <span className="text-[10px] font-bold uppercase text-dark-green/50">Total approuvé</span>
                 </div>
               </div>
             </div>

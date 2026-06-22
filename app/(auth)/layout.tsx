@@ -17,7 +17,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
           <div className="relative z-10 flex items-center justify-center h-full">
             <Image
               src="/assets/images/wave.jpeg"
-              alt="background image"
+              alt="image d'arrière-plan"
               width={500}
               height={500}
               className="absolute top-0 right-0 h-full w-full object-cover object-right"

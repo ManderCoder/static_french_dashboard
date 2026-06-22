@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     default: "Tickwise",
     template: "%s | Tickwise",
   },
-  description: "Tickwise is a trading platform that allows you to trade stocks, options, and futures.",
+  description: "Tickwise est une plateforme de trading qui vous permet de trader des actions, des options et des contrats à terme.",
 };
 
 export const viewport: Viewport = {
@@ -61,7 +61,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="fr">
       <body className={`${montserrat.className} ${montserrat.variable} ${franklinGothic.variable} antialiased`}>
         <Providers>{children}</Providers>
       </body>

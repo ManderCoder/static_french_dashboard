@@ -49,7 +49,7 @@ export default function NotFound() {
             className="text-chapeau mb-3 font-semibold uppercase tracking-[0.28em] text-dark-green/55"
             aria-hidden
           >
-            Error 404
+            Erreur 404
           </p>
 
           <div className="relative isolate min-h-[10rem] sm:min-h-[12rem]">
@@ -78,7 +78,7 @@ export default function NotFound() {
           >
             <Link href="/dashboard">
               <ArrowLeft className="size-4 shrink-0" aria-hidden />
-              Dashboard
+              Tableau de bord
             </Link>
           </Button>
           

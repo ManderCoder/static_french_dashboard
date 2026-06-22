@@ -27,7 +27,7 @@ export function DeleteAccountHeaderButton({
   const [open, setOpen] = useState(false);
   const { mutate, isPending } = useDeleteAccount();
 
-  const labelSnippet = displayLabel?.trim() || "this account";
+  const labelSnippet = displayLabel?.trim() || "ce compte";
 
   return (
     <>
@@ -43,8 +43,8 @@ export function DeleteAccountHeaderButton({
           "[&_svg]:pointer-events-none [&_svg]:size-3.5 [&_svg]:shrink-0",
           className
         )}
-        title="Delete this account"
-        aria-label={`Delete account: ${labelSnippet}`}
+        title="Supprimer ce compte"
+        aria-label={`Supprimer le compte : ${labelSnippet}`}
       >
         <Trash2 aria-hidden />
       </button>
@@ -52,11 +52,11 @@ export function DeleteAccountHeaderButton({
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-w-[440px] gap-0 border border-deep-violet/10  p-0">
           <DialogHeader className="px-7 pt-8 pb-2 text-left">
-            <DialogTitle className="text-deep-violet">Delete this account&nbsp;?</DialogTitle>
+            <DialogTitle className="text-deep-violet">Supprimer ce compte&nbsp;?</DialogTitle>
             <DialogDescription className="font-medium  text-sm leading-relaxed text-deep-violet/80 mb-10">
-              This action removes{" "}
-              <span className="font-semibold text-deep-violet">{labelSnippet}</span> from your
-              dashboard. It is permanent.
+              Cette action retire{" "}
+              <span className="font-semibold text-deep-violet">{labelSnippet}</span> de votre
+              tableau de bord. Elle est définitive.
 
             </DialogDescription>
           </DialogHeader>
@@ -71,7 +71,7 @@ export function DeleteAccountHeaderButton({
                 "disabled:pointer-events-none disabled:opacity-50"
               )}
             >
-              Cancel
+              Annuler
             </button>
             <button
               type="button"
@@ -88,7 +88,7 @@ export function DeleteAccountHeaderButton({
                 "disabled:pointer-events-none disabled:bg-deep-violet/50"
               )}
             >
-              {isPending ? "Deleting…" : "Delete"}
+              {isPending ? "Suppression…" : "Supprimer"}
             </button>
           </DialogFooter>
         </DialogContent>

@@ -24,28 +24,28 @@ const PAGE_SIZE = 10;
 
 /** Values match API `status` filter (query param). */
 const PAYMENT_HISTORY_STATUS_FILTER_OPTIONS = [
-  { value: "", label: "— All" },
-  { value: "Pending", label: "Pending" },
-  { value: "CheckoutSent", label: "Checkout sent" },
-  { value: "CheckoutSuccess", label: "Checkout successful" },
-  { value: "Paid", label: "Paid" },
-  { value: "Provisioning", label: "Provisioning" },
-  { value: "Completed", label: "Completed" },
-  { value: "Failed", label: "Failed" },
+  { value: "", label: "— Tous" },
+  { value: "Pending", label: "En attente" },
+  { value: "CheckoutSent", label: "Paiement envoyé" },
+  { value: "CheckoutSuccess", label: "Paiement réussi" },
+  { value: "Paid", label: "Payé" },
+  { value: "Provisioning", label: "Provisionnement" },
+  { value: "Completed", label: "Terminé" },
+  { value: "Failed", label: "Échoué" },
 ] as const;
 
 /** Values match API `kind` filter (payment type). */
 const PAYMENT_HISTORY_KIND_FILTER_OPTIONS = [
-  { value: "", label: "— All" },
+  { value: "", label: "— Tous" },
   { value: "Plan", label: "Plan" },
   { value: "Lvl2", label: "Lvl2" },
-  { value: "Other", label: "Other" },
+  { value: "Other", label: "Autre" },
 ] as const;
 
 function formatPaymentDate(iso: string | null | undefined): string {
   if (!iso) return "—";
   try {
-    return new Date(iso).toLocaleDateString("en-US", {
+    return new Date(iso).toLocaleDateString("fr-FR", {
       day: "2-digit",
       month: "short",
       year: "numeric",
@@ -83,7 +83,7 @@ function PaymentStatusBadge({ status }: { status: string }) {
       <span
         className={`${badgeBase} bg-transparent text-dark-green ring-1 ring-dark-green/15`}
       >
-        Pending
+        En attente
       </span>
     );
   }
@@ -97,7 +97,7 @@ function PaymentStatusBadge({ status }: { status: string }) {
   ) {
     return (
       <span className={`${badgeBase} bg-neon-green text-dark-green`}>
-        Completed
+        Terminé
       </span>
     );
   }
@@ -105,7 +105,7 @@ function PaymentStatusBadge({ status }: { status: string }) {
   if (n === "failed") {
     return (
       <span className={`${badgeBase} bg-[#fff3b0] text-[#825800]`}>
-        Failed
+        Échoué
       </span>
     );
   }
@@ -114,21 +114,21 @@ function PaymentStatusBadge({ status }: { status: string }) {
   if (n === "approved") {
     return (
       <span className={`${badgeBase} bg-pale-violet text-deep-violet`}>
-        Approved
+        Approuvé
       </span>
     );
   }
   if (n === "rejected") {
     return (
       <span className={`${badgeBase} bg-[#fff3b0] text-[#825800]`}>
-        Rejected
+        Rejeté
       </span>
     );
   }
   if (n === "cancelled" || n === "canceled") {
     return (
       <span className={`${badgeBase} bg-gray-100 text-dark-green/70`}>
-        Cancelled
+        Annulé
       </span>
     );
   }
@@ -218,7 +218,7 @@ function PaymentRow({ row }: { row: PaymentHistoryItem }) {
               rel="noopener noreferrer"
               className="inline-flex"
             >
-              View invoice
+              Voir la facture
             </a>
           </Button>
         ) : (
@@ -274,7 +274,7 @@ export function HistoriquePaiements() {
     <section className="overflow-hidden rounded-2xl border border-gray-100 ">
       <header className="flex flex-wrap items-center justify-between gap-3 px-6 py-5">
         <h3 className="text-lg font-black tracking-tight text-dark-green">
-          Payment history
+          Historique des paiements
         </h3>
         <span className="rounded-full bg-lavender px-3 py-1 text-xs font-bold text-deep-violet">
           {showSkeleton ? "…" : `${items.length}/${totalCount}`}
@@ -284,7 +284,7 @@ export function HistoriquePaiements() {
       {isError ? (
         <div className="px-6 pb-6">
           <HistoriqueTableLoadError
-            title="Unable to load the payment history"
+            title="Impossible de charger l'historique des paiements"
             message={errorMessage}
             onRetry={() => void refetch()}
             isRetrying={isFetching}
@@ -313,16 +313,16 @@ export function HistoriquePaiements() {
                     Type
                   </th>
                   <th className="px-6 py-3 text-[10px] font-black uppercase tracking-[0.12em] text-deep-violet">
-                    Amount
+                    Montant
                   </th>
                   <th className="px-6 py-3 text-[10px] font-black uppercase tracking-[0.12em] text-deep-violet">
-                    Account
+                    Compte
                   </th>
                   <th className="px-6 py-3 text-[10px] font-black uppercase tracking-[0.12em] text-deep-violet">
-                    Status
+                    Statut
                   </th>
                   <th className="px-6 py-3 text-[10px] font-black uppercase tracking-[0.12em] text-deep-violet">
-                    Invoice
+                    Facture
                   </th>
                 </tr>
 
@@ -352,8 +352,8 @@ export function HistoriquePaiements() {
                         setPlanCode(e.target.value);
                       }}
                       className={cn(filterFieldBase, "min-w-[120px]")}
-                      placeholder="Plan code"
-                      aria-label="Filter by plan code"
+                      placeholder="Code du plan"
+                      aria-label="Filtrer par code de plan"
                     />
                   </td>
                   <td className="px-6 py-3 align-top">
@@ -365,7 +365,7 @@ export function HistoriquePaiements() {
                           setKind(e.target.value);
                         }}
                         className={cn(filterFieldBase, "appearance-none pr-7")}
-                        aria-label="Filter by type"
+                        aria-label="Filtrer par type"
                       >
                         {PAYMENT_HISTORY_KIND_FILTER_OPTIONS.map((opt) => (
                           <option key={opt.value || "all"} value={opt.value}>
@@ -386,7 +386,7 @@ export function HistoriquePaiements() {
                         setAmountInput(e.target.value);
                       }}
                       className={cn(filterFieldBase, "min-w-[100px]")}
-                      aria-label="Filter by amount"
+                      aria-label="Filtrer par montant"
                     />
                   </td>
                   <td className="px-6 py-3 align-top">
@@ -403,7 +403,7 @@ export function HistoriquePaiements() {
                           setStatus(e.target.value);
                         }}
                         className={cn(filterFieldBase, "appearance-none pr-7")}
-                        aria-label="Filter by status"
+                        aria-label="Filtrer par statut"
                       >
                         {PAYMENT_HISTORY_STATUS_FILTER_OPTIONS.map((opt) => (
                           <option key={opt.value || "all"} value={opt.value}>
@@ -428,7 +428,7 @@ export function HistoriquePaiements() {
                       colSpan={7}
                       className="px-6 py-12 text-center text-sm font-medium text-dark-green/80"
                     >
-                      No payment yet.
+                      Aucun paiement pour le moment.
                     </td>
                   </tr>
                 ) : (
@@ -441,7 +441,7 @@ export function HistoriquePaiements() {
           {showPagination ? (
             <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 px-6 py-4">
               <p className="text-xs font-semibold text-dark-green/60">
-                Page {currentPage} of {totalPagesForNav}
+                Page {currentPage} sur {totalPagesForNav}
               </p>
               <div className="flex items-center gap-2">
                 <Button
@@ -453,7 +453,7 @@ export function HistoriquePaiements() {
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
                 >
                   <ChevronLeft className="mr-1 h-4 w-4" aria-hidden />
-                  Previous
+                  Précédent
                 </Button>
                 <Button
                   type="button"
@@ -463,7 +463,7 @@ export function HistoriquePaiements() {
                   disabled={currentPage >= totalPagesForNav || isFetching}
                   onClick={() => setPage((p) => p + 1)}
                 >
-                  Next
+                  Suivant
                   <ChevronRight className="ml-1 h-4 w-4" aria-hidden />
                 </Button>
               </div>

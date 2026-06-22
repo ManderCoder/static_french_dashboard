@@ -66,7 +66,7 @@ export default function LiveBrokerPage() {
   return (
     <div className="space-y-8">
       <header>
-        <h1 className="text-3xl font-black tracking-tight text-dark-green">Live broker</h1>
+        <h1 className="text-3xl font-black tracking-tight text-dark-green">Broker en direct</h1>
         <p className="mt-1 text-sm font-medium text-dark-green/70">
           Informations sur votre compte broker
         </p>

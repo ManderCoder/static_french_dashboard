@@ -44,49 +44,49 @@ const STATUS_CONFIG: Record<
   }
 > = {
   Pending: {
-    label: "Awaiting payment",
+    label: "En attente de paiement",
     icon: Clock,
     pill: "bg-soft-yellow text-bronze",
     ring: "bg-soft-yellow shadow-soft-yellow/40",
     glow: "radial-gradient(circle, #fffc9c 0%, transparent 70%)",
   },
   CheckoutSent: {
-    label: "Redirected to the payment page",
+    label: "Redirigé vers la page de paiement",
     icon: CreditCard,
     pill: "bg-lavender text-deep-violet",
     ring: "bg-lavender shadow-lavender/40",
     glow: "radial-gradient(circle, #fbcfff 0%, transparent 70%)",
   },
   CheckoutSuccess: {
-    label: "Payment received, bank confirmation in progress",
+    label: "Paiement reçu, confirmation bancaire en cours",
     icon: CheckCircle2,
     pill: "bg-soft-yellow text-bronze",
     ring: "bg-soft-yellow shadow-soft-yellow/40",
     glow: "radial-gradient(circle, #fffc9c 0%, transparent 70%)",
   },
   Paid: {
-    label: "Payment definitively confirmed",
+    label: "Paiement définitivement confirmé",
     icon: CheckCircle2,
     pill: "bg-neon-green text-dark-green",
     ring: "bg-neon-green shadow-neon-green/40",
     glow: "radial-gradient(circle, #b9ff99 0%, transparent 70%)",
   },
   Provisioning: {
-    label: "Creating your Rithmic account...",
+    label: "Création de votre compte Rithmic...",
     icon: Cog,
     pill: "bg-lime-green text-dark-green",
     ring: "bg-lime-green shadow-lime-green/40",
     glow: "radial-gradient(circle, #ddffb7 0%, transparent 70%)",
   },
   Completed: {
-    label: "Account active",
+    label: "Compte actif",
     icon: ShieldCheck,
     pill: "bg-neon-green text-dark-green",
     ring: "bg-neon-green shadow-neon-green/40",
     glow: "radial-gradient(circle, #b9ff99 0%, transparent 70%)",
   },
   Failed: {
-    label: "Payment failed",
+    label: "Paiement échoué",
     icon: XCircle,
     pill: "bg-red-100 text-red-700",
     ring: "bg-red-100 shadow-red-200/60",
@@ -95,7 +95,7 @@ const STATUS_CONFIG: Record<
 };
 
 const FALLBACK_STATUS: (typeof STATUS_CONFIG)[OrderStatus] = {
-  label: "Unknown status",
+  label: "Statut inconnu",
   icon: BadgeCheck,
   pill: "bg-dark-green/10 text-dark-green",
   ring: "bg-dark-green/10 shadow-transparent",
@@ -105,7 +105,7 @@ const FALLBACK_STATUS: (typeof STATUS_CONFIG)[OrderStatus] = {
 function formatAmount(cents: number, currency: string) {
   const amount = cents / 100;
   try {
-    return new Intl.NumberFormat("en-US", {
+    return new Intl.NumberFormat("fr-FR", {
       style: "currency",
       currency: currency.toUpperCase(),
     }).format(amount);
@@ -115,7 +115,7 @@ function formatAmount(cents: number, currency: string) {
 }
 
 function formatDate(iso: string) {
-  return new Date(iso).toLocaleString("en-US", {
+  return new Date(iso).toLocaleString("fr-FR", {
     day: "2-digit",
     month: "long",
     year: "numeric",
@@ -264,11 +264,11 @@ function MissingOrderState() {
         <AlertCircle className="h-8 w-8 text-amber-600" />
       </div>
       <h1 className="mt-5 text-xl font-black tracking-tight text-dark-green">
-        Missing reference
+        Référence manquante
       </h1>
       <p className="mt-2 text-sm font-medium leading-relaxed text-dark-green/60">
-        Open this page from the payment confirmation or go back to the
-        offers to create an order.
+        Ouvrez cette page depuis la confirmation de paiement ou retournez
+        aux offres pour créer une commande.
       </p>
       <Link
         href="/offers"
@@ -279,7 +279,7 @@ function MissingOrderState() {
         )}
       >
         <ArrowLeft className="h-4 w-4" />
-        Back to offers
+        Retour aux offres
       </Link>
     </div>
   );
@@ -297,7 +297,7 @@ function ErrorState({ message }: { message: string }) {
         className="inline-flex items-center gap-2 text-sm font-bold text-dark-green underline-offset-4 hover:underline"
       >
         <ArrowLeft className="h-4 w-4" />
-        Back to offers
+        Retour aux offres
       </Link>
     </div>
   );
@@ -356,7 +356,7 @@ function PaymentSuccessContent() {
 
           {isError && (
             <ErrorState
-              message={error?.message ?? "Unable to load the order."}
+              message={error?.message ?? "Impossible de charger la commande."}
             />
           )}
 
@@ -368,23 +368,23 @@ function PaymentSuccessContent() {
                 <div className="space-y-1">
                   <h1 className="text-2xl font-black tracking-tight text-dark-green">
                     {data.status === "Failed"
-                      ? "Payment failed"
+                      ? "Paiement échoué"
                       : data.status === "Completed"
-                        ? "Account active"
+                        ? "Compte actif"
                         : data.status === "Provisioning"
-                          ? "Creating account..."
-                          : "Payment confirmed!"}
+                          ? "Création du compte..."
+                          : "Paiement confirmé !"}
                   </h1>
                   <p className="text-sm font-medium text-dark-green/80">
                     {data.status === "Failed"
-                      ? "An error occurred during processing."
+                      ? "Une erreur est survenue lors du traitement."
                       : data.status === "Completed"
-                        ? "Your Rithmic account is ready to use."
+                        ? "Votre compte Rithmic est prêt à l'emploi."
                         : data.status === "Provisioning"
-                          ? "Your Rithmic account is being created."
+                          ? "Votre compte Rithmic est en cours de création."
                           : data.status === "CheckoutSuccess"
-                            ? "Bank confirmation in progress, please wait."
-                            : "Your order has been processed successfully."}
+                            ? "Confirmation bancaire en cours, veuillez patienter."
+                            : "Votre commande a été traitée avec succès."}
                   </p>
                 </div>
 
@@ -394,7 +394,7 @@ function PaymentSuccessContent() {
               <DashedDivider />
 
               <div className="space-y-0 divide-y divide-dark-green/6">
-                <DetailRow icon={Hash} label="Order no." value={data.orderId} mono />
+                <DetailRow icon={Hash} label="N° de commande" value={data.orderId} mono />
                 <DetailRow
                   icon={CreditCard}
                   label="Plan"
@@ -403,7 +403,7 @@ function PaymentSuccessContent() {
                 />
                 <DetailRow
                   icon={Wallet}
-                  label="Amount paid"
+                  label="Montant payé"
                   value={
                     <span className="text-base font-black text-dark-green">
                       {formatAmount(data.amountInCents, data.currency)}
@@ -412,20 +412,20 @@ function PaymentSuccessContent() {
                 />
                 <DetailRow
                   icon={Calendar}
-                  label="Created on"
+                  label="Créée le"
                   value={formatDate(data.createdAtUtc)}
                 />
                 {data.paidAtUtc && (
                   <DetailRow
                     icon={Receipt}
-                    label="Paid on"
+                    label="Payée le"
                     value={formatDate(data.paidAtUtc)}
                   />
                 )}
                 {data.tradingAccountId && (
                   <DetailRow
                     icon={LayoutDashboard}
-                    label="Trading account"
+                    label="Compte de trading"
                     value={data.tradingAccountId}
                     mono
                   />
@@ -446,7 +446,7 @@ function PaymentSuccessContent() {
                     )}
                   >
                     <LayoutDashboard className="h-4 w-4" />
-                    Go to dashboard
+                    Aller au tableau de bord
                   </Link>
                 )}
 
@@ -459,7 +459,7 @@ function PaymentSuccessContent() {
                   )}
                 >
                   <ArrowLeft className="h-4 w-4" />
-                  {data.status === "Failed" ? "Retry" : "Back to offers"}
+                  {data.status === "Failed" ? "Réessayer" : "Retour aux offres"}
                 </Link>
               </div>
             </div>
@@ -477,7 +477,7 @@ function PaymentSuccessFallback() {
         <div className="h-14 w-14 rounded-full border-2 border-neon-green/30" />
         <Loader2 className="absolute inset-0 m-auto h-8 w-8 animate-spin text-dark-green" />
       </div>
-      <p className="text-sm font-semibold text-dark-green/60">Loading…</p>
+      <p className="text-sm font-semibold text-dark-green/60">Chargement…</p>
     </div>
   );
 }

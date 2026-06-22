@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import PaymentSuccessContent from "./payment-success-content";
 
 export const metadata: Metadata = {
-  title: "Payment success",
+  title: "Paiement réussi",
 };
 
 export default function Page() {

@@ -39,32 +39,32 @@ interface NavItem {
 
 const navigation: NavItem[] = [
   {
-    name: "Dashboard",
+    name: "Tableau de bord",
     href: "/dashboard",
     icon: <LayoutDashboard className="h-5 w-5 shrink-0" strokeWidth={2} />,
   },
   {
-    name: "Data feeds",
+    name: "Flux de données",
     href: "/data-feeds",
     icon: <Zap className="h-5 w-5 shrink-0" strokeWidth={2} />,
   },
   {
-    name: "Live broker",
+    name: "Broker en direct",
     href: "/live-broker",
     icon: <Radio className="h-5 w-5 shrink-0" strokeWidth={2} />,
   },
   {
-    name: "Plans",
+    name: "Offres",
     href: "/offers",
     icon: <CircleDollarSign className="h-5 w-5 shrink-0" strokeWidth={2} />,
   },
   {
-    name: "Payment",
+    name: "Paiement",
     href: "/payment",
     icon: <CreditCard className="h-5 w-5 shrink-0" strokeWidth={2} />,
   },
   {
-    name: "Settings",
+    name: "Paramètres",
     href: "/settings",
     icon: <Settings className="h-5 w-5 shrink-0" strokeWidth={2} />,
   },
@@ -286,7 +286,7 @@ function SidebarContent({
                 "w-full flex items-center cursor-pointer gap-3 rounded-xl bg-white/5 hover:bg-white/10 px-3 py-3 ring-1 ring-white/10 backdrop-blur-sm transition-all duration-200 focus-visible:outline-none",
                 collapsed && "justify-center px-3"
               )}
-              aria-label="User menu"
+              aria-label="Menu utilisateur"
               aria-expanded={showUserMenu}
             >
               <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl overflow-hidden bg-white/10 shadow-[0_2px_12px_rgba(0,0,0,0.2)] ring-1 ring-white/20 transition-all duration-200">
@@ -327,7 +327,7 @@ function SidebarContent({
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-inherit">
                     <LogIn className="h-4 w-4" strokeWidth={2.5} />
                   </span>
-                  <span>Sign in</span>
+                  <span>Connexion</span>
                 </button>
                 <button
                   onClick={() => {
@@ -339,7 +339,7 @@ function SidebarContent({
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-inherit">
                     <LogOut className="h-4 w-4" strokeWidth={2.5} />
                   </span>
-                  <span>Log out</span>
+                  <span>Déconnexion</span>
                 </button>
               </div>
             </div>
@@ -451,7 +451,7 @@ export function Sidebar() {
             top: "50px",
             transition: "left 300ms ease-in-out",
           }}
-          aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+          aria-label={isCollapsed ? "Déployer la barre latérale" : "Réduire la barre latérale"}
         >
           {isCollapsed ? (
             <PanelLeftOpen className="h-4 w-4" strokeWidth={2.5} />

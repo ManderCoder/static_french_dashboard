@@ -20,9 +20,9 @@ export interface HistoriqueRow {
 }
 
 export const ACCOUNTS = [
-  { value: "85720", label: "Primary Account - 85720" },
-  { value: "85721", label: "Secondary Account - 85721" },
-  { value: "85722", label: "Tertiary Account - 85722" },
+  { value: "85720", label: "Compte principal - 85720" },
+  { value: "85721", label: "Compte secondaire - 85721" },
+  { value: "85722", label: "Compte tertiaire - 85722" },
 ] as const;
 
 export const ACCOUNT_INFO_MAP = new Map<string, AccountInfo>([
@@ -64,7 +64,7 @@ export const PERFORMANCE_DATA: Record<
 };
 
 export const PERFORMANCE_CHART_CONFIG = {
-  actuel: { label: "Withdrawable PnL", color: "var(--color-dark-green, #25440c)" },
+  actuel: { label: "PnL retirable", color: "var(--color-dark-green, #25440c)" },
 } satisfies ChartConfig;
 
 export const HISTORIQUE_DATA: HistoriqueRow[] = [

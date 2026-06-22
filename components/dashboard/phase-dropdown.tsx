@@ -27,7 +27,7 @@ export const PhaseDropdown = memo(function PhaseDropdown({
 }: PhaseDropdownProps) {
   const disabled = isLoading || accounts.length === 0;
 
-  const placeholder = isLoading ? "Loading…" : "No account";
+  const placeholder = isLoading ? "Chargement…" : "Aucun compte";
 
   return (
     <Select
@@ -36,7 +36,7 @@ export const PhaseDropdown = memo(function PhaseDropdown({
       disabled={disabled}
     >
       <SelectTrigger
-        aria-label="Select an account"
+        aria-label="Sélectionner un compte"
         className={cn(
           "h-11 w-full min-h-[44px] cursor-pointer rounded-xl border border-dark-green/10 bg-water-green px-3 text-sm font-bold text-dark-green shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] sm:h-9 sm:min-h-0 sm:w-auto sm:min-w-35 sm:rounded-lg sm:border-0 sm:shadow-none",
 

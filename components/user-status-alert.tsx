@@ -31,7 +31,7 @@ export function UserStatusAlert() {
           
           <p className=" sm:text-sm text-xs font-medium text-bronze">
      
-            Your activities are temporarily suspended due to: <span className="font-semibold">{user.suspendReason}</span>. This suspension will remain in effect until the review is complete.
+            Vos activités sont temporairement suspendues en raison de : <span className="font-semibold">{user.suspendReason}</span>. Cette suspension restera en vigueur jusqu'à la fin de l'examen.
           </p>
         </div>
       </div>

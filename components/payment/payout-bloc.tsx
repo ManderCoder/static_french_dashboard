@@ -39,14 +39,14 @@ function getErrorMessage(err: unknown): string {
   ) {
     return (err as { message: string }).message;
   }
-  return "An error occurred.";
+  return "Une erreur est survenue.";
 }
 
 function formatLastPayout(iso: string | null): string {
   if (!iso) return "—";
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return "—";
-  return d.toLocaleDateString("en-US", {
+  return d.toLocaleDateString("fr-FR", {
     day: "numeric",
     month: "short",
     year: "numeric",
@@ -146,7 +146,7 @@ function PayoutBlocError({
       </div>
       <div className="max-w-md space-y-1">
         <p className="text-sm font-black tracking-tight text-deep-violet">
-          Unable to load accounts
+          Impossible de charger les comptes
         </p>
         <p className="text-xs font-medium text-deep-violet">{message}</p>
       </div>
@@ -159,7 +159,7 @@ function PayoutBlocError({
         disabled={isRetrying}
       >
         <RefreshCw className={cn("mr-2 h-4 w-4", isRetrying && "animate-spin")} aria-hidden />
-        Retry
+        Réessayer
       </Button>
     </section>
   );
@@ -315,7 +315,7 @@ export function PayoutBloc() {
     return (
       <div className="space-y-6">
         <section className="rounded-3xl border border-gray-100 bg-white p-10 text-center shadow-[0_2px_16px_rgb(0,0,0,0.05)]">
-          <p className="text-sm font-medium text-dark-green/80">No account available for payout.</p>
+          <p className="text-sm font-medium text-dark-green/80">Aucun compte disponible pour un versement.</p>
         </section>
 
         <PerformanceChart
@@ -347,10 +347,10 @@ export function PayoutBloc() {
           <div className="flex flex-col">
             <div className="flex items-center gap-2">
               <Wallet className="h-5 w-5 text-dark-green" />
-              <h2 className="text-xl font-bold text-dark-green">Payout Request Block</h2>
+              <h2 className="text-xl font-bold text-dark-green">Bloc de demande de versement</h2>
             </div>
             <p className="mt-1 text-sm font-medium text-dark-green/80">
-              Review your amounts and submit a withdrawal request.
+              Vérifiez vos montants et soumettez une demande de versement.
             </p>
           </div>
         </div>
@@ -358,7 +358,7 @@ export function PayoutBloc() {
         <div className="grid gap-8 lg:grid-cols-2">
         <form onSubmit={openConfirmModal} className="flex flex-col gap-6">
           <div className="flex flex-col gap-2">
-            <label className="text-[13px] font-bold text-dark-green">Account</label>
+            <label className="text-[13px] font-bold text-dark-green">Compte</label>
             <div className="relative">
               <button
                 type="button"
@@ -407,13 +407,13 @@ export function PayoutBloc() {
                 htmlFor="payout-amount"
                 className="text-[13px] font-bold text-dark-green"
               >
-                Requested amount
+                Montant demandé
               </label>
               {showSoldeApresOperationBadge ? (
                 <span
                   className="inline-flex max-w-full items-center rounded-full border border-[#e0e6ed] bg-white px-3 py-1.5 text-[11px] font-bold leading-tight text-neutral-950 shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:text-xs"
                 >
-                  <span className="text-neutral-950">Balance after operation&nbsp;:&nbsp;</span>
+                  <span className="text-neutral-950">Solde après opération&nbsp;:&nbsp;</span>
                   <span className="whitespace-nowrap text-dark-green">
                     {soldeApresOperationUsd.toLocaleString("en-US", {
                       maximumFractionDigits: 2,
@@ -444,7 +444,7 @@ export function PayoutBloc() {
             </div>
             {exceedsPnlRetirable ? (
               <p className="text-xs font-semibold text-dark-green" role="alert">
-                The amount cannot exceed the withdrawable PnL ({pnlRetirableFormatted})
+                Le montant ne peut pas dépasser le PnL retirable ({pnlRetirableFormatted})
               </p>
             ) : null}
           </div>
@@ -455,7 +455,7 @@ export function PayoutBloc() {
             <div className="flex flex-col items-center justify-center rounded-3xl bg-lime-green py-5 px-4 text-center">
               <div className="flex max-sm:flex-col  items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-dark-green/80">
                 <Wallet className="h-3.5 w-3.5" />
-                ACCOUNT CAPITAL
+                CAPITAL DU COMPTE
               </div>
               <div className="mt-2 text-2xl font-black tracking-tighter text-dark-green">
                 {fmt(selected.capitalUsd)}
@@ -465,7 +465,7 @@ export function PayoutBloc() {
             <div className="flex flex-col items-center justify-center rounded-3xl border border-gray-200 bg-white py-5 px-4 text-center shadow-[0_2px_8px_rgb(0,0,0,0.02)]">
               <div className="flex max-sm:flex-col  items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-dark-green/80">
                 <TrendingUp className="h-3.5 w-3.5" />
-                WITHDRAWABLE PNL
+                PNL RETIRABLE
               </div>
               <div className="mt-2 text-2xl font-black tracking-tighter text-dark-green">
                 {fmt(selected.pnlRetirableUsd)}
@@ -475,7 +475,7 @@ export function PayoutBloc() {
             <div className="flex flex-col items-center justify-center rounded-3xl border border-gray-200 bg-white py-5 px-4 text-center shadow-[0_2px_8px_rgb(0,0,0,0.02)]">
               <div className="flex max-sm:flex-col  items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-dark-green/80">
                 <Calendar className="h-3.5 w-3.5" />
-                LAST PAYOUT
+                DERNIER VERSEMENT
               </div>
               <div className="mt-2 text-xl font-black tracking-tighter text-dark-green">
                 {formatLastPayout(selected.lastPayoutAtUtc)}
@@ -484,7 +484,7 @@ export function PayoutBloc() {
 
             <div className="flex flex-col items-center justify-center rounded-3xl border border-gray-200 bg-white py-5 px-4 text-center shadow-[0_2px_8px_rgb(0,0,0,0.02)]">
               <div className="flex  items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-dark-green/80">
-                % PROFIT SPLIT
+                % PARTAGE DES PROFITS
               </div>
               <div className="mt-2 text-2xl font-black tracking-tighter text-dark-green">
                 {selected.profitSplitLabel || `${selected.profitSplitPercent} %`}
@@ -504,16 +504,16 @@ export function PayoutBloc() {
             {isPayoutSubmitting ? (
               <span className="flex items-center gap-2">
                 {SpinnerIcon}
-                Sending...
+                Envoi en cours...
               </span>
             ) : isPayoutSuccess ? (
               <span className="flex items-center gap-2">
                 <Check className="h-4 w-4" />
-                Request sent
+                Demande envoyée
               </span>
             ) : (
               <>
-                SEND REQUEST
+                ENVOYER LA DEMANDE
                 <div className="h-1.5 w-1.5 rounded-full bg-[#b9ff99]" />
               </>
             )}
@@ -540,19 +540,19 @@ export function PayoutBloc() {
             </div>
             <DialogHeader className="items-center gap-2 space-y-0 p-0 text-center">
               <DialogTitle className="text-xl font-black tracking-tight text-dark-green">
-                Confirm request
+                Confirmer la demande
               </DialogTitle>
               <DialogDescription className="text-sm font-medium text-dark-green/75">
-                Review the details before confirming.
+                Vérifiez les détails avant de confirmer.
               </DialogDescription>
             </DialogHeader>
           </div>
 
           <div className="mx-6 mb-6 divide-y divide-gray-200 mt-4 overflow-hidden rounded-2xl border border-gray-200 sm:mx-8">
-            <ConfirmRow label="Account" value={selected.label} />
-            <ConfirmRow label="Requested amount" value={formatUsdFr(amountNum)} />
+            <ConfirmRow label="Compte" value={selected.label} />
+            <ConfirmRow label="Montant demandé" value={formatUsdFr(amountNum)} />
             <ConfirmRow
-              label={`Fee (${feePercentLabel} %)`}
+              label={`Frais (${feePercentLabel} %)`}
               value={
                 <>
                   -&nbsp;
@@ -564,9 +564,9 @@ export function PayoutBloc() {
                 </>
               }
             />
-            <ConfirmRow label="Net amount received" value={formatUsdFr(netUsd, { minFractionDigits: 2, maxFractionDigits: 2 })} />
+            <ConfirmRow label="Montant net reçu" value={formatUsdFr(netUsd, { minFractionDigits: 2, maxFractionDigits: 2 })} />
             <ConfirmRow
-              label="Capital after request"
+              label="Capital après opération"
               value={formatUsdFr(soldeApresOperationUsd)}
             />
           </div>
@@ -580,7 +580,7 @@ export function PayoutBloc() {
               className="h-12 flex-1 rounded-xl border-gray-200 bg-white font-black  tracking-wider text-dark-green hover:bg-dark-green/[0.04]"
               onClick={() => setConfirmOpen(false)}
             >
-              Cancel
+              Annuler
             </Button>
             <Button
               type="button"
@@ -592,10 +592,10 @@ export function PayoutBloc() {
               {isPayoutSubmitting ? (
                 <span className="flex items-center gap-2">
                   {SpinnerIcon}
-                  Sending...
+                  Envoi en cours...
                 </span>
               ) : (
-                "Confirm"
+                "Confirmer"
               )}
             </Button>
           </DialogFooter>

@@ -11,7 +11,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { format, parse, isValid } from "date-fns";
-import { enUS } from "date-fns/locale";
+import { fr } from "date-fns/locale";
 import { Calendar as RdrCalendar } from "react-date-range";
 import "react-date-range/dist/styles.css";
 import "react-date-range/dist/theme/default.css";
@@ -43,15 +43,15 @@ interface ColumnDef {
 }
 
 const COLUMNS: ColumnDef[] = [
-  { key: "compte", label: "ACCOUNT", type: "dropdown", sortAccessor: (t) => t.accountId, filterAccessor: (t) => t.accountId, width: "w-[130px]", widthPx: 130 },
-  { key: "actif", label: "ASSET", type: "input", sortAccessor: (t) => t.symbol, filterAccessor: (t) => t.symbol, width: "w-[80px]", widthPx: 80 },
+  { key: "compte", label: "COMPTE", type: "dropdown", sortAccessor: (t) => t.accountId, filterAccessor: (t) => t.accountId, width: "w-[130px]", widthPx: 130 },
+  { key: "actif", label: "ACTIF", type: "input", sortAccessor: (t) => t.symbol, filterAccessor: (t) => t.symbol, width: "w-[80px]", widthPx: 80 },
   { key: "date", label: "DATE", type: "date", sortAccessor: (t) => t.entryDateUtc, filterAccessor: (t) => formatDate(t.entryTimeUtc), width: "w-[128px]", widthPx: 128 },
-  { key: "heure", label: "TIME", type: "input", sortAccessor: (t) => t.entryTimeUtc, filterAccessor: (t) => formatTime(t.entryTimeUtc), width: "w-[100px]", widthPx: 100 },
-  { key: "qte", label: "QTY", align: "center", type: "input", sortAccessor: (t) => t.quantity, filterAccessor: (t) => String(t.quantity), width: "w-[60px]", widthPx: 60 },
-  { key: "entry", label: "ENTRY", type: "input", sortAccessor: (t) => t.entryPrice, filterAccessor: (t) => t.entryPrice.toFixed(2), width: "w-[100px]", widthPx: 100 },
-  { key: "exit", label: "EXIT", type: "input", sortAccessor: (t) => t.exitPrice, filterAccessor: (t) => t.exitPrice.toFixed(2), width: "w-[100px]", widthPx: 100 },
+  { key: "heure", label: "HEURE", type: "input", sortAccessor: (t) => t.entryTimeUtc, filterAccessor: (t) => formatTime(t.entryTimeUtc), width: "w-[100px]", widthPx: 100 },
+  { key: "qte", label: "QTÉ", align: "center", type: "input", sortAccessor: (t) => t.quantity, filterAccessor: (t) => String(t.quantity), width: "w-[60px]", widthPx: 60 },
+  { key: "entry", label: "ENTRÉE", type: "input", sortAccessor: (t) => t.entryPrice, filterAccessor: (t) => t.entryPrice.toFixed(2), width: "w-[100px]", widthPx: 100 },
+  { key: "exit", label: "SORTIE", type: "input", sortAccessor: (t) => t.exitPrice, filterAccessor: (t) => t.exitPrice.toFixed(2), width: "w-[100px]", widthPx: 100 },
   { key: "ticks", label: "TICKS", align: "center", type: "input", sortAccessor: (t) => t.realizedPnlPoints, filterAccessor: (t) => String(t.realizedPnlPoints), width: "w-[70px]", widthPx: 70 },
-  { key: "side", label: "SIDE", align: "center", type: "input", sortAccessor: (t) => t.side, filterAccessor: (t) => t.side, width: "w-[80px]", widthPx: 80 },
+  { key: "side", label: "SENS", align: "center", type: "input", sortAccessor: (t) => t.side, filterAccessor: (t) => t.side, width: "w-[80px]", widthPx: 80 },
   { key: "pnl", label: "PNL", align: "right", type: "input", sortAccessor: (t) => t.realizedPnlUsd, filterAccessor: (t) => String(t.realizedPnlUsd), width: "w-[90px]", widthPx: 90 },
 ];
 
@@ -66,7 +66,7 @@ function formatDate(dateStr: string): string {
 function parseFilterDateString(s: string): Date | undefined {
   const t = s.trim();
   if (!t) return undefined;
-  const p = parse(t, "dd/MM/yyyy", new Date(), { locale: enUS });
+  const p = parse(t, "dd/MM/yyyy", new Date(), { locale: fr });
   return isValid(p) ? p : undefined;
 }
 
@@ -104,7 +104,7 @@ function AccountDropdown({ accounts, selected, onChange }: { accounts: string[];
         )}
       >
         <span className="truncate flex-1 text-left text-deep-violet/60 font-bold tracking-wide uppercase">
-          {isAll ? "— All" : selected}
+          {isAll ? "— Tous" : selected}
         </span>
         <ChevronDownIcon className={cn("size-2.5 shrink-0 text-deep-violet/40 transition-transform duration-200", open && "rotate-180")} />
       </button>
@@ -118,7 +118,7 @@ function AccountDropdown({ accounts, selected, onChange }: { accounts: string[];
               isAll ? "font-bold text-deep-violet bg-lavender/40" : "text-deep-violet/50"
             )}
           >
-            All accounts
+            Tous les comptes
           </button>
           {accounts.map((acc) => (
             <button
@@ -218,7 +218,7 @@ function DateColumnFilter({
     <div className="flex w-full items-center px-3 py-2">
       <button
         type="button"
-        aria-label="Previous month"
+        aria-label="Mois précédent"
         onClick={(e) => {
           e.stopPropagation();
           changeShownDate(-1, "monthOffset");
@@ -228,11 +228,11 @@ function DateColumnFilter({
         <ChevronLeft className="size-4" />
       </button>
       <span className="min-w-0 flex-1 text-center text-xs font-extrabold capitalize text-deep-violet">
-        {format(focusedDate, "MMMM yyyy", { locale: enUS })}
+        {format(focusedDate, "MMMM yyyy", { locale: fr })}
       </span>
       <button
         type="button"
-        aria-label="Next month"
+        aria-label="Mois suivant"
         onClick={(e) => {
           e.stopPropagation();
           changeShownDate(1, "monthOffset");
@@ -259,7 +259,7 @@ function DateColumnFilter({
             onChange(toFrDateString(d));
             setOpen(false);
           }}
-          locale={enUS}
+          locale={fr}
           months={1}
           direction="horizontal"
           showDateDisplay={false}
@@ -297,7 +297,7 @@ function DateColumnFilter({
         />
         <button
           type="button"
-          aria-label="Open calendar"
+          aria-label="Ouvrir le calendrier"
           aria-expanded={open}
           onClick={() => {
             setOpen((o) => !o);
@@ -502,7 +502,7 @@ export const TradesTable = memo(function TradesTable({ trades, accounts, isLoadi
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <h3 className="text-xl font-black tracking-tight text-deep-violet sm:text-[22px]">
-            Trade list
+            Liste des trades
           </h3>
           <span className="rounded-full px-2.5 py-0.5 text-[11px] text-deep-violet font-bold tabular-nums bg-pale-violet">
             {filteredAndSortedTrades.length}
@@ -516,7 +516,7 @@ export const TradesTable = memo(function TradesTable({ trades, accounts, isLoadi
             className="flex items-center gap-1.5 rounded-lg cursor-pointer border border-deep-violet/10 bg-white px-3 py-1.5 text-[11px] font-semibold text-deep-violet/50 shadow-sm hover:bg-pale-violet hover:text-deep-violet hover:border-deep-violet/25 transition-all"
           >
             <span className="text-[10px]">✕</span>
-            Clear filters
+            Réinitialiser les filtres
           </button>
         )}
       </div>
@@ -593,13 +593,13 @@ export const TradesTable = memo(function TradesTable({ trades, accounts, isLoadi
                   <td colSpan={COLUMNS.length} className="px-4 py-16 text-center">
                     <div className="flex flex-col items-center gap-3">
                       <SearchIcon className="size-6 text-deep-violet/30" />
-                      <p className="text-sm font-semibold text-deep-violet/40">No trades found</p>
+                      <p className="text-sm font-semibold text-deep-violet/40">Aucun trade trouvé</p>
                       {hasActiveFilters && (
                         <button
                           onClick={clearAllFilters}
                           className="text-xs font-semibold cursor-pointer text-deep-violet/60 underline underline-offset-2 hover:text-deep-violet transition-colors"
                         >
-                          Clear filters
+                          Réinitialiser les filtres
                         </button>
                       )}
                     </div>

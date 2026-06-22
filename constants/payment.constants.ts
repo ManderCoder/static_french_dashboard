@@ -1,15 +1,15 @@
 export const PAYMENT_CONSTANTS = {
   ERRORS: {
-    DEFAULT: "An error occurred.",
-    LOAD_SUMMARY: "Unable to load the payouts summary",
+    DEFAULT: "Une erreur est survenue.",
+    LOAD_SUMMARY: "Impossible de charger le récapitulatif des paiements",
   },
   LABELS: {
-    TOTAL_PNL: "TOTAL PNL ALL ACCOUNTS",
-    PAYOUT_COUNT: "PAYOUT COUNT",
-    TOTAL_WITHDRAWN: "TOTAL AMOUNT WITHDRAWN",
-    ACTIVE_ACCOUNTS: "ACTIVE BROKER ACCOUNTS",
-    RETRY: "Retry",
-    PAGE_TITLE: "Payout Request",
-    PAGE_SUBTITLE: "Manage your funds and review your request history.",
+    TOTAL_PNL: "PNL TOTAL TOUS LES COMPTES",
+    PAYOUT_COUNT: "NOMBRE DE PAIEMENTS",
+    TOTAL_WITHDRAWN: "MONTANT TOTAL RETIRÉ",
+    ACTIVE_ACCOUNTS: "COMPTES COURTIER ACTIFS",
+    RETRY: "Réessayer",
+    PAGE_TITLE: "Demande de paiement",
+    PAGE_SUBTITLE: "Gérez vos fonds et consultez l'historique de vos demandes.",
   },
 } as const;

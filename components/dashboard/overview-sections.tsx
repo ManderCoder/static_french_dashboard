@@ -64,7 +64,7 @@ function lossStreakDamageMarkerPosition(damage: number): number {
 function displayTierLabel(tier: string | undefined): string {
   if (!tier?.trim()) return "—";
   const normalized = tier.trim();
-  if (normalized.toLowerCase() === "starter") return "Beginner";
+  if (normalized.toLowerCase() === "starter") return "Débutant";
   return normalized;
 }
 
@@ -86,25 +86,25 @@ function minDailyValidationPnl(tier: string | undefined): number {
 const GAUGE_META = [
   {
     key: "balanceFinale" as const,
-    title: "FINAL BALANCE",
-    description: "The final balance is the capital you need to reach.",
+    title: "SOLDE FINAL",
+    description: "Le solde final est le capital que vous devez atteindre.",
   },
   {
     key: "tradingDays" as const,
-    title: "TRADING DAYS",
+    title: "JOURS DE TRADING",
     description:
-      "A trading day is only counted when the required minimum daily amount is reached.",
+      "Un jour de trading n'est comptabilisé que lorsque le montant journalier minimum requis est atteint.",
   },
   {
     key: "drawdown" as const,
-    title: "TRAILING DRAWDOWN",
+    title: "DRAWDOWN TRAÎNANT",
     description:
-      "The trailing drawdown is a loss limit that rises with your gains to secure your capital.",
+      "Le drawdown traînant est une limite de perte qui augmente avec vos gains pour sécuriser votre capital.",
   },
   {
     key: "dailyLoss" as const,
-    title: "DAILY LOSS",
-    description: "The daily loss is the maximum loss allowed on a single trading day.",
+    title: "PERTE QUOTIDIENNE",
+    description: "La perte quotidienne est la perte maximale autorisée sur une seule journée de trading.",
   },
 ];
 
@@ -181,7 +181,7 @@ export function MetricCardsSection({
         <div className="flex flex-col gap-3 px-1 pt-1 sm:px-3 sm:pt-2 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-2">
             <Trophy className="h-5 w-5 text-dark-green" />
-            <h2 className="text-[17px] font-black tracking-tight text-dark-green sm:text-[18px]">Challenge Information</h2>
+            <h2 className="text-[17px] font-black tracking-tight text-dark-green sm:text-[18px]">Informations du challenge</h2>
           </div>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-semibold text-dark-green/80">
             <Skeleton className="h-4 w-20 rounded bg-[#2a4d25]/10" />
@@ -204,18 +204,18 @@ export function MetricCardsSection({
         <div className="flex flex-col gap-3 px-1 pt-1 sm:px-3 sm:pt-2 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-2.5">
             <Trophy className="h-[22px] w-[22px] text-dark-green" />
-            <h2 className="text-[17px] font-black tracking-tight text-dark-green sm:text-[19px]">Challenge Information</h2>
+            <h2 className="text-[17px] font-black tracking-tight text-dark-green sm:text-[19px]">Informations du challenge</h2>
           </div>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12px] font-bold text-dark-green/70 sm:text-[13px]">
             <div>
               Plan : <span className="text-dark-green uppercase ml-1">{tierLabel}</span>
             </div>
             <div className="flex items-center gap-2">
-              Max contracts : <span className="text-dark-green ml-1">{contracts}</span>
+              Contrats max : <span className="text-dark-green ml-1">{contracts}</span>
               <Layers className="h-4 w-4 text-dark-green" />
             </div>
             <div>
-              Min daily PnL : <span className="text-dark-green ml-1">${minDailyPnl}</span>
+              PnL journalier min : <span className="text-dark-green ml-1">${minDailyPnl}</span>
             </div>
           </div>
         </div>
@@ -290,7 +290,7 @@ export function MetricCardsSection({
                   )}>
                     {gauge.current}
                     {meta.key === "tradingDays" ? (
-                      <span className="text-[16px] font-bold tracking-normal">days</span>
+                      <span className="text-[16px] font-bold tracking-normal">jours</span>
                     ) : (
                       <span className="text-[20px] font-black">$</span>
                     )}
@@ -300,9 +300,9 @@ export function MetricCardsSection({
                 <div className="mt-auto border-t border-[#fce9fc]/60 pt-4">
                   <div className="flex w-full items-center justify-between text-[11px] font-bold uppercase tracking-widest text-dark-green/60">
                     <span>
-                      {meta.key === "balanceFinale" || meta.key === "tradingDays" ? "TARGET " : "MAX "}
+                      {meta.key === "balanceFinale" || meta.key === "tradingDays" ? "OBJECTIF " : "MAX "}
                       <span className="text-dark-green/80">
-                        {gauge.target} {meta.key === "tradingDays" ? "days" : "$"}
+                        {gauge.target} {meta.key === "tradingDays" ? "jours" : "$"}
                       </span>
                     </span>
                     <div className={cn("flex h-6 w-6 items-center justify-center rounded-md", iconColorClass)}>
@@ -350,7 +350,7 @@ function CapitalSummaryBannerInner({ summary }: { summary: Summary }) {
             {formatCurrency(summary.currentBalance)} <span className="text-[18px] sm:text-[22px]">$</span>
           </p>
           <p className="text-[11px] font-bold uppercase tracking-widest text-dark-green/60">
-            Starting capital
+            Capital initial
           </p>
           <p className="text-[13px] font-black text-dark-green/80">
             {formatCurrency(summary.startingBalance)} $
@@ -363,7 +363,7 @@ function CapitalSummaryBannerInner({ summary }: { summary: Summary }) {
             {summary.totalPnl >= 0 ? "+" : ""}{formatCurrency(summary.totalPnl)} <span className="text-[18px] sm:text-[22px]">$</span>
           </p>
           <p className="text-[11px] font-bold uppercase tracking-widest text-dark-green/60">
-            Total result
+            Résultat total
           </p>
           <p className="text-[13px] font-black text-dark-green/80">
             {summary.totalPnl >= 0 ? "+" : ""}{pnlPercent} %
@@ -376,20 +376,20 @@ function CapitalSummaryBannerInner({ summary }: { summary: Summary }) {
             {formatCurrency(summary.commission)} <span className="text-[18px] sm:text-[22px]">$</span>
           </p>
           <p className="text-[11px] font-bold uppercase tracking-widest text-dark-green/60">
-            Total fees
+            Frais totaux
           </p>
           <p className="text-[13px] font-black text-dark-green/80">
-            {summary.commissionPercentOfPnl} % of PNL
+            {summary.commissionPercentOfPnl} % du PNL
           </p>
         </div>
 
         <div className="flex flex-col items-center justify-center gap-1 py-4 px-3 sm:py-5 sm:px-4">
-          <p className="text-[11px] font-black uppercase tracking-widest text-dark-green/70">Profit Factor</p>
+          <p className="text-[11px] font-black uppercase tracking-widest text-dark-green/70">Facteur de profit</p>
           <p className="text-[22px] font-black tracking-tighter text-dark-green sm:text-[28px]">
             {summary.profitFactor.toFixed(2)}
           </p>
           <p className="text-[11px] font-bold uppercase tracking-widest text-dark-green/60">
-            Profits / Losses
+            Profits / Pertes
           </p>
           <p className="text-[13px] font-black text-dark-green/80">
             +{formatCurrency(summary.grossProfit)} $
@@ -548,7 +548,7 @@ export function PerformanceOverviewSection({
     <div className="flex flex-col gap-4 rounded-3xl bg-white p-3 shadow-[0_4px_24px_rgba(81,0,62,0.10)] sm:p-4">
       <div className="flex items-center gap-2.5 px-1 pt-1 sm:px-3 sm:pt-2">
         <TrendingUp className="h-[22px] w-[22px] text-dark-green" />
-        <h2 className="text-[17px] font-black tracking-tight text-dark-green sm:text-[19px]">Performance Overview</h2>
+        <h2 className="text-[17px] font-black tracking-tight text-dark-green sm:text-[19px]">Aperçu des performances</h2>
       </div>
 
       <CapitalSummaryBannerInner summary={summary} />
@@ -556,7 +556,7 @@ export function PerformanceOverviewSection({
       <div className="grid w-full min-w-0 grid-cols-1 gap-3 lg:grid-cols-3 lg:items-stretch">
         <div className="group flex h-full min-h-0 min-w-0 flex-col rounded-3xl border border-[#2a4d25]/5 bg-white p-4 shadow-[0_4px_20px_rgb(0,0,0,0.03)] transition-all hover:shadow-[0_6px_24px_rgb(0,0,0,0.06)] sm:p-6 lg:col-span-2 lg:p-8">
           <div className="flex shrink-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <h3 className="shrink-0 text-base font-bold text-dark-green sm:text-lg">Performance PnL</h3>
+            <h3 className="shrink-0 text-base font-bold text-dark-green sm:text-lg">PnL de performance</h3>
             {accounts.length > 1 && (
               <div className="flex min-w-0 items-center justify-start sm:justify-end">
                 <AccountDropdownSelector
@@ -584,15 +584,15 @@ export function PerformanceOverviewSection({
 
         <div className="flex h-full min-h-0 min-w-0 flex-col rounded-3xl border border-[#2a4d25]/5 bg-white p-4 shadow-[0_4px_20px_rgb(0,0,0,0.03)] transition-all hover:shadow-[0_6px_24px_rgb(0,0,0,0.06)] sm:p-6 lg:p-8">
           <div className="flex shrink-0 flex-col mb-6 sm:mb-8">
-            <h3 className="text-lg font-black text-dark-green tracking-tight leading-none mb-1.5">Trades Report</h3>
-            <p className="text-xs font-medium text-dark-green/80 tracking-tight">Trade breakdown</p>
+            <h3 className="text-lg font-black text-dark-green tracking-tight leading-none mb-1.5">Rapport des trades</h3>
+            <p className="text-xs font-medium text-dark-green/80 tracking-tight">Détail des trades</p>
           </div>
 
           <div className="flex min-h-0 flex-1 flex-col">
             {tradesReport.longTrades + tradesReport.shortTrades === 0 ? (
               <div className="flex h-full min-h-[250px] w-full flex-col items-center justify-center rounded-3xl bg-water-green p-6 text-center">
-                <p className="text-sm font-black text-dark-green">No trade report</p>
-                <p className="text-xs text-dark-green/80 mt-1 max-w-[200px]">No trades recorded for the selected period.</p>
+                <p className="text-sm font-black text-dark-green">Aucun rapport de trades</p>
+                <p className="text-xs text-dark-green/80 mt-1 max-w-[200px]">Aucun trade enregistré pour la période sélectionnée.</p>
               </div>
             ) : (
               <>
@@ -629,11 +629,11 @@ export function PerformanceOverviewSection({
                     <h4 className="text-[11px] font-semibold tracking-widest uppercase text-dark-green">SIDE</h4>
                     <div className="flex flex-col">
                       <div className="flex items-center justify-between gap-2 text-xs font-medium text-dark-green/80">
-                        <span className="truncate">Avg Long PnL</span>
+                        <span className="truncate">PnL Long moyen</span>
                         <span className="text-sm font-bold text-dark-green tracking-tight whitespace-nowrap">{tradesReport.avgLongPnl.toFixed(1)} $</span>
                       </div>
                       <div className="flex items-center justify-between gap-2 text-xs font-medium text-dark-green/80">
-                        <span className="truncate">Avg Short PnL</span>
+                        <span className="truncate">PnL Short moyen</span>
                         <span className="text-sm font-bold text-dark-green tracking-tight whitespace-nowrap">{tradesReport.avgShortPnl.toFixed(1)} $</span>
                       </div>
                     </div>
@@ -643,15 +643,15 @@ export function PerformanceOverviewSection({
                     <h4 className="text-[11px] font-black tracking-widest uppercase text-dark-green">SIZE</h4>
                     <div className="flex flex-col">
                       <div className="flex items-center justify-between gap-2 text-xs font-medium text-dark-green/80">
-                        <span className="truncate">Avg trading size</span>
+                        <span className="truncate">Taille moyenne</span>
                         <span className="text-sm font-bold text-dark-green tracking-tight whitespace-nowrap">{tradesReport.avgTradingSize.toFixed(1)}</span>
                       </div>
                       <div className="flex items-center justify-between gap-2 text-xs font-medium text-dark-green/80">
-                        <span className="truncate">Avg winning size</span>
+                        <span className="truncate">Taille gagnante moyenne</span>
                         <span className="text-sm font-bold text-dark-green tracking-tight whitespace-nowrap">{tradesReport.avgWinningSize.toFixed(1)}</span>
                       </div>
                       <div className="flex items-center justify-between gap-2 text-xs font-medium text-dark-green/80">
-                        <span className="truncate">Avg losing size</span>
+                        <span className="truncate">Taille perdante moyenne</span>
                         <span className="text-sm font-bold text-dark-green tracking-tight whitespace-nowrap">{tradesReport.avgLosingSize.toFixed(1)}</span>
                       </div>
                     </div>
@@ -662,7 +662,7 @@ export function PerformanceOverviewSection({
                 <div className="my-7 h-[1px] w-full shrink-0 bg-[#2a4d25]/10" />
                 <div className="mb-1 flex shrink-0 items-center">
                   <span className="text-sm font-bold text-dark-green">
-                    {tradesReport.longTrades + tradesReport.shortTrades} Total trades
+                    {tradesReport.longTrades + tradesReport.shortTrades} Total des trades
                   </span>
                 </div>
               </>
@@ -673,52 +673,52 @@ export function PerformanceOverviewSection({
 
       <div className="grid w-full min-w-0 grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3 xl:items-stretch">
         <div className={smallCardClass}>
-          <h3 className="font-bold text-dark-green">Win Rate</h3>
-          <p className="text-xs font-medium text-dark-green/80 tracking-tight">Winning / losing trades</p>
+          <h3 className="font-bold text-dark-green">Taux de réussite</h3>
+          <p className="text-xs font-medium text-dark-green/80 tracking-tight">Trades gagnants / perdants</p>
           <div className="mt-6 flex flex-col flex-1 items-center gap-3">
             <div className="drop-shadow-sm">
-              <ReportPieChart percent={Math.round(winLoss.winRate)} label="Win rate" color="var(--color-dark-green, #25440c)" restColor="var(--color-lime-green, #ddffb7)" />
+              <ReportPieChart percent={Math.round(winLoss.winRate)} label="Taux de réussite" color="var(--color-dark-green, #25440c)" restColor="var(--color-lime-green, #ddffb7)" />
             </div>
             <div className="flex items-center gap-5">
               <div className="flex items-center gap-1.5">
                 <span className="h-2.5 w-2.5 rounded-full bg-lime-green" />
-                <span className="text-[11px] font-semibold text-dark-green/70">Losses</span>
+                <span className="text-[11px] font-semibold text-dark-green/70">Pertes</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <span className="h-2.5 w-2.5 rounded-full bg-dark-green" />
-                <span className="text-[11px] font-semibold text-dark-green/70">Wins</span>
+                <span className="text-[11px] font-semibold text-dark-green/70">Gains</span>
               </div>
             </div>
           </div>
           <div className={dividerClass} />
           <div className="flex flex-col gap-1">
             <div className={rowClass}>
-              <span className={labelClass}>Total trades</span>
+              <span className={labelClass}>Total des trades</span>
               <span className={valueClass}>{winLoss.totalTrades}</span>
             </div>
             <div className={rowClass}>
-              <span className={labelClass}>Winning trades</span>
+              <span className={labelClass}>Trades gagnants</span>
               <span className={valueClass}>{winLoss.winTrades} </span>
             </div>
             <div className={rowClass}>
-              <span className={labelClass}>Losing trades</span>
+              <span className={labelClass}>Trades perdants</span>
               <span className={valueClass}>{winLoss.lossTrades} </span>
             </div>
             <div className={rowClass}>
-              <span className={labelClass}>Best streak</span>
+              <span className={labelClass}>Meilleure série</span>
               <span className={valueClass}>{winLoss.bestWinStreak} </span>
             </div>
           </div>
         </div>
 
         <div className={smallCardClass}>
-          <h3 className="font-bold text-dark-green">Green Days</h3>
-          <p className="text-xs font-medium text-dark-green/80 tracking-tight">Profitable days / total</p>
+          <h3 className="font-bold text-dark-green">Jours positifs</h3>
+          <p className="text-xs font-medium text-dark-green/80 tracking-tight">Jours profitables / total</p>
           <div className="mt-6 flex flex-col flex-1 items-center gap-3">
             <div className="drop-shadow-sm">
               <ReportPieChart
                 percent={greenDayRatePie}
-                label="Green days"
+                label="Jours positifs"
                 color="var(--color-dark-green, #25440c)"
                 restColor="var(--color-lime-green, #ddffb7)"
               />
@@ -726,38 +726,38 @@ export function PerformanceOverviewSection({
             <div className="flex items-center gap-5">
               <div className="flex items-center gap-1.5">
                 <span className="h-2.5 w-2.5 rounded-full bg-lime-green" />
-                <span className="text-[11px] font-semibold text-dark-green/70">Red days</span>
+                <span className="text-[11px] font-semibold text-dark-green/70">Jours négatifs</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <span className="h-2.5 w-2.5 rounded-full bg-dark-green" />
-                <span className="text-[11px] font-semibold text-dark-green/70">Green days</span>
+                <span className="text-[11px] font-semibold text-dark-green/70">Jours positifs</span>
               </div>
             </div>
           </div>
           <div className={dividerClass} />
           <div className="flex flex-col gap-1">
             <div className={rowClass}>
-              <span className={labelClass}>Green days</span>
+              <span className={labelClass}>Jours positifs</span>
               <span className={valueClass}>{gd.greenDays}</span>
             </div>
             <div className={rowClass}>
-              <span className={labelClass}>Red days</span>
+              <span className={labelClass}>Jours négatifs</span>
               <span className={valueClass}>{gd.redDays}</span>
             </div>
             <div className={rowClass}>
-              <span className={labelClass}>Total days</span>
+              <span className={labelClass}>Total des jours</span>
               <span className={valueClass}>{gd.totalTradingDays}</span>
             </div>
             <div className={rowClass}>
-              <span className={labelClass}>Best streak</span>
+              <span className={labelClass}>Meilleure série</span>
               <span className={valueClass}>{gd.bestGreenDayStreak}</span>
             </div>
           </div>
         </div>
 
         <div className={cn(smallCardClass, "md:col-span-2 xl:col-span-1")}>
-          <h3 className="font-bold text-dark-green">Gain / Loss</h3>
-          <p className="text-xs font-medium text-dark-green/80 tracking-tight">Gains to losses ratio</p>
+          <h3 className="font-bold text-dark-green">Gain / Perte</h3>
+          <p className="text-xs font-medium text-dark-green/80 tracking-tight">Ratio gains/pertes</p>
           <div className="mt-6 flex flex-col flex-1 items-center gap-3">
             <div className="drop-shadow-sm">
               <ReportPieChart percent={winLoss.gainLossPercent} label="Ratio" color="var(--color-dark-green, #25440c)" restColor="var(--color-lime-green, #ddffb7)" />
@@ -765,30 +765,30 @@ export function PerformanceOverviewSection({
             <div className="flex items-center gap-5">
               <div className="flex items-center gap-1.5">
                 <span className="h-2.5 w-2.5 rounded-full bg-lime-green" />
-                <span className="text-[11px] font-semibold text-dark-green/70">Average loss</span>
+                <span className="text-[11px] font-semibold text-dark-green/70">Perte moyenne</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <span className="h-2.5 w-2.5 rounded-full bg-dark-green" />
-                <span className="text-[11px] font-semibold text-dark-green/70">Average gain</span>
+                <span className="text-[11px] font-semibold text-dark-green/70">Gain moyen</span>
               </div>
             </div>
           </div>
           <div className={dividerClass} />
           <div className="flex flex-col gap-1">
             <div className={rowClass}>
-              <span className={labelClass}>Average gain</span>
+              <span className={labelClass}>Gain moyen</span>
               <span className={valueClass}>{winLoss.avgGain} $ </span>
             </div>
             <div className={rowClass}>
-              <span className={labelClass}>Average loss</span>
+              <span className={labelClass}>Perte moyenne</span>
               <span className={valueClass}>{winLoss.avgLoss > 0 ? `-${winLoss.avgLoss}` : winLoss.avgLoss} $</span>
             </div>
             <div className={rowClass}>
-              <span className={labelClass}>G/L ratio</span>
+              <span className={labelClass}>Ratio G/P</span>
               <span className={valueClass}>{winLoss.gainLossRatio}</span>
             </div>
             <div className={rowClass}>
-              <span className={labelClass}>Average PnL per trade</span>
+              <span className={labelClass}>PnL moyen par trade</span>
               <span className={valueClass}>{winLoss.avgPnlPerTrade} $</span>
             </div>
             
@@ -827,14 +827,14 @@ function GlobalAnalysisSkeleton() {
 }
 
 function getPerformancePnlSelectionLabel(accounts: Account[], selectedIds: string[]): string {
-  if (accounts.length === 0) return "All accounts";
-  if (selectedIds.length === 0) return "All accounts";
-  if (selectedIds.length === accounts.length) return "All accounts";
+  if (accounts.length === 0) return "Tous les comptes";
+  if (selectedIds.length === 0) return "Tous les comptes";
+  if (selectedIds.length === accounts.length) return "Tous les comptes";
   if (selectedIds.length === 1) {
     const acc = accounts.find((a) => a.id === selectedIds[0]);
     return acc?.rithmicAccountId ?? selectedIds[0] ?? "—";
   }
-  return `${selectedIds.length} accounts`;
+  return `${selectedIds.length} comptes`;
 }
 
 function AccountDropdownSelector({
@@ -935,7 +935,7 @@ function AccountDropdownSelector({
               }}
               className="w-full cursor-pointer border-b border-[#25440c]/8 px-3 py-2.5 text-left text-xs font-bold  tracking-widest text-dark-green/80 transition-colors hover:bg-[#fafaf8] hover:text-dark-green"
             >
-              {allAccountsSelected ? "Deselect all" : "Select all"}
+              {allAccountsSelected ? "Tout désélectionner" : "Tout sélectionner"}
             </button>
             {accounts.map((account, index) => {
               const isSelected = selectedIds.includes(account.id);
@@ -1052,12 +1052,12 @@ export function GlobalAccountAnalysisSection({
 
   return (
     <div className="flex flex-col gap-6">
-      <h2 className="text-[22px] font-bold tracking-tight text-dark-green">Global Account Analysis</h2>
+      <h2 className="text-[22px] font-bold tracking-tight text-dark-green">Analyse globale du compte</h2>
 
       <div className="grid w-full min-w-0 grid-cols-1 gap-3 lg:grid-cols-3 lg:items-stretch">
         <div className="group flex h-full min-h-0 min-w-0 flex-col rounded-3xl border border-[#2a4d25]/5 bg-white p-4 shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] sm:rounded-[2.5rem] sm:p-6 lg:col-span-2 lg:p-8">
           <div className="flex shrink-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <h3 className="shrink-0 text-base font-bold text-dark-green sm:text-lg">Performance PnL</h3>
+            <h3 className="shrink-0 text-base font-bold text-dark-green sm:text-lg">PnL de performance</h3>
             {accounts.length > 1 && (
               <div className="flex min-w-0 items-center justify-start sm:justify-end">
                 <AccountDropdownSelector
@@ -1085,15 +1085,15 @@ export function GlobalAccountAnalysisSection({
 
         <div className="flex h-full min-h-0 flex-col rounded-[2.5rem] border border-[#2a4d25]/5 bg-white p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] lg:p-8">
           <div className="flex shrink-0 flex-col mb-8">
-            <h3 className="text-lg font-black text-dark-green tracking-tight leading-none mb-1.5">Trades Report</h3>
-            <p className="text-xs font-medium text-dark-green/80 tracking-tight">Trade breakdown</p>
+            <h3 className="text-lg font-black text-dark-green tracking-tight leading-none mb-1.5">Rapport des trades</h3>
+            <p className="text-xs font-medium text-dark-green/80 tracking-tight">Détail des trades</p>
           </div>
 
           <div className="flex min-h-0 flex-1 flex-col">
             {tradesReport.longTrades + tradesReport.shortTrades === 0 ? (
               <div className="flex h-full min-h-[250px] w-full flex-col items-center justify-center rounded-3xl bg-water-green p-6 text-center">
-                <p className="text-sm font-black text-dark-green">No trade report</p>
-                <p className="text-xs text-dark-green/80 mt-1 max-w-[200px]">No trades recorded for the selected period.</p>
+                <p className="text-sm font-black text-dark-green">Aucun rapport de trades</p>
+                <p className="text-xs text-dark-green/80 mt-1 max-w-[200px]">Aucun trade enregistré pour la période sélectionnée.</p>
               </div>
             ) : (
               <>
@@ -1139,11 +1139,11 @@ export function GlobalAccountAnalysisSection({
                     <h4 className="text-[11px] font-semibold tracking-widest uppercase text-dark-green">SIDE</h4>
                     <div className="flex flex-col">
                       <div className="flex items-center justify-between text-xs font-medium text-dark-green/80">
-                        <span>Avg Long PnL</span>
+                        <span>PnL Long moyen</span>
                         <span className="text-sm font-bold text-dark-green tracking-tight">{tradesReport.avgLongPnl.toFixed(1)} $</span>
                       </div>
                       <div className="flex items-center justify-between text-xs font-medium text-dark-green/80">
-                        <span>Avg Short PnL</span>
+                        <span>PnL Short moyen</span>
                         <span className="text-sm font-bold text-dark-green tracking-tight">{tradesReport.avgShortPnl.toFixed(1)} $</span>
                       </div>
                     </div>
@@ -1155,15 +1155,15 @@ export function GlobalAccountAnalysisSection({
                     <h4 className="text-[11px] font-black tracking-widest uppercase text-dark-green">SIZE</h4>
                     <div className="flex flex-col ">
                       <div className="flex items-center justify-between text-xs font-medium text-dark-green/80">
-                        <span>Avg trading size</span>
+                        <span>Taille moyenne</span>
                         <span className="text-sm font-bold text-dark-green tracking-tight">{tradesReport.avgTradingSize.toFixed(1)}</span>
                       </div>
                       <div className="flex items-center justify-between text-xs font-medium text-dark-green/80">
-                        <span>Avg winning size</span>
+                        <span>Taille gagnante moyenne</span>
                         <span className="text-sm font-bold text-dark-green tracking-tight">{tradesReport.avgWinningSize.toFixed(1)}</span>
                       </div>
                       <div className="flex items-center justify-between text-xs font-medium text-dark-green/80">
-                        <span>Avg losing size</span>
+                        <span>Taille perdante moyenne</span>
                         <span className="text-sm font-bold text-dark-green tracking-tight">{tradesReport.avgLosingSize.toFixed(1)}</span>
                       </div>
                     </div>
@@ -1175,7 +1175,7 @@ export function GlobalAccountAnalysisSection({
 
                 <div className="mb-1 flex shrink-0 items-center">
                   <span className="text-sm font-bold text-dark-green">
-                    {tradesReport.longTrades + tradesReport.shortTrades} Total trades
+                    {tradesReport.longTrades + tradesReport.shortTrades} Total des trades
                   </span>
                 </div>
               </>
@@ -1258,7 +1258,7 @@ export function DailyAnalysisSection({
     ? lossStreakDamageMarkerPosition(riskAnalysis.lossStreakDamage)
     : 35;
   const lossStreakSubdetail = riskAnalysis
-    ? `Worst streak: ${riskAnalysis.worstLossStreakLength} ${
+    ? `Pire série : ${riskAnalysis.worstLossStreakLength} ${
         riskAnalysis.worstLossStreakLength > 1 ? "trades" : "trade"
       } · ${formatCurrency(riskAnalysis.worstLossStreakUsd, true)} $`
     : undefined;
@@ -1274,7 +1274,7 @@ export function DailyAnalysisSection({
     <div className="grid w-full min-w-0 grid-cols-1 gap-3 lg:grid-cols-3 lg:items-stretch">
       <div className="group flex flex-col rounded-[2.5rem] border border-[#2a4d25]/5 bg-white p-4 shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] sm:p-6 lg:col-span-2 lg:p-8">
         <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
-          <h3 className="text-lg font-bold text-dark-green">Trading Activity</h3>
+          <h3 className="text-lg font-bold text-dark-green">Activité de trading</h3>
         </div>
 
         <div className="mt-6 min-h-[300px] w-full flex-1 sm:mt-8 sm:min-h-[400px]">
@@ -1283,11 +1283,11 @@ export function DailyAnalysisSection({
       </div>
 
       <div className="group flex flex-col rounded-[2.5rem] border border-[#2a4d25]/5 bg-white p-4 shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] sm:p-6 lg:col-span-1 lg:p-8">
-        <h3 className="mb-6 text-lg font-bold text-dark-green">Risk Analysis</h3>
+        <h3 className="mb-6 text-lg font-bold text-dark-green">Analyse du risque</h3>
         <div className="flex flex-1 flex-col gap-4">
           <AnalysisProgressCard
             title="Downside Deviation Ratio"
-            subtitle="Loss irregularity"
+            subtitle="Irrégularité des pertes"
             value={downsideValue}
             segments={[
               { className: "bg-lime-green", width: 25 },
@@ -1303,13 +1303,13 @@ export function DailyAnalysisSection({
               { label: "2.0", position: 75 },
               { label: "+", position: 100 }
             ]}
-            tipText="Analyze your 5 biggest losses: a common pattern (time, instrument, news) is probably there."
-            tooltipText="Measures the irregularity of your losses. A high score flags catastrophic trades that stand out and dominate your real risk."
+            tipText="Analysez vos 5 plus grosses pertes : un schéma commun (horaire, instrument, actualité) s'y cache probablement."
+            tooltipText="Mesure l'irrégularité de vos pertes. Un score élevé signale des trades catastrophiques qui se démarquent et dominent votre risque réel."
           />
 
           <AnalysisProgressCard
             title="Loss Streak Damage"
-            subtitle="Impact of losing streaks"
+            subtitle="Impact des séries perdantes"
             subdetail={lossStreakSubdetail}
             value={lossStreakValue}
             segments={[
@@ -1326,13 +1326,13 @@ export function DailyAnalysisSection({
               { label: "100", position: 75 },
               { label: "+", position: 100 }
             ]}
-            tipText="Automatic stop after 3 consecutive losses. Resume the next day with a reduced position size."
-            tooltipText="Measures the impact of losing streaks on your capital. Combines worsening losses and position-size drift under stress."
+            tipText="Arrêt automatique après 3 pertes consécutives. Reprenez le lendemain avec une taille de position réduite."
+            tooltipText="Mesure l'impact des séries perdantes sur votre capital. Combine l'aggravation des pertes et la dérive de la taille des positions sous stress."
           />
 
           <AnalysisProgressCard
             title="Drawdown"
-            subtitle="Maximum loss on capital"
+            subtitle="Perte maximale sur le capital"
             value={drawdownValueStr}
             segments={[
               { className: "bg-soft-yellow", width: drawdownPercent > 0 ? drawdownPercent : 50 },
@@ -1343,8 +1343,8 @@ export function DailyAnalysisSection({
               { label: drawdownMaxLabel, position: 100, align: "right" }
             ]}
             hideSegmentBorders={true}
-            tipText="Danger zone. Stop taking any additional risk and review your sizing."
-            tooltipText="Represents the largest drop in your capital after a peak. The lower it is, the more controlled your risk management. The higher it is, the more pronounced and harder to recover the pullback phase was."
+            tipText="Zone de danger. Cessez de prendre tout risque supplémentaire et révisez votre dimensionnement."
+            tooltipText="Représente la plus forte baisse de votre capital après un sommet. Plus il est faible, plus votre gestion du risque est maîtrisée. Plus il est élevé, plus la phase de repli a été marquée et difficile à récupérer."
           />
         </div>
       </div>
@@ -1384,7 +1384,7 @@ function AnalysisProgressCard({
             <span className="text-[17px] font-black tracking-tighter text-dark-green sm:text-[19px]">{value}</span>
             <Tooltip>
               <TooltipTrigger asChild>
-                <button type="button" aria-label={`Info: ${title}`} className="focus:outline-none ">
+                <button type="button" aria-label={`Info : ${title}`} className="focus:outline-none ">
                   <Info className="h-4 w-4 text-dark-green/80 hover:text-dark-green cursor-pointer transition-colors mt-0.5" />
                 </button>
               </TooltipTrigger>
@@ -1452,7 +1452,7 @@ function AnalysisProgressCard({
           <div className="mt-[2px] shrink-0 text-dark-green">
             <Lightbulb className="h-4 w-4" />
           </div>
-          <p className="text-xs font-semibold leading-snug text-dark-green/80">Tip: {tipText}</p>
+          <p className="text-xs font-semibold leading-snug text-dark-green/80">Conseil : {tipText}</p>
         </div>
       </div>
     </TooltipProvider>
