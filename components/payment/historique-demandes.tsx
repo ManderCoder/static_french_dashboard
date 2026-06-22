@@ -111,7 +111,7 @@ export function HistoriqueDemandes() {
           >
             <table className="w-full min-w-[900px] border-collapse text-left text-sm">
               <thead>
-                <tr className="bg-pale-violet">
+                <tr className="border-b border-gray-100 bg-white">
                   <th className="px-6 py-3 text-[10px] font-black uppercase tracking-[0.12em] text-deep-violet">
                     Date
                   </th>

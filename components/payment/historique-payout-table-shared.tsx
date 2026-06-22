@@ -75,7 +75,7 @@ function statutBadgeClasses(status: string): { label: string; className: string 
     n.includes("complete") ||
     n.includes("paid")
   ) {
-    return { label: "Approuvé", className: "bg-neon-green text-dark-green" };
+    return { label: "Approuvé", className: "bg-lime-green text-dark-green" };
   }
   return {
     label: status,
@@ -386,7 +386,7 @@ export function HistoriqueTableSkeleton() {
     <div className="w-full overflow-x-auto">
       <table className="w-full min-w-[900px] border-collapse text-left text-sm">
         <thead>
-          <tr className="bg-pale-violet">
+          <tr className="bg-white">
             {[0, 1, 2, 3, 4].map((i) => (
               <th key={i} className="px-6 py-3">
                 <Skeleton className="h-3 w-24 rounded-md bg-deep-violet/15" />
