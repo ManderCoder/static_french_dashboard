@@ -327,7 +327,7 @@ export const ReportPieChart = memo(function ReportPieChart({
         <span className="mb-1 text-[26px] font-black leading-none tracking-tighter text-dark-green">
           {percent > 0 ? "+" : ""}{percent}%
         </span>
-        <span className=" max-sm:text-sm font-bold text-dark-green/50">{label}</span>
+        <span className="max-w-[6rem] text-center text-[11px] font-bold leading-tight text-balance hyphens-auto text-dark-green/50">{label}</span>
       </div>
     </div>
   );
