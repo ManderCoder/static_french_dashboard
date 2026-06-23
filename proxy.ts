@@ -8,10 +8,11 @@ function safeCallback(raw: string | null): string {
   return raw;
 }
 
-// DEV ONLY: quand NEXT_PUBLIC_DISABLE_AUTH=true, on court-circuite le garde
-// d'auth et on laisse passer toutes les routes (sauf '/' qui pointe vers le
-// dashboard). Permet de développer l'UI sans token ni backend. Pas pour la prod.
-const AUTH_DISABLED = process.env.NEXT_PUBLIC_DISABLE_AUTH === 'true';
+// Bypass d'authentification ACTIVÉ PAR DÉFAUT : on court-circuite le garde
+// d'auth et on laisse passer toutes les routes ('/' redirige directement vers
+// le dashboard, sans passer par la page de login).
+// Pour réactiver l'authentification, définir NEXT_PUBLIC_DISABLE_AUTH=false.
+const AUTH_DISABLED = process.env.NEXT_PUBLIC_DISABLE_AUTH !== 'false';
 
 export function proxy(request: NextRequest) {
   const { pathname, searchParams } = request.nextUrl;
