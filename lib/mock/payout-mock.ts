@@ -179,11 +179,11 @@ export const MOCK_PAYOUT_HISTORY: PayoutHistoryChartResponse = {
   toDate: '2026-05-31',
   buckets: [
     // Par mois : montants nets versés (Approved/completed), répartis par compte.
-    { date: '2026-01-01', label: 'Jan 26', byAccount: { 'TWF_Q0VNT0E3': 0,    'TWF_Q0VNT0E4': 0,    'TWF_Q0VNT0E5': 0 },    totalUsd: 0 },
-    { date: '2026-02-01', label: 'Feb 26', byAccount: { 'TWF_Q0VNT0E3': 0,    'TWF_Q0VNT0E4': 0,    'TWF_Q0VNT0E5': 510 },  totalUsd: 510 },
-    { date: '2026-03-01', label: 'Mar 26', byAccount: { 'TWF_Q0VNT0E3': 270,  'TWF_Q0VNT0E4': 0,    'TWF_Q0VNT0E5': 850 },  totalUsd: 1120 },
-    { date: '2026-04-01', label: 'Apr 26', byAccount: { 'TWF_Q0VNT0E3': 1800, 'TWF_Q0VNT0E4': 0,    'TWF_Q0VNT0E5': 0 },    totalUsd: 1800 },
-    { date: '2026-05-01', label: 'May 26', byAccount: { 'TWF_Q0VNT0E3': 0,    'TWF_Q0VNT0E4': 2800, 'TWF_Q0VNT0E5': 0 },    totalUsd: 2800 },
+    { date: '2026-01-01', label: 'Janv. 26', byAccount: { 'TWF_Q0VNT0E3': 0,    'TWF_Q0VNT0E4': 0,    'TWF_Q0VNT0E5': 0 },    totalUsd: 0 },
+    { date: '2026-02-01', label: 'Févr. 26', byAccount: { 'TWF_Q0VNT0E3': 0,    'TWF_Q0VNT0E4': 0,    'TWF_Q0VNT0E5': 510 },  totalUsd: 510 },
+    { date: '2026-03-01', label: 'Mars 26', byAccount: { 'TWF_Q0VNT0E3': 270,  'TWF_Q0VNT0E4': 0,    'TWF_Q0VNT0E5': 850 },  totalUsd: 1120 },
+    { date: '2026-04-01', label: 'Avr. 26', byAccount: { 'TWF_Q0VNT0E3': 1800, 'TWF_Q0VNT0E4': 0,    'TWF_Q0VNT0E5': 0 },    totalUsd: 1800 },
+    { date: '2026-05-01', label: 'Mai 26', byAccount: { 'TWF_Q0VNT0E3': 0,    'TWF_Q0VNT0E4': 2800, 'TWF_Q0VNT0E5': 0 },    totalUsd: 2800 },
   ],
 };
 
@@ -200,18 +200,18 @@ export const MOCK_PAYOUT_PERFORMANCE: Record<PayoutPerformancePeriod, PayoutPerf
     { date: '2026-05-25', label: 'W4', withdrawableUsd: 8610 },
   ],
   '3M': [
-    { date: '2026-03-01', label: 'MAR', withdrawableUsd: 5000 },
-    { date: '2026-04-01', label: 'APR', withdrawableUsd: 6900 },
-    { date: '2026-05-01', label: 'MAY', withdrawableUsd: 8610 },
+    { date: '2026-03-01', label: 'MARS', withdrawableUsd: 5000 },
+    { date: '2026-04-01', label: 'AVR', withdrawableUsd: 6900 },
+    { date: '2026-05-01', label: 'MAI', withdrawableUsd: 8610 },
   ],
   '1Y': [
-    { date: '2025-06-01', label: 'JUN', withdrawableUsd: 1100 },
-    { date: '2025-08-01', label: 'AUG', withdrawableUsd: 2300 },
+    { date: '2025-06-01', label: 'JUIN', withdrawableUsd: 1100 },
+    { date: '2025-08-01', label: 'AOÛT', withdrawableUsd: 2300 },
     { date: '2025-10-01', label: 'OCT', withdrawableUsd: 3800 },
-    { date: '2025-12-01', label: 'DEC', withdrawableUsd: 5300 },
-    { date: '2026-02-01', label: 'FEB', withdrawableUsd: 6500 },
-    { date: '2026-04-01', label: 'APR', withdrawableUsd: 7600 },
-    { date: '2026-05-01', label: 'MAY', withdrawableUsd: 8610 },
+    { date: '2025-12-01', label: 'DÉC', withdrawableUsd: 5300 },
+    { date: '2026-02-01', label: 'FÉV', withdrawableUsd: 6500 },
+    { date: '2026-04-01', label: 'AVR', withdrawableUsd: 7600 },
+    { date: '2026-05-01', label: 'MAI', withdrawableUsd: 8610 },
   ],
 };
 
