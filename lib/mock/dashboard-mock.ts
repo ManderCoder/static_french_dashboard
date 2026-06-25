@@ -40,8 +40,11 @@ import type {
   greenDay,
 } from '@/types/dashboard';
 
-/** Flag global : true => le front utilise les données mock ci-dessous. */
-export const USE_MOCK_DATA = process.env.NEXT_PUBLIC_USE_MOCK === 'true';
+/** Flag global : true => le front utilise les données mock ci-dessous.
+ *  Activé PAR DÉFAUT (mode démo) pour que le dashboard et la page payout
+ *  affichent des données et n'aient pas d'écran « aucune donnée ».
+ *  Pour revenir au backend réel, définir NEXT_PUBLIC_USE_MOCK=false. */
+export const USE_MOCK_DATA = process.env.NEXT_PUBLIC_USE_MOCK !== 'false';
 
 /* =============================================================================
  *  0) UTILISATEUR  (affiché en bas de la sidebar — éditable)
